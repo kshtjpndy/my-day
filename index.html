@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My day</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My day">
+<meta name="theme-color" content="#f7f9fa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e151b" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="views.css">
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="hours.css">
+<link rel="stylesheet" href="bin.css">
+<link rel="stylesheet" href="value.css">
+<link rel="stylesheet" href="shelf.css">
+<link rel="stylesheet" href="list.css">
+<link rel="stylesheet" href="life.css">
+<link rel="stylesheet" href="areas.css">
+<link rel="stylesheet" href="private.css">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+<svg hidden aria-hidden="true"><defs>
+  <symbol id="i-day" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-deck" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M12 17v3M8.5 20h7"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M4 19l5.500-7 4 3.500L20 6M14.500 6H20v5.500"/></symbol>
+  <symbol id="i-view" viewBox="0 0 24 24"><path d="M4 5h7v14H4zM14.500 5H20v5.500h-5.500zM14.500 14H20v5h-5.500z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11c0 9 14 9 14 0M12 18v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l.8.8L6.4 5M4 12l.8.8 1.6-1.8M4 18l.8.8 1.6-1.8"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.5-3.4 2.8-5 6-5s5.500 1.600 6 5M15.500 5.200a3 3 0 0 1 0 5.600M17.500 14.400c2 .6 3.200 2.100 3.500 4.600"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+</defs></svg>
+<main>
+  <div id="plan-tabs" hidden><div id="plan-picks" role="group" aria-label="How much of your plan you see"></div><button type="button" id="plan-view" aria-haspopup="dialog"><svg><use href="#i-view"/></svg></button></div>
+  <div id="priv-line" role="group" aria-label="Private at work" hidden></div>
+  <div id="notice" role="status">Opening your notes</div>
+  <div id="where" hidden></div>
+  <button id="making-bar" hidden></button>
+  <div id="nameless" hidden><p id="nameless-text"></p><div class="row"><button id="nameless-mine" class="main">They're mine</button><button id="nameless-delete">Delete them</button></div></div>
+
+  <div id="lead-trouble" role="status" hidden></div>
+
+  <div id="today" class="view">
+    <form id="setup" class="sky" hidden>
+      <div class="sun" id="setup-sun"></div>
+      <div class="ask-box">
+        <div id="ask-where" hidden><p id="ask-name"></p><div id="ask-bar" aria-hidden="true"></div></div>
+        <div class="ask" data-ask="hello">
+          <div id="hello-new"><h1 id="hello-title">Let's find your next step</h1>
+            <p id="hello-text"></p>
+            <div class="row"><button type="button" id="hello-talk" class="main" hidden>Talk with me</button><button type="button" id="hello-type" class="main">Start</button></div></div>
+          <div id="hello-back" hidden><h1>I have a new way of working</h1>
+            <p>We can start from the beginning, with nothing filled in, or go on with what you've told me.</p>
+            <div class="row"><button type="button" id="hello-fresh" class="main">Start fresh</button><button type="button" id="hello-keep">Keep my notes</button></div></div>
+        </div>
+        <div class="ask" data-ask="resume" hidden><h1></h1>
+          <p>It saves you typing and shows me what you've really done. PDF, Word or text. From LinkedIn: your profile, then More, then Save to PDF.</p>
+          <p id="resume-have" hidden></p>
+          <div class="row"><button type="button" id="set-resume-file" class="main">Choose a file</button></div>
+          <details><summary>Paste the text instead</summary><textarea id="set-resume-text" rows="5" aria-label="Your resume as text"></textarea><button type="button" id="set-resume-paste">Use this text</button></details>
+          <p id="resume-say" role="status"></p>
+          <p class="small">Claude reads it through your own account. Email addresses and phone numbers are left out. Remove anything confidential first.</p></div>
+        <div id="asks"></div>
+        <div class="ask" data-ask="style" hidden><h1></h1><div class="picks tall" id="pick-style"></div></div>
+        <div class="ask" data-ask="location" hidden><h1><label for="set-location"></label></h1><input id="set-location" maxlength="200">
+          <label class="line">Language for coaching<input id="set-language" placeholder="English"></label>
+          <label class="check"><input type="checkbox" id="set-web">Search the web for what employers ask. It sends your goal, skill names and country.</label></div>
+        <div id="extras-asked"></div>
+        <div class="ask" data-ask="recap" hidden><h1>Here's what I know about you</h1><p id="recap-text"></p><ul class="list" id="recap"></ul></div>
+        <p id="ask-note" class="small"></p>
+        <div id="making" hidden><h1 id="making-name">Making your plan</h1></div>
+        <button id="explore" type="button" class="link">I'm not sure yet</button>
+        <p id="setup-state" role="status"></p>
+        <p id="ask-state" role="status"></p>
+        <div class="row" id="ask-move" hidden><button type="button" id="ask-back" class="link">Back</button><button type="button" id="ask-mic" class="round" aria-label="Answer by voice" hidden><svg><use href="#i-mic"/></svg></button><button id="setup-go" class="main">Next</button></div>
+        <button type="button" id="ask-close" class="link" hidden>Save and close</button>
+      </div>
+    </form>
+    <div id="first-read" class="sky" hidden><div class="sun"></div><div class="ask-box"><h1>What I see</h1><p>This is my first view, from what you told me. Correct me any time.</p><div id="read-body" class="card"></div>
+      <div class="row"><button id="read-done" class="main">Show me my day</button><button id="read-aloud">Read it to me</button></div></div></div>
+    <section id="desk-day" aria-labelledby="desk-date" hidden><div id="desk-head"><h2 id="desk-date"></h2><span id="desk-turn"></span><span id="desk-sum"></span></div></section>
+    <header id="hero" hidden>
+      <div id="date-row"><p id="date"></p><span id="date-sum"></span><button type="button" id="day-back" class="link" hidden>Back to today</button></div>
+      <div id="main-box"></div><div id="life-day" role="group" aria-label="Today: habits and areas" hidden></div><div id="strip" role="group" aria-label="Choose a day"></div>
+      <div id="turn">
+        <section id="news" class="ask-card" hidden></section>
+        <section id="ask-one" class="ask-card" hidden></section>
+        <section id="day-ask" class="ask-card" hidden><h2 id="day-ask-name"></h2><p id="day-ask-text"></p><div class="row"><button id="day-ask-go" class="main"></button><button id="day-ask-not" class="link"></button></div></section>
+        <section id="real-ask" class="ask-card" hidden></section>
+        <section id="slip-line" class="ask-card" hidden></section>
+        <section id="cal-line" class="ask-card" hidden></section>
+        <section id="rhythm-ask" class="ask-card" hidden></section></div>
+    </header>
+    <div id="today-body" hidden>
+      <div id="view-box" hidden></div>
+      <section id="week-box" hidden><div class="head"><h2>Your week</h2><button type="button" id="week-door" class="link" hidden>Plan my week</button></div><ul id="week-bars"></ul></section>
+      <div id="folds">
+        <details id="day-box" class="fold" data-fold="today" open><summary class="head"><h2 id="day-name">Today</h2><span id="line-sum"></span></summary>
+          <section id="loose-box" hidden><h2 id="loose-name">No time yet</h2><ul id="loose" class="todos"></ul><p id="loose-none" class="soft" hidden></p><button id="loose-more" class="link" hidden></button></section>
+          <section id="line-box"><h2 id="line-name" class="sr">Hours</h2><div id="line-rules" aria-hidden="true"></div><ol id="line"></ol><div id="line-at" aria-hidden="true" hidden></div><div id="line-ghost" aria-hidden="true" hidden></div></section>
+          <div id="line-foot" hidden></div>
+          <ul id="rhythm-line" class="todos" aria-label="Habits" hidden></ul></details>
+        <div id="day-form" class="row"><button type="button" id="day-go" class="link">Plan my day</button><button type="button" id="day-pick" class="link" aria-label="Add from backlog"><svg aria-hidden="true"><use href="#i-add"/></svg>Add from backlog</button><button type="button" id="day-meet" class="link" hidden>Add your meetings</button><button type="button" id="day-whole" class="link" hidden>My whole day</button></div>
+        <details id="see-box" class="fold" data-fold="see" hidden><summary class="head"><h2>Needs a look</h2><span id="see-name"></span></summary><div id="see-list" class="lead-page"></div></details>
+        <details id="days-box" class="fold" data-fold="plan" hidden><summary class="head"><h2>Your plan</h2><span id="days-sum"></span></summary><div id="days"></div></details>
+        <details id="done-box" class="fold" data-fold="done" hidden><summary class="head"><h2>Done</h2><span id="done-name"></span></summary><ul id="done-list" class="todos"></ul></details>
+      </div>
+    </div>
+    <div id="fresh" class="card" role="alertdialog" aria-labelledby="fresh-text" hidden><p id="fresh-text">This clears your profile, skills, scores, chats, steps and wins, and we begin with the first question. You can undo it for a few seconds. To keep a copy, use "Copy my notes" under Growth first.</p><div class="row"><button type="button" id="fresh-yes" class="main">Clear and begin</button><button type="button" id="fresh-no">Cancel</button></div></div>
+  </div>
+
+  <div id="work" class="view" hidden><div class="in lead-page">
+    <h1 id="work-name" class="sr">Tasks</h1>
+    <div id="work-back" hidden><section id="backlog">
+      <div id="back-head"><h2 id="back-name">Backlog</h2><span id="back-sum"></span><span id="back-time"></span><button type="button" id="back-look" class="link">Find</button><details id="back-extra" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="back-many">Add many at once</button><button type="button" id="back-pick">Choose several</button><button type="button" id="back-sort">Go through them one by one</button><button type="button" id="back-show">Show only a part</button><button type="button" id="back-value">Value plans</button><button type="button" id="back-bin" hidden><span>Deleted</span> <span></span></button><button type="button" id="back-lists">Other lists</button></div></details></div>
+      <form id="back-add" hidden><input id="back-text" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Find a task" placeholder="Find a task, with or without a day"><button id="back-go" class="link" hidden>Add</button></form>
+      <div id="back-chosen" hidden></div><p id="back-part" hidden></p><p id="back-none" role="status" hidden></p>
+      <div id="back-list"><div id="list-box"></div><button type="button" id="list-away" class="link" hidden></button><aside id="list-side" aria-label="The task" hidden></aside></div>
+    </section></div>
+    <div id="work-value" hidden></div>
+    <div id="work-tabs" role="group" aria-label="What to show"></div>
+    <div id="work-filters"><input id="work-find" type="search" aria-label="Search tasks" placeholder="Search tasks"><details id="work-more" class="pop"><summary id="work-picked">Filters</summary><div class="work-picks"><label>Show<select id="work-show"></select></label><label>When<select id="work-when"></select></label><label>Project<select id="work-project"></select></label><label>Who<select id="work-owner"></select></label></div></details>
+      <details id="work-else" class="pop"><summary>More</summary><div class="pop-list"><button id="work-new">New task with details</button><button id="work-paste">Paste a list</button><button id="lead-ask">Let Claude sort my words</button><button id="tools-today">All tools</button></div></details></div>
+    <div id="work-body"></div></div></div>
+
+  <div id="slides" class="view" hidden><div class="in wide">
+    <h1>Presentations</h1>
+    <p id="decks-why">Give me a topic. I do the research and make a first draft with sources, in your organisation's look. Then you tell me what to change, and take it along as a PowerPoint file.</p>
+    <div class="row"><button id="deck-new" class="main">New presentation</button><button id="deck-old" class="link">Improve my PowerPoint file</button><button id="deck-talk" class="link">Talk the story through first</button></div>
+    <section id="deck-from" hidden><h2>Start from what you have</h2><ul id="deck-from-list" class="todos"></ul></section>
+    <section id="decks-box"><div id="decks"></div></section>
+    <details id="deck-past" class="group" hidden><summary>Talks about your presentations</summary><div id="deck-chats" class="pasts"></div></details>
+  </div></div>
+
+  <div id="coach" hidden>
+    <div id="voice" class="sky" hidden>
+      <p id="you" aria-live="off"></p>
+      <button id="orb" class="sun" aria-describedby="voice-state" aria-label="Talk"></button>
+      <p id="voice-state" role="status"></p>
+      <p id="caption" aria-live="polite"></p>
+      <button id="voice-next" hidden></button>
+      <button id="voice-keep" aria-controls="voice-saves" hidden></button>
+      <div id="voice-saves" hidden></div>
+      <div id="voice-help" hidden><p>The Claude app doesn't let pages use the microphone, and some browsers don't either. To talk out loud, open this page in Chrome or Safari and sign in to Claude there. Here you can type, or use the microphone key on your keyboard.</p><button id="voice-link" class="link">Copy the page's link</button></div>
+      <div id="voice-foot"><button id="voice-pause">Pause</button><button id="voice-end">End conversation</button></div>
+    </div>
+    <div class="view" id="scroll"><div class="in">
+      <div id="start">
+        <h1>What shall we work on?</h1>
+        <button id="talk-now"><span class="sun"></span><span><b>Talk with me</b><span class="soft">Out loud, like a phone call</span></span></button>
+        <div id="modes"></div>
+        <button id="speak-now" class="link">Practise speaking before a meeting</button>
+        <details id="past-box" hidden><summary>Past chats</summary><div id="past" class="pasts"></div></details>
+      </div>
+      <div id="log" role="log"></div>
+    </div></div>
+    <form id="composer"><div class="in">
+      <div id="status" role="status"></div>
+      <div id="error" class="error" role="alert"></div>
+      <div id="say">
+        <textarea id="text" rows="1" aria-label="Message your coach" placeholder="Message your coach"></textarea>
+        <button id="mic" type="button" class="round quiet" aria-label="Speak into the box" hidden><svg><use href="#i-mic"/></svg></button><button id="talk" type="button" class="round quiet" aria-label="Talk out loud"><svg><use href="#i-wave"/></svg></button><button id="send" class="round main" aria-label="Send"><svg><use href="#i-send"/></svg></button><button id="stop" type="button" class="round" aria-label="Stop" hidden><svg><use href="#i-stop"/></svg></button>
+      </div>
+      <label id="query-box" hidden>Words to search. Only these, your target role and your country go to web search.<input id="query" maxlength="300"></label>
+      <div class="row" id="extras">
+        <button type="button" id="new" class="link" hidden>New chat</button>
+        <details id="more"><summary>Options</summary><div>
+        <label class="check"><input type="checkbox" id="web">Search the web first</label>
+        <label class="check" hidden><input type="checkbox" id="aloud">Read replies aloud</label>
+        <label class="check"><input type="checkbox" id="private">Private chat: don't keep it</label></div></details>
+      </div>
+    </div></form>
+  </div>
+
+  <div id="room" class="view" hidden><div class="in">
+    <div id="room-bar"><button type="button" id="room-back" class="link">Back</button></div>
+    <div id="room-in"></div></div></div>
+
+  <div id="priv-cover" class="view" hidden></div>
+  <div id="life" class="view" hidden><div class="in"><div id="life-box">
+    <div id="life-head"><h1>Life</h1><span id="life-sum"></span><details id="life-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="life-whole">My whole day</button><button type="button" id="life-private">Private at work</button><button type="button" id="life-copy">Save a copy of my notes</button><button type="button" id="life-ai">Which AI answers</button><button type="button" id="life-app" hidden>About this app</button><button type="button" id="life-old">Growth as it was before</button></div></details></div>
+    <section id="life-ask" class="ask-card" hidden></section>
+    <div id="life-list"><ul id="life-on"></ul><p id="life-rest-name">Resting. Start one at a time.</p><ul id="life-rest"></ul></div>
+    <aside id="life-side" aria-label="The open area" hidden></aside>
+  </div></div></div>
+  <div id="growth" class="view" hidden>
+    <button type="button" id="growth-life" class="link" aria-label="Back to Life" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span>Life</span></button>
+    <div class="in">
+    <h1 class="sr">Growth</h1>
+    <div id="grow-top">
+      <section id="goal-card"><p id="who"></p><h2 id="goal">Not set yet</h2><p id="plan-sum"></p>
+        <div id="path"><ol id="stops" aria-label="Your steps"></ol><p id="stretch"></p><p id="path-goal" class="sr"><span>Your goal</span> <b id="summit"></b></p><p id="stop-note" role="status"></p></div><p id="progress-title" class="soft"></p>
+        <div class="row"><button id="progress-go" class="link" hidden>Get my first score</button><button id="keep-map" class="link" hidden>Keep the current map for my new goal</button></div></section>
+      <section id="step"><p id="greet" role="status"></p><h2 id="next"></h2><p id="due" role="status"></p>
+        <div class="row"><button id="next-done" class="main" disabled>Start</button><button id="next-talk" class="round quiet" aria-label="Do it out loud" title="Do it out loud" hidden><svg><use href="#i-mic"/></svg></button><button id="not-now" class="link" hidden>Not now</button></div></section>
+    </div>
+    <div id="grow-side">
+    <section id="grow-rooms"><ul class="rooms"></ul><div class="row"><button id="sun-talk" class="link">Talk to your coach</button><button id="coach-more" class="link">Chats</button><details id="grow-else" class="pop is-up"><summary>More</summary><div class="pop-list"><button id="refocus" class="link" hidden>Choose another focus</button><button id="review-week" class="link">Review my week</button><button id="tools-me" class="link">All tools</button><button id="life-new" class="link" hidden>Show the Life page</button></div></details></div></section>
+    <div class="groups">
+      <details id="later" class="group" hidden><summary id="later-name">Later</summary><ul class="list" id="later-list"></ul><button id="later-more" class="link" hidden></button></details>
+      <details id="moments-box" class="group"><summary id="moments-name">Big moments</summary>
+        <p id="moments-why">Real events that can move your goal: a meeting, a talk, an interview, a hard conversation. We prepare, rehearse out loud and look back.</p>
+        <div id="moments"></div>
+        <div class="record"><div class="row" id="moment-row"><button id="moment-add">Add a big moment</button><button id="moment-find" class="link">Help me find one</button></div></div>
+        <details id="moments-past" hidden><summary>Moments you've had</summary><ul class="list" id="moments-done"></ul></details></details>
+      <details id="advice-box" class="group">
+        <summary id="advice-name">From your coach</summary>
+        <div id="kinds" class="row"></div>
+        <article id="advice" class="card"></article>
+        <div class="row"><button id="write-advice" hidden></button></div>
+        <details id="older-box" hidden><summary>Earlier advice</summary><div id="older"></div></details>
+      </details>
+    </div></div>
+    <div id="grow-main">
+    <div id="growth-lead" class="lead-page" hidden></div>
+    <section id="focus-box" hidden><h2>What matters most now</h2><ul class="list" id="focus"></ul><p class="soft">Practice levels guide your training. They never prove you are ready for a job; real work does.</p></section>
+    <section><h2>Evidence from work</h2>
+      <ul class="list" id="evidence"></ul><div class="record"><form id="evidence-form" hidden></form><button id="evidence-add">Add evidence</button></div><p class="soft">Real decisions and results, without customer data, names or confidential figures.</p></section>
+    <div class="groups">
+      <details class="group" id="steps-box"><summary>Next steps</summary><ul class="list" id="actions"></ul>
+        <form class="add" id="action-form"><input id="action-new" aria-label="New step" placeholder="Add a step"><button>Add</button></form></details>
+      <details class="group" id="milestones-box"><summary>Milestones</summary><p class="soft">The few real outcomes on the way to your goal.</p>
+        <ul class="list" id="milestones"></ul><div class="record"><form id="milestones-form" hidden></form><button id="milestones-add">Add a milestone</button></div></details>
+      <details class="group"><summary>All skills and training</summary><p class="soft">In training order: how much a skill matters for your goal, times how far you are from the level it needs.</p><div id="skills"></div>
+        <form class="add" id="skill-form"><input id="skill-new" aria-label="New skill" placeholder="Add a skill"><button>Add</button></form><button id="remap">Map my skills</button></details>
+      <details class="group"><summary>History and wins</summary><p id="progress-sum"></p>
+        <section id="lanes-box" hidden><h2>Practice levels, 1 to 5</h2>
+          <p class="key soft"><span><i class="began"></i>Started</span><span><i class="now"></i>Now</span><span><i class="goal"></i>Needed for your goal</span></p>
+          <div id="lanes"></div></section>
+        <section id="speaking-box" hidden><h2>Speaking practice</h2><div id="speaking"></div></section>
+        <section id="weeks-box" hidden><h2>Training sessions each week</h2><ul id="weeks"></ul></section>
+        <section><h2>Wins</h2><ul class="list" id="wins"></ul>
+          <form class="add" id="win-form"><input id="win-new" aria-label="New win" placeholder="What went well?"><button>Add</button></form></section>
+        <section id="events-box" hidden><h2>What you've done</h2><ul class="list" id="events"></ul><p id="events-more" class="soft"></p></section></details>
+      <details class="group" id="handovers-box"><summary>Work you've handed over</summary><p class="soft">Leading means others decide without you. Note what they decide, and when you check in.</p>
+        <ul class="list" id="handovers"></ul><div class="record"><form id="handovers-form" hidden></form><button id="handovers-add">Add a handover</button></div></details>
+      <details class="group"><summary>Jobs you're going for</summary><p class="soft">Found an advert? Paste it to your coach to see how well you fit and what to do about the gaps.</p>
+        <div id="jobs"></div><div class="row"><button id="check-job">Check a job advert</button></div><p id="places" class="places"></p></details>
+      <details class="group"><summary>What your coach knows about you</summary><button id="setup-again">Go through the setup questions</button><div id="fields"></div><div id="fields-more" class="more"></div>
+        <details id="read-again-box" hidden><summary>My first view of you</summary><div id="read-again"></div></details>
+        <label class="choice">How your coach should work with you<select id="style"></select></label>
+        <button id="translate" hidden>Show the buttons in my language</button>
+        <h2>Resume</h2><p id="resume-state" class="soft">No resume added yet.</p>
+        <div class="row"><button id="resume-pick">Add PDF, Word or text file</button><button id="resume-clear" class="link" hidden>Remove</button></div>
+        <input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden></details>
+      <details class="group"><summary>Your data and privacy</summary>
+        <p id="owner">Your notes are stored with this page, and only you can open them.</p>
+        <p id="alone" hidden>Your notes are kept in this browser, on this device, and nowhere else. Clearing the browser's data deletes them, so save a copy as a file from time to time.</p>
+        <p id="brief" hidden>Claude didn't say who you are, so nothing is kept: your notes disappear when you close this page. Copy them if you want to keep them.</p>
+        <p id="mine" hidden>Your notes are saved only in this browser, on this device, under your Claude account. The page's owner can't see them, but anyone who uses this browser can. Clearing your browser deletes them, so keep a copy.</p>
+        <p>What your coach suggests is only saved when you tap Save. Your chats are different: they are kept by themselves, so you can carry on later. Delete any of them under Past chats, or tick "Private chat" before you start one.</p>
+        <p>Your coach is Claude. When you send a message, that chat and the notes named above it go to Claude through your own account. How long Claude keeps them depends on your account's settings. Your resume is sent when you add it, when your skill map is made or renewed, when you review it and when you check a job advert. Email addresses and phone numbers in it are removed first. A web search in a chat gets only the words you see, your target role and your country.</p>
+        <p>When you talk, your browser turns your voice into text, and its maker (such as Google or Apple) may process the sound. This page only gets the words and never keeps the sound.</p>
+        <label class="check"><input type="checkbox" id="allow-web">Also search the web by itself, for skill maps, learning material and the public topic of a presentation. It sends your goal, skill names, country and that topic.</label>
+        <p>Don't put customer data, colleagues' names, confidential figures or work documents here.</p>
+        <div class="row"><button id="copy-file">Save a copy as a file</button><button id="backup">Copy my notes</button><button id="begin-again">Start fresh</button><button id="wipe" class="link">Delete everything</button></div>
+        <details><summary>Bring back a copy</summary><button id="copy-bring">Choose the file</button><input id="copy-pick" type="file" accept=".json,application/json,text/plain" hidden><textarea id="restore-text" rows="3" aria-label="Copy of your notes"></textarea><button id="restore">Check this copy</button></details>
+        <p id="data-state" role="status"></p>
+        <div id="sure" class="card" role="alertdialog" aria-labelledby="sure-text" hidden><p id="sure-text"></p><div class="row"><button id="sure-yes" class="main"></button><button id="sure-no">Cancel</button></div></div>
+        <details><summary>What works here</summary><ul id="health"></ul><p class="soft">Version <span id="build"></span></p></details></details>
+    </div></div>
+  </div></div>
+  <div id="bar"><button type="button" id="nav-add" aria-haspopup="dialog">Write or say what you want</button><button type="button" id="bar-mic" class="round quiet" aria-label="Say it" title="Say it"><svg><use href="#i-mic"/></svg></button></div>
+</main>
+<nav aria-label="Pages"><button id="nav-today">Plan</button><button id="nav-slides">Slides</button><button id="nav-growth">Growth</button></nav>
+<div id="maker" role="dialog" aria-modal="true" aria-labelledby="maker-title" hidden>
+  <div id="maker-top"><button id="maker-close">Close</button><p id="maker-title">Your presentation</p></div>
+  <div id="maker-body"></div>
+</div>
+<div id="stage" role="dialog" aria-modal="true" aria-labelledby="stage-title" hidden>
+  <div id="stage-top"><button id="stage-close">Close</button><h2 id="stage-title"></h2></div>
+  <div id="stage-main"><div id="stage-view"></div>
+    <div id="stage-move"><button id="stage-prev">Back</button><span id="stage-count"></span><button id="stage-next">Next</button></div></div>
+  <div id="stage-side"></div>
+</div>
+<dialog id="add" aria-labelledby="box-ask"><div id="box"><form id="box-form"><div class="head"><h2><label id="box-ask" for="box-text">What's on your mind?</label></h2><button type="button" id="add-close" class="round quiet" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+          <div id="box-card" hidden><p id="box-goes" role="status"></p><h3 id="box-what" hidden></h3><p id="box-when" hidden></p><div id="box-picks"></div>
+            <label class="check" id="box-own" hidden><input type="checkbox" id="box-life">Personal, not for work</label>
+            <div class="row"><button type="button" id="box-yes" class="main" hidden></button><span id="box-alts"></span></div></div>
+          <div class="row"><div id="box-to" class="picks" role="group" aria-label="Where it goes"><button type="button" data-to="task">Task</button><button type="button" data-to="coach">Coach</button><button type="button" data-to="meeting">Meeting</button></div><button type="button" id="box-ai" class="link" hidden>Let Claude work it out</button></div>
+          <div id="box-line"><textarea id="box-text" rows="1" maxlength="8000" aria-describedby="box-goes" placeholder="Write or say what you want"></textarea><span id="box-mic"></span><button id="box-go" class="round quiet" aria-label="Go" title="Go"><svg><use href="#i-send"/></svg></button></div>
+          <div id="box-hints" role="group" aria-label="Examples"></div></form></div></dialog>
+<dialog id="phone-file" aria-labelledby="phone-file-title"><h2 id="phone-file-title">Your file is ready</h2><p id="phone-file-name" class="soft"></p><div class="row"><button type="button" id="phone-file-go" class="main">Save or share it</button><button type="button" id="phone-file-no" class="link">Not now</button></div></dialog>
+<dialog id="hand" aria-labelledby="hand-title"><div id="hand-top"><h2 id="hand-title" tabindex="-1"></h2><button type="button" id="hand-close">Close</button></div><div id="hand-body"></div></dialog>
+<dialog id="lead-sheet" aria-labelledby="lead-title"><div id="lead-top"><button id="lead-back" hidden>Back</button><h2 id="lead-title" tabindex="-1"></h2><button id="lead-close">Close</button></div>
+  <div id="lead-leave" role="alert" hidden><p>What you typed isn't saved yet.</p><div class="row"><button id="lead-stay" class="main">Keep writing</button><button id="lead-go">Close without saving</button></div></div><div id="lead-body"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="words-list.js"></script>
+<script src="words.js"></script>
+<script src="build.js"></script>
+<script src="schema.js"></script>
+<script src="store.js"></script>
+<script src="voice.js"></script>
+<script src="jobs.js"></script>
+<script src="records.js"></script>
+<script src="notes.js"></script>
+<script src="save.js"></script>
+<script src="backup.js"></script>
+<script src="skills.js"></script>
+<script src="progress.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+<script src="moments.js"></script>
+<script src="room.js"></script>
+<script src="days.js"></script>
+<script src="icons.js"></script>
+<script src="figures.js"></script>
+<script src="sheets.js"></script>
+<script src="themes.js"></script>
+<script src="cast.js"></script>
+<script src="slides.js"></script>
+<script src="looks.js"></script>
+<script src="boards.js"></script>
+<script src="pptx.js"></script>
+<script src="extras.js"></script>
+<script src="template.js"></script>
+<script src="package.js"></script>
+<script src="evidence.js"></script>
+<script src="privacy.js"></script>
+<script src="studio.js"></script>
+<script src="editions.js"></script>
+<script src="reader.js"></script>
+<script src="smart.js"></script>
+<script src="editor.js"></script>
+<script src="stage.js"></script>
+<script src="chooser.js"></script>
+<script src="registry.js"></script>
+<script src="strategy.js"></script>
+<script src="maker.js"></script>
+<script src="prompt.js"></script>
+<script src="artist.js"></script>
+<script src="makeover.js"></script>
+<script src="outbox.js"></script>
+<script src="handover.js"></script>
+<script src="ideas.js"></script>
+<script src="explain.js"></script>
+<script src="maps.js"></script>
+<script src="briefing.js"></script>
+<script src="length.js"></script>
+<script src="worklog.js"></script>
+<script src="keep.js"></script>
+<script src="styles.js"></script>
+<script src="draft.js"></script>
+<script src="quality.js"></script>
+<script src="versions.js"></script>
+<script src="pdf.js"></script>
+<script src="talk.js"></script>
+<script src="intake.js"></script>
+<script src="journey.js"></script>
+<script src="lead-core.js"></script>
+<script src="lead-text.js"></script>
+<script src="lead-import.js"></script>
+<script src="lead-value.js"></script>
+<script src="lead-brief.js"></script>
+<script src="lead-store.js"></script>
+<script src="lead-agent.js"></script>
+<script src="lead.js"></script>
+<script src="calendar.js"></script>
+<script src="lead-focus.js"></script>
+<script src="lead-work.js"></script>
+<script src="subtasks.js"></script>
+<script src="value.js"></script>
+<script src="lead-people.js"></script>
+<script src="lead-growth.js"></script>
+<script src="lead-ask.js"></script>
+<script src="lead-out.js"></script>
+<script src="box.js"></script>
+<script src="week.js"></script>
+<script src="backlog.js"></script><script src="begin.js"></script>
+<script src="plan.js"></script>
+<script src="rhythm.js"></script>
+<script src="view-parts.js"></script>
+<script src="views.js"></script>
+<script src="desk.js"></script>
+<script src="hours.js"></script>
+<script src="bin.js"></script>
+<script src="dump.js"></script>
+<script src="ready.js"></script>
+<script src="ready-week.js"></script>
+<script src="real.js"></script>
+<script src="shelf.js"></script>
+<script src="list.js"></script>
+<script src="life.js"></script>
+<script src="areas.js"></script>
+<script src="private.js"></script>
+<script src="anyai.js"></script>
+<script src="phone.js"></script>
+<script src="front.js"></script>
+<script src="wish.js"></script>
+<script src="fit.js"></script>
+<script src="tools.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

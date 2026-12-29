@@ -1,0 +1,9 @@
+/* Several at once, and what to show (shelf.js). */
+.shelf-picks{gap:calc(6px*var(--pad))}.shelf-more{gap:calc(18px*var(--pad))}
+.shelf-pick{white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--soft);font-weight:450}.shelf-pick select{min-height:calc(44px - var(--less));font-weight:500;color:var(--ink)}
+.back-part{flex:0 0 100%;order:-1;font-weight:450;font-size:var(--fs-less);color:var(--soft);padding-top:calc(6px*var(--pad))}
+.shelf-tick::before{border-radius:6px!important;display:grid;place-items:center;font-size:14px;line-height:1;font-weight:700}.shelf-tick[aria-checked=true]::before{content:"\2713"!important;background:var(--me);border-color:var(--me)!important;color:var(--bg)}.shelf-tick:disabled{opacity:.3}#back-chosen{padding-block:calc(4px*var(--pad));display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(16px*var(--pad))}#back-chosen b{font-weight:600;font-variant-numeric:tabular-nums}#back-chosen .link{padding-inline:0!important;margin:0!important}
+#lead-sheet .shelf-days{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf-days [aria-current=true]{outline:1.5px solid var(--me)}.shelf-names{margin:0}
+.shelf-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){#lead-sheet .shelf-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){#back-chosen b{flex:1 1 100%;padding-block:4px 2px}}

@@ -1,0 +1,7 @@
+/* Private at work (private.js): one quiet line on top of Plan, and the page that stands before Life, Growth and the coach. */
+#priv-line{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px 16px;padding:0 var(--side)}#priv-line[hidden],#priv-cover[hidden]{display:none}
+#priv-line .link{margin:0;padding-inline:0;min-height:calc(44px - var(--less));white-space:nowrap;text-decoration:none;font-weight:450}#priv-line .link:first-child{color:var(--soft)}
+#priv-cover{align-content:center;padding-inline:var(--side)}#priv-cover>*{max-width:460px;margin-inline:auto}#priv-cover p{color:var(--soft)}
+/* On a phone the line uses the empty space above and below it, so that the page keeps its room. */
+@media(max-width:899px){#priv-line{margin-block:-8px -8px;position:relative;z-index:1}}
+@media(max-width:899px) and (max-height:700px){#priv-line{margin-block:-10px -14px}}

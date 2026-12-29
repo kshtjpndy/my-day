@@ -1,0 +1,6 @@
+/* The app on its own address (phone.js). On a phone's Home Screen the page reaches under the clock and the line at the bottom. */
+#phone-file{border:0;padding:calc(22px*var(--pad));border-radius:calc(20px*var(--pad));background:var(--sheet);color:var(--ink);width:min(420px,calc(100% - 32px))}#phone-file::backdrop{background:rgb(0 0 0/.45)}#phone-file h2{font-size:var(--fs-head);margin:0 0 6px}#phone-file-name{overflow-wrap:anywhere}
+.own-app{-webkit-touch-callout:none;overscroll-behavior:none}
+.own-app #where[data-what=copy]{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}.own-app #where[data-what=copy]>*{margin-inline:0}.own-app #where[data-what=copy] p{margin:0;flex:1 1 auto}.own-app #where[data-what=copy][hidden]{display:none}
+/* An iPhone zooms into a field with smaller letters. */
+@media(max-width:899px){.own-app :is(input:not([type=checkbox]),textarea,select){font-size:max(16px,1em)}}
