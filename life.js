@@ -51,7 +51,7 @@ async function lifeRest(id, quiet = false) {
 function lifeFull(id, habit) {
   leadOpen(t("Three areas are enough at a time"), (body) => { const box = el("div", "sort-to"); body.append(el("p", "", t("Which one should rest, so that {area} can begin? Its habit is remembered.", { area: t(lifeOf(id).name) })), box); for (const x of lifeRows().on) box.append(leadButton(t(x.name), async (b) => { b.disabled = true; if (await lifeRest(x.id, true)) { leadClose(true); if (habit) await lifeStart(id, habit); else await lifeKeep({ on: { [id]: true } }); } b.disabled = false; })); }); return false;
 }
-const lifeOpen = (id) => { life1.open = id; life1.aim = false; if (tab !== "life") show("life"); drawLife(); $("life").scrollTop = 0; if (vPlace() !== "wide") $("life-back")?.focus({ preventScroll: true }); };
+const lifeOpen = (id) => { if (pgOn() && tab !== "life") return pgOpen(id); life1.open = id; life1.aim = false; if (tab !== "life") show("life"); drawLife(); $("life").scrollTop = 0; if (vPlace() !== "wide") $("life-back")?.focus({ preventScroll: true }); };
 
 /* ---- Once a week ---- */
 /* The weekly check (weekly.js) suggests one change. Simple counting, no Claude. A habit from that week is left alone. today: a day of the week that is looked at. */
@@ -106,7 +106,7 @@ function lifeOwn(x) {
     const name = v.name.trim(); if (!name) throw { say: w("Something is missing here."), field: "name" }; const n = v.at ? planMinutes(v.at) : /breakfast|getting up|wake/i.test(v.after) ? 400 : /dinner|supper|bed|work/i.test(v.after) ? 1200 : 780, part = n < 540 ? "morning" : n < 1080 ? "day" : "evening"; setTimeout(() => lifeStart(x.id, { id: newId(), name, part, days: RY_ALL, ...(v.after.trim() && { after: v.after.trim() }), ...(v.at && { at: v.at }), ...(v.small.trim() && { small: v.small.trim() }) })); } })));
 }
 function drawLife() {
-  if (!loaded || tab !== "life") return; const wide = vPlace() === "wide", { on, rest } = lifeRows(), today = leadToday(), x = lifeOf(life1.open) || (wide ? on[0] || LIFE[0] : null); if (wide) life1.open = x.id; if ($("life-side").contains(document.activeElement) && document.activeElement.id === "life-aim" && life1.aim) return;
+  if (loaded && pgOn()) pgFresh(); if (!loaded || tab !== "life") return; const wide = vPlace() === "wide", { on, rest } = lifeRows(), today = leadToday(), x = lifeOf(life1.open) || (wide ? on[0] || LIFE[0] : null); if (wide) life1.open = x.id; if ($("life-side").contains(document.activeElement) && document.activeElement.id === "life-aim" && life1.aim) return;
   $("life-head").hidden = $("life-list").hidden = !wide && Boolean(x); $("life-side").hidden = !x; $("life-sum").textContent = t("{n} in focus, {m} resting", { n: on.length, m: rest.length });
   leadKeep($("life-ask"), () => { const week = !wide && x ? null : wcDue(true) && wcAsk(), a = !wide && x ? null : week ? { title: week.title, text: week.text, yes: week.button, run: week.run, no: week.second[0], not: week.second[1] } : lifeCopy(today); $("life-ask").hidden = !a; if (!a) return []; const row = el("div", "row"); row.append(vKept(leadButton(a.yes, async (b) => { b.disabled = true; await a.run(); b.disabled = false; }), "life-yes"), vKept(leadButton(a.no, a.not, "link"), "life-no")); return [el("h2", "", a.title), el("p", "", a.text), row]; });
   leadKeep($("life-on"), () => ((week) => on.map((y) => lifeRow(y, true, week)))(areaWeek(planBase()))); $("life-rest-name").hidden = !rest.length; leadKeep($("life-rest"), () => rest.map((y) => lifeRow(y, false)));

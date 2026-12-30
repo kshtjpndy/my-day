@@ -39,7 +39,7 @@ function phoneInstall(first = false) {
 function phoneFirst(body) {
   const how = el("details"), list = el("ol", "where-steps"), paste = el("details"), text = el("textarea"), wrong = el("p", "lead-wrong"); wrong.hidden = true; wrong.setAttribute("role", "alert"); text.rows = 4; text.id = "phone-paste"; text.placeholder = t("Paste the whole copy here"); text.setAttribute("aria-label", text.placeholder);
   const other = el("div", "row"); other.append(leadButton(t("I have a set-up code"), () => syncJoin(), "link")); body.append(el("p", "soft", t("Do you use this app on another device? Then connect the two.")), other);
-  [t("Open your page in Claude and tap Life, More, Save a copy of my notes."), t("Choose Save to Files."), t("Come back here and choose that file.")].forEach((x) => list.append(el("li", "", x))); how.append(el("summary", "", t("Where do I get the file?")), list);
+  [t("Open your page in Claude and tap More, Settings, Save a copy of my notes."), t("Choose Save to Files."), t("Come back here and choose that file.")].forEach((x) => list.append(el("li", "", x))); how.append(el("summary", "", t("Where do I get the file?")), list);
   paste.append(el("summary", "", t("Paste it instead")), el("p", "soft", t("In Claude, search All tools for Copy my notes. That copies everything as text.")), text, wrong, leadButton(t("Bring these notes in"), async () => { const found = readBackup(text.value.trim()); wrong.textContent = t("That isn't a complete copy of your notes. Nothing was changed."); wrong.hidden = Boolean(found); if (!found) return; leadClose(true); await swap(found.notes, t("Your notes are back.")); })); body.append(how, paste);
 }
 

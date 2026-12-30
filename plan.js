@@ -118,8 +118,8 @@ function planSays(main, { date, today, day1, line, when = "" }) {
 function drawPlanDay() {
   const base = planBase(), date = planDate(), day0 = dayHolds(date, base), offer = readyNow(base, date, day0), day1 = offer ? readyShown(offer.day1, offer) : day0, { main, rows } = day0, today = date === base.today, next = planNext(base, date).filter((x) => x.key !== main?.key && !rows.some((y) => y.key === x.key)), line = planLine(day1, base.today), keep = (b, id) => { b.id = id; b.dataset.keep = id; return b; };
   $("date").textContent = nice(date, { weekday: "long", day: "numeric", month: "long" }); $("day-back").hidden = today;
-  deskPlace(); const view = vNow(), flat = vTop(view), week = wkNow(base); ryLine(base, view); lifeChips(base, day0); drawAskDay(base);
-  partFrame(partsOn()); if (partsOn()) { for (const id of ["line", "loose", "done-list"]) $(id).replaceChildren(); $("view-box").replaceChildren(); drawParts({ base, day0, day1, offer }); drawBacklog(base); drawAskOne(base); drawCalendar(base); $("today").classList.toggle("is-offer", Boolean(offer)); drawFront(); drawDayGo(base, day0); return partMore(); } // the day in parts (parts.js)
+  deskPlace(); const view = vNow(), flat = vTop(view), week = pgWeek() && page1.monday && !week1.on ? (week1.plan = null) : wkNow(base); ryLine(base, view); lifeChips(base, day0); drawAskDay(base);
+  partFrame(partsOn()); if (partsOn()) { for (const id of ["line", "loose", "done-list"]) $(id).replaceChildren(); $("view-box").replaceChildren(); if (pgWeek()) pgDrawWeek(base); else { const was = page1.past && dayHolds(page1.past, base); drawParts(was ? { base, day0: was, day1: was, offer: null } : { base, day0, day1, offer }); } drawBacklog(base); drawAskOne(base); drawCalendar(base); $("today").classList.toggle("is-offer", Boolean(offer)); drawFront(); drawDayGo(base, day0); return partMore(); } // the day in parts (parts.js)
   /* The one thing, or the name of a view that has it elsewhere. */
   leadKeep($("main-box"), () => {
     if (week) return wkHead(week); if (flat) return vHead(view, base); if (offer) return readyHead(offer);
@@ -136,7 +136,7 @@ function drawPlanDay() {
   $("today").classList.toggle("is-offer", Boolean(offer || week)); if (offer && vPlain(view)) $("desk-sum").textContent = $("date-sum").textContent = t("Not planned yet"); drawFront(); drawDayGo(base, day0);
 }
 /* Another day, on the page of the day or in the layout that is open. */
-function planTo(date) { plan1.date = date; plan1.all = false; desk1.at = null; delete plan1.open; if (date) delete fit1.at.today; drawPlanDay(); $("today").scrollTop = 0; }
+function planTo(date) { page1.past = date && date < leadToday() ? date : ""; plan1.date = date; plan1.all = false; desk1.at = null; delete plan1.open; if (date) delete fit1.at.today; drawPlanDay(); $("today").scrollTop = 0; }
 /* The day itself: what has no time yet, then the hours. */
 function drawPlanList({ base, date, day1, today, line }) {
   const { main, rows, hours, meets } = day1, wide = deskWide(), loose = [...meets, ...day1.list].filter((x) => x.from === undefined && x !== main), work = rows.reduce((n, x) => n + ((!x.guess && x.mins) || 0), 0); $("day-name").textContent = today ? t("Today") : dayName(date); $("line-sum").textContent = work ? t("{time} of work", { time: leadLong(work) }) : ""; $("line-box").hidden = false;
@@ -160,5 +160,5 @@ function planBack(title, { s, ctx, today }) {
 }
 /* What the day itself asks for: a plan in the morning, a close in the evening, a look back at the end of the week. */
 function drawDayAsk() {
-  const move = lead.demo || planDate() !== leadToday() ? null : (vNow().id === "week" ? wkAsk() || readyAsk() : readyAsk() || wkAsk()) || realFirst(dayMove()), box = $("day-ask"); box.hidden = !move; if (move) { $("day-ask-name").textContent = move.title; $("day-ask-text").textContent = move.text; $("day-ask-text").className = move.keep ? "ask-what" : ""; $("day-ask-go").textContent = move.button; $("day-ask-go").onclick = move.run; $("day-ask-not").textContent = move.second[0]; $("day-ask-not").onclick = move.second[1]; } return move;
+  const move = lead.demo || planDate() !== leadToday() ? null : (vNow().id === "week" ? wkAsk() || readyAsk() : readyAsk() || wkAsk()) || realFirst(dayMove()) || pgAsk(), box = $("day-ask"); box.hidden = !move; if (move) { $("day-ask-name").textContent = move.title; $("day-ask-text").textContent = move.text; $("day-ask-text").className = move.keep ? "ask-what" : ""; $("day-ask-go").textContent = move.button; $("day-ask-go").onclick = move.run; $("day-ask-not").textContent = move.second[0]; $("day-ask-not").onclick = move.second[1]; } return move;
 }

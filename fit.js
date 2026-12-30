@@ -2,7 +2,7 @@
 /* One page, no scrolling. What stands on Plan, Slides and Growth is measured against the window. What fits stays together; the rest waits behind
    named tabs on top, and a long list turns its pages in place. It works on what the page has drawn already, so every view keeps its own look and code.
    Somebody who prefers one long page chooses that under View (coach/views, fit: false). */
-const FIT_LISTS = ".todos,.v-list,.v-prop,.v-log,.v-road,.v-hours,.v-cards,.v-groups2,.v-habits,.v-table tbody,#decks,.list,.mores,.lead-page>ul,#growth-lead .groups,.work-list,#skills,#lanes,#jobs,#fields,#deck-chats,.val-says,.proj-facts,.pt-list", FIT_BOXES = ".ry-day,.v-week,.v-quads", FIT_LEAST = 3, FIT_MOST = 40;
+const FIT_LISTS = ".todos,.v-list,.v-prop,.v-log,.v-road,.v-hours,.v-cards,.v-groups2,.v-habits,.v-table tbody,#decks,.list,.mores,.lead-page>ul,#growth-lead .groups,.work-list,#skills,#lanes,#jobs,#fields,#deck-chats,.val-says,.proj-facts,.pt-list,.pg-days+.pg-low .pg-areas", FIT_BOXES = ".ry-day,.v-week,.v-quads", FIT_LEAST = 3, FIT_MOST = 40;
 const fit1 = { at: {}, from: {}, units: {}, busy: false, late: 0, off: false };
 const fitOn = () => loaded && !fit1.off && data.views?.fit !== false && !document.body.classList.contains("new");
 const FIT_SHUT = "details:not([open])>:not(summary)", fitSeen = (x) => x.getClientRects().length > 0 && !x.closest(FIT_SHUT), fitText = (x) => (x?.textContent || "").trim();

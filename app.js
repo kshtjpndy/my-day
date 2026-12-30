@@ -227,7 +227,7 @@ const deckChat = () => DECK_MODES.includes(chat?.mode), atSlides = () => tab ===
 /* The coach's own page, reached from Growth: a talk about a presentation stays behind, under Slides. */
 function toCoachPage() { if (deckChat() && !control && !chat.private) { chat = null; drawChat(); } show("coach"); }
 function show(name) {
-  if (name !== "coach" && talk.on) closeTalk(); if (tab === "room" && name !== "room") roomLeave(); closeBox(); if (name !== "today") Object.assign(plan1, { date: "", open: "" });
+  if (name !== "coach" && talk.on) closeTalk(); if (tab === "room" && name !== "room") roomLeave(); closeBox(); if (name !== "today") { Object.assign(plan1, { date: "", open: "" }); page1.past = ""; }
   tab = name; delete fit1.at[name];
   for (const view of VIEWS) {
     $(view).hidden = view !== name;

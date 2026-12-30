@@ -18,7 +18,7 @@ function wkSlip(base) {
   for (const x of wkOpenOnes(base)) {
     const gone = [], held = []; for (const y of x.sessions || []) {
       if (y.done || y.date < Lead.plus(today, -WEEK.past)) continue; const end = y.from + y.mins; if (y.date < today || (y.date === today && end <= now - 10)) { if (y.date < today || x.state !== "doing") gone.push({ ...y, why: "past" }); continue; }
-      if (y.date === today && y.from <= now) continue; const d = dayAt(y.date); if (d.off) gone.push({ ...y, why: "off" }); else if (d.busy.some(([a, b]) => a < end && b > y.from)) gone.push({ ...y, why: "meeting" }); else held.push(y);
+      if (y.date === today && y.from <= now) continue; const d = dayAt(y.date); if (d.off && partLife({ kind: "item", one: x })) held.push(y); /* something personal belongs on a day off */ else if (d.off) gone.push({ ...y, why: "off" }); else if (d.busy.some(([a, b]) => a < end && b > y.from)) gone.push({ ...y, why: "meeting" }); else held.push(y);
     }
     if (!gone.length) continue; const need = readyLength(s, x), left = need.mins - held.reduce((n, y) => n + y.mins, 0), mins = Math.min(gone.reduce((n, y) => n + y.mins, 0), need.sure ? left : Infinity); if (mins >= 5) out.push({ item: x, mins, gone }); // the rest of a long task may have its time already
   } return out;
