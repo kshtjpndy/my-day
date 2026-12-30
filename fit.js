@@ -2,7 +2,7 @@
 /* One page, no scrolling. What stands on Plan, Slides and Growth is measured against the window. What fits stays together; the rest waits behind
    named tabs on top, and a long list turns its pages in place. It works on what the page has drawn already, so every view keeps its own look and code.
    Somebody who prefers one long page chooses that under View (coach/views, fit: false). */
-const FIT_LISTS = ".todos,.v-list,.v-prop,.v-log,.v-road,.v-hours,.v-cards,.v-groups2,.v-habits,.v-table tbody,#decks,.list,.mores,.lead-page>ul,#growth-lead .groups,.work-list,#skills,#lanes,#jobs,#fields,#deck-chats,.val-says", FIT_BOXES = ".ry-day,.v-week,.v-quads", FIT_LEAST = 3, FIT_MOST = 40;
+const FIT_LISTS = ".todos,.v-list,.v-prop,.v-log,.v-road,.v-hours,.v-cards,.v-groups2,.v-habits,.v-table tbody,#decks,.list,.mores,.lead-page>ul,#growth-lead .groups,.work-list,#skills,#lanes,#jobs,#fields,#deck-chats,.val-says,.proj-facts", FIT_BOXES = ".ry-day,.v-week,.v-quads", FIT_LEAST = 3, FIT_MOST = 40;
 const fit1 = { at: {}, from: {}, units: {}, busy: false, late: 0, off: false };
 const fitOn = () => loaded && !fit1.off && data.views?.fit !== false && !document.body.classList.contains("new");
 const FIT_SHUT = "details:not([open])>:not(summary)", fitSeen = (x) => x.getClientRects().length > 0 && !x.closest(FIT_SHUT), fitText = (x) => (x?.textContent || "").trim();
@@ -13,7 +13,7 @@ const GROW_TABS = [["Now", "#grow-top,#grow-rooms"], ["Moments and advice", "#mo
 const FIT_PAGES = {
   /* The day is one page: only its lists get shorter. A layout has its parts. */
   today: () => ($("today-body").hidden ? [] : $("today").classList.contains("is-day") ? [fitUnit($("folds"), t("Today"), { whole: true })] : [...document.querySelectorAll("#view-box [data-part]:not([data-part] *)")].map((x) => { const kind = x.dataset.part.split("-").at(-1); return fitUnit(x, ["one", "now"].includes(kind) ? t("Now") : kind === "month" ? t("Month") : fitHead(x) || (V_PARTS[kind] ? t(V_PARTS[kind].name) : "")); })),
-  work: () => [fitUnit($(lead.tab === "backlog" ? "work-back" : lead.tab === "value" ? "work-value" : "work-body"), lead.tab === "value" ? t("Value plans") : t("Backlog"), { whole: true })],
+  work: () => [fitUnit($(lead.tab === "backlog" ? "work-back" : lead.tab === "value" ? "work-value" : lead.tab === "projects" ? "work-projects" : "work-body"), lead.tab === "value" ? t("Value plans") : lead.tab === "projects" ? t("Projects") : t("Backlog"), { whole: true })],
   slides: () => [fitUnit($("deck-from")), fitUnit($("decks-box"), t("Presentations")), fitUnit($("deck-past"))],
   life: () => [fitUnit($("life-box"), t("Life"), { whole: true })],
   growth: () => GROW_TABS.flatMap(([name, where]) => [...$("growth").querySelectorAll(where)].map((x) => fitUnit(x, "", { group: t(name) }))),

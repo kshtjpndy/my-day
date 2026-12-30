@@ -118,7 +118,7 @@ function planSays(main, { date, today, day1, line, when = "" }) {
 function drawPlanDay() {
   const base = planBase(), date = planDate(), day0 = dayHolds(date, base), offer = readyNow(base, date, day0), day1 = offer ? readyShown(offer.day1, offer) : day0, { main, rows } = day0, today = date === base.today, next = planNext(base, date).filter((x) => x.key !== main?.key && !rows.some((y) => y.key === x.key)), line = planLine(day1, base.today), keep = (b, id) => { b.id = id; b.dataset.keep = id; return b; };
   $("date").textContent = nice(date, { weekday: "long", day: "numeric", month: "long" }); $("day-back").hidden = today;
-  deskPlace(); const view = vNow(), flat = vTop(view), week = wkNow(base); ryLine(base, view); lifeChips(base, day0);
+  deskPlace(); const view = vNow(), flat = vTop(view), week = wkNow(base); ryLine(base, view); lifeChips(base, day0); drawAskDay(base);
   /* The one thing, or the name of a view that has it elsewhere. */
   leadKeep($("main-box"), () => {
     if (week) return wkHead(week); if (flat) return vHead(view, base); if (offer) return readyHead(offer);

@@ -1,12 +1,12 @@
 "use strict";
-/* The frame of the page: Day, Week and Backlog on top of Plan, the parts below a day of which one is open at a time, one question at a time,
+/* The frame of the page: Day, Week, Backlog and Projects on top of Plan, the parts below a day of which one is open at a time, one question at a time,
    and the line at the bottom of every page that takes whatever somebody writes or says (box.js, wish.js). */
-const PLAN_TABS = [["day", w("Day")], ["own", ""], ["week", w("Week")], ["backlog", w("Backlog")]];
+const PLAN_TABS = [["day", w("Day")], ["own", ""], ["week", w("Week")], ["backlog", w("Backlog")], ["projects", w("Projects")]];
 function planTab(id) {
-  if (["backlog", "value"].includes(id)) { lead.tab = id; return show("work"); } if (["backlog", "value"].includes(lead.tab)) lead.tab = "open"; Object.assign(plan1, { tab: id, date: "", open: "" }); delete fit1.at.today; show("today"); $("today").scrollTop = 0;
+  if (["backlog", "value", "projects"].includes(id)) { lead.tab = id; return show("work"); } if (["backlog", "value", "projects"].includes(lead.tab)) lead.tab = "open"; Object.assign(plan1, { tab: id, date: "", open: "" }); delete fit1.at.today; show("today"); $("today").scrollTop = 0;
 }
 function drawTabs() {
-  const on = loaded && ["today", "work"].includes(tab) && !document.body.classList.contains("new"), at = tab === "work" ? "backlog" : vTab(); $("plan-tabs").hidden = !on; if (!on) return;
+  const on = loaded && ["today", "work"].includes(tab) && !document.body.classList.contains("new"), at = tab === "work" ? (lead.tab === "projects" ? "projects" : "backlog") : vTab(); $("plan-tabs").hidden = !on; if (!on) return;
   leadKeep($("plan-picks"), () => PLAN_TABS.map(([id, name]) => { if (id === "own" && !vOwn()) return null; const mine = name ? null : vOf(vMyPick()), b = leadButton(mine ? vShort(mine) : t(name), () => planTab(id)); if (mine && b.textContent !== vText(mine.name)) b.setAttribute("aria-label", vText(mine.name)); b.id = `tab-${id}`; b.dataset.keep = id; if (id === at) b.setAttribute("aria-current", "true"); return b; })); $("plan-view").setAttribute("aria-label", t("Layouts and text size")); $("plan-view").title = t("Layouts and text size");
 }
 /* Growth opens with the goal and the next step. Its other parts are lines with a number; a tap opens one, and Back leads home. */

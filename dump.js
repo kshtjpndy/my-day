@@ -6,10 +6,12 @@ const DUMP_LONG = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240], dump1 = { word
 const DUMP_GUESS = [[/^(?:call|phone|ring|e?-?mail|ask|reply|answer|book|order|send|text|message|confirm|remind|pay|sign|invite|check with)\b/i, 15], [/^(?:prepare|write|draft|plan|create|build|design|analy[sz]e|develop)\b/i, 60]], dumpGuess = (title) => DUMP_GUESS.find(([x]) => x.test(title))?.[1] || 30;
 /* The nearest length of the list, so that a guess doesn't look more exact than it is. */
 const dumpNear = (n) => DUMP_LONG.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
-/* One line each. Words that were spoken have no lines, so there a sentence ends one. */
+/* One line each. Words that were spoken have no lines, so there a sentence ends one. asks: a question keeps its mark. */
+function dumpSplit(text, asks = false) {
+  const plain = text.trim(), lines = plain.split(/\r?\n|;/).map((x) => x.replace(/^\s*(?:[-*•–]|\d{1,2}[.)]|\[[ x]?\])\s*/i, "").trim()).filter(Boolean), all = lines.length > 1 ? lines : plain.replace(/\b(Dr|Mr|Mrs|Ms|St|No|etc|e\.g|i\.e)\.\s+/g, "$1.\u0001").replace(/\?\s+/g, asks ? "?. " : "? ").split(/[.!?]\s+/).map((x) => x.replace(/\u0001/g, " ").trim().replace(/[.!]+$/, "")).filter(Boolean); return all;
+}
 function dumpLines(text) {
-  const plain = text.trim(), lines = plain.split(/\r?\n|;/).map((x) => x.replace(/^\s*(?:[-*•–]|\d{1,2}[.)]|\[[ x]?\])\s*/i, "").trim()).filter(Boolean), all = lines.length > 1 ? lines : plain.replace(/\b(Dr|Mr|Mrs|Ms|St|No|etc|e\.g|i\.e)\.\s+/g, "$1.\u0001").split(/[.!?]\s+/).map((x) => x.replace(/\u0001/g, " ").trim().replace(/[.!]+$/, "")).filter(Boolean);
-  return LeadText.many(all.join("\n"), leadState(), leadCtx()).map((r) => ({ on: r.on && !r.twin && !r.again, title: r.item.title, mins: r.item.effort || dumpGuess(r.item.title), sure: Boolean(r.item.effort), next: (r.item.prio ?? 9) <= 1 || /\b(?:urgent|asap)\b/i.test(r.item.title), due: r.item.due || "", note: r.twin ? t("This is open here already.") : r.again ? t("The same line stands above.") : "", item: r.item }));
+  return LeadText.many(dumpSplit(text).join("\n"), leadState(), leadCtx()).map((r) => ({ on: r.on && !r.twin && !r.again, title: r.item.title, mins: r.item.effort || dumpGuess(r.item.title), sure: Boolean(r.item.effort), next: (r.item.prio ?? 9) <= 1 || /\b(?:urgent|asap)\b/i.test(r.item.title), due: r.item.due || "", note: r.twin ? t("This is open here already.") : r.again ? t("The same line stands above.") : "", item: r.item }));
 }
 const dumpRows = (rows) => rows.filter((r) => r.op.op === "addItem").map(({ op, on, unsure }) => ({ on, title: op.title, mins: dumpNear(op.effort || dumpGuess(op.title)), sure: false, next: (op.prio ?? 9) <= 1, due: op.due >= leadToday() ? op.due : "", note: dumpHas(op.title) ? t("This is open here already.") : "", odd: unsure || "", item: Object.fromEntries(["next", "wait"].filter((k) => op[k]).map((k) => [k, op[k]])) })).map((r) => ({ ...r, on: r.on && !r.note }));
 /* Drawn anew and smaller, so the place and time inside a photo are gone. It is held here only until the tasks are kept, and never saved. */

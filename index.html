@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="hours.css">
 <link rel="stylesheet" href="bin.css">
 <link rel="stylesheet" href="value.css">
+<link rel="stylesheet" href="project.css">
 <link rel="stylesheet" href="shelf.css">
 <link rel="stylesheet" href="list.css">
 <link rel="stylesheet" href="life.css">
@@ -93,7 +94,7 @@
     <section id="desk-day" aria-labelledby="desk-date" hidden><div id="desk-head"><h2 id="desk-date"></h2><span id="desk-turn"></span><span id="desk-sum"></span></div></section>
     <header id="hero" hidden>
       <div id="date-row"><p id="date"></p><span id="date-sum"></span><button type="button" id="day-back" class="link" hidden>Back to today</button></div>
-      <div id="main-box"></div><div id="life-day" role="group" aria-label="Today: habits and areas" hidden></div><div id="strip" role="group" aria-label="Choose a day"></div>
+      <div id="main-box"></div><div id="life-day" role="group" aria-label="Today: habits and areas" hidden></div><div id="ask-day" hidden></div><div id="strip" role="group" aria-label="Choose a day"></div>
       <div id="turn">
         <section id="news" class="ask-card" hidden></section>
         <section id="ask-one" class="ask-card" hidden></section>
@@ -130,6 +131,7 @@
       <div id="back-list"><div id="list-box"></div><button type="button" id="list-away" class="link" hidden></button><aside id="list-side" aria-label="The task" hidden></aside></div>
     </section></div>
     <div id="work-value" hidden></div>
+    <div id="work-projects" hidden></div>
     <div id="work-tabs" role="group" aria-label="What to show"></div>
     <div id="work-filters"><input id="work-find" type="search" aria-label="Search tasks" placeholder="Search tasks"><details id="work-more" class="pop"><summary id="work-picked">Filters</summary><div class="work-picks"><label>Show<select id="work-show"></select></label><label>When<select id="work-when"></select></label><label>Project<select id="work-project"></select></label><label>Who<select id="work-owner"></select></label></div></details>
       <details id="work-else" class="pop"><summary>More</summary><div class="pop-list"><button id="work-new">New task with details</button><button id="work-paste">Paste a list</button><button id="lead-ask">Let Claude sort my words</button><button id="tools-today">All tools</button></div></details></div>
@@ -364,6 +366,7 @@
 <script src="lead-import.js"></script>
 <script src="lead-value.js"></script>
 <script src="lead-brief.js"></script>
+<script src="lead-project.js"></script>
 <script src="lead-store.js"></script>
 <script src="lead-agent.js"></script>
 <script src="lead.js"></script>
@@ -372,6 +375,7 @@
 <script src="lead-work.js"></script>
 <script src="subtasks.js"></script>
 <script src="value.js"></script>
+<script src="project.js"></script>
 <script src="lead-people.js"></script>
 <script src="lead-growth.js"></script>
 <script src="lead-ask.js"></script>
