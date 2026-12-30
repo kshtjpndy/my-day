@@ -4,7 +4,9 @@
    What has a day stands under Day and Week only; Find still finds it. The order is the one the day and the week are planned by (Lead.ranked), so nothing has to be sorted first. */
 const LIST_DAYS = 5, LIST_LONG = [15, 30, 45, 60], LIST_MORE = [5, 10, 20, 90, 120, 180, 240], LIST_KIDS = 4;
 /* id: the task that is open beside the list. at: its place, so that the next one takes over when it leaves. fresh: what has just come in. */
-const list1 = { id: "", at: 0, known: null, fresh: "", day: "", more: false, other: false, find: false, rows: [] };
+const list1 = { id: "", at: 0, known: null, fresh: "", day: "", more: false, other: false, find: false, rows: [], want: "" }; // want: the day somebody came from
+/* The task stands beside the list only where the list has a page of its own on a computer. Beside the calendar (day-side.js) and on a phone it opens on a sheet. */
+const listWide = () => vPlace() === "wide" && !sideOn();
 
 /* ---- The order, and what still fits ---- */
 const listRows = (base) => deskGroups(base.s, ...(({ next, wait }) => [next, wait])(deskList(base))).flat();
@@ -30,17 +32,17 @@ function listWhy(base, x) {
 /* The name takes a tap anywhere in its line, except on the circle. */
 function listRow(base, x, more = "") {
   const { s } = base, li = el("li", "todo back-row"), text = el("div"), kids = x.kids ? subKids(s, x.id) : [], mins = shelfAll(x).reduce((n, y) => n + (deskMins(y) || 0), 0), mine = x.kind !== "item" || Lead.isMine(x.one), why = [x.date ? planBig(leadDay(x.date)) : "", kids.length > 1 && x.kids.length ? t("{n} of {m} done", { n: kids.filter((y) => y.state === "done").length, m: kids.length }) : "", ...listWhy(base, x)].filter(Boolean); li.dataset.key = x.key; li.dataset.kind = x.kind;
-  if (mine) li.append(shelf1.sel ? shelfTick(x) : planTick(x)); const b = leadButton(planTitle(x.title, PLAN_LONG), () => listOpen(x), "plan-name"); b.dataset.keep = `t${x.key}`; if (x.title !== b.textContent) b.setAttribute("aria-label", x.title); text.append(b); li.append(text, el("span", "why", planBig(more || why[0] || " ")), el("span", "len", mins ? leadLong(mins) : "")); if (x.key === list1.fresh) li.classList.add("is-new"); return li;
+  if (mine) li.append(shelf1.sel ? shelfTick(x) : planTick(x)); const b = leadButton(planTitle(x.title, PLAN_LONG), () => listOpen(x), "plan-name"); b.dataset.keep = `t${x.key}`; if (x.title !== b.textContent) b.setAttribute("aria-label", x.title); text.append(b); li.append(text, el("span", "why", planBig(more || why[0] || " ")), el("span", "len", mins ? leadLong(mins) : "")); if (x.key === list1.fresh) li.classList.add("is-new"); if (sideOn()) sideRow(li, x); return li;
 }
 /* A tap: beside the list on a computer, on its own page on a phone. While several are chosen it ticks. What has a day opens with all its details. */
 function listOpen(x) {
   if (shelf1.sel) return $("list-box").querySelector(`[data-key="${CSS.escape(x.key)}"] .shelf-tick`)?.click(); if (x.date || !list1.rows.some((y) => y.key === x.key)) return planOpen(x); list1.fresh = ""; Object.assign(list1, { id: x.key, day: "", more: false, other: false });
-  if (vPlace() !== "wide") return listPage(x.key); drawList(planBase()); fitSoon();
+  if (!listWide()) return listPage(x.key); drawList(planBase()); fitSoon();
 }
 const listLine = (text) => { const b = el("b", "list-line"); b.append(el("span", "", text)); return b; };
 
 function drawBacklog(base) {
-  if (!loaded || !deskHome()) return; const { dated, away } = deskList(base), all = listRows(base), far = deskGroups(base.s, [], dated, new Set(all.filter((x) => x.kids).map((x) => x.id)))[1], ids = new Set(all.map((x) => x.key));
+  sidePut(); if (!loaded || !(deskHome() || (sideOn() && $("dc-side")))) return; const { dated, away } = deskList(base), all = listRows(base), far = deskGroups(base.s, [], dated, new Set(all.filter((x) => x.kids).map((x) => x.id)))[1], ids = new Set(all.map((x) => x.key));
   /* Something new came in, or came back: it is shown, wherever its place is. */
   if (list1.known) { const now = [...ids].filter((k) => !list1.known.has(k)); if (now.length === 1) { list1.fresh = now[0]; Object.assign(list1, { id: now[0], day: "", more: false, other: false }); listSeek(now[0]); } else if (now.length > 1) list1.fresh = ""; } list1.known = ids;
   const looks = list1.find && shelf1.find.trim().length > 1, seen = shelfPick(looks ? [all, far, away] : [all]), own = shelfSort(seen.lists[0]), found = seen.found ? [...seen.lists[1], ...seen.lists[2]] : [], n = all.length, part = shelfOn() || seen.found || shelfOrder() !== "first", time = all.flatMap(shelfAll).reduce((m, x) => m + (deskMins(x) || 0), 0); list1.rows = own; back1.rows = all;
@@ -52,14 +54,14 @@ function drawBacklog(base) {
     const ul = el("ul", "todos list-rows"); own.forEach((x, i) => { const li = listRow(base, x), top = by(i) || (cut && i === cut.n && (i || !listWaits(base.s, x)) ? listLine(i ? fits : cut.late ? t("Nothing more fits by the end of next week") : t("Nothing more fits this week")) : null); if (top) { li.classList.add("has-top"); li.prepend(top); } ul.append(li); }); found.forEach((x) => ul.append(listRow(base, x)));
     return [ul, cut && cut.n === own.length && listLine(cut.late ? t("All of it fits by the end of next week") : t("All of it fits this week"))];
   });
-  const gone = $("list-away"); gone.hidden = !away.length || part || Boolean(shelf1.sel); gone.textContent = away.length === 1 ? t("1 more waits or is with somebody else") : t("{n} more wait or are with others", { n: away.length }); drawShelf(own, all); drawList(base);
+  const gone = $("list-away"); gone.hidden = !away.length || part || Boolean(shelf1.sel); gone.textContent = away.length === 1 ? t("1 more waits or is with somebody else") : t("{n} more wait or are with others", { n: away.length }); drawShelf(own, all); drawList(base); if (sideOn()) { const any = $("dc-any"), has = Boolean(any?.childElementCount) && !sideLooks(); if (any) any.hidden = !has; if (has && n) $("list-box").prepend(el("h3", "side-name", t("No day yet"))); sideFit(); }
 }
-const listSeek = (key) => requestAnimationFrame(() => requestAnimationFrame(() => { const li = $("list-box").querySelector(`[data-key="${CSS.escape(key)}"]`); if (!li || fitSeen(li)) return; for (const k of Object.keys(fit1.from)) if (k.startsWith("work/")) delete fit1.from[k]; fitTo(li); }));
+const listSeek = (key) => requestAnimationFrame(() => requestAnimationFrame(() => { if (sideOn()) return sideSeek(key); const li = $("list-box").querySelector(`[data-key="${CSS.escape(key)}"]`); if (!li || fitSeen(li)) return; for (const k of Object.keys(fit1.from)) if (k.startsWith("work/")) delete fit1.from[k]; fitTo(li); }));
 
 /* ---- The task beside the list ---- */
 /* Marks the line, and draws the task. If the open one has left the list, the next one takes its place. */
 function drawList(base) {
-  const side = $("list-side"), wide = vPlace() === "wide", rows = list1.rows; side.hidden = !wide || (!rows.length && !shelf1.sel); if (!rows.some((x) => x.key === list1.id)) Object.assign(list1, { id: rows[Math.min(list1.at, rows.length - 1)]?.key || "", day: "", more: false, other: false }); list1.at = Math.max(0, rows.findIndex((x) => x.key === list1.id));
+  const side = $("list-side"), wide = listWide(), rows = list1.rows; side.hidden = !wide || (!rows.length && !shelf1.sel); if (!rows.some((x) => x.key === list1.id)) Object.assign(list1, { id: rows[Math.min(list1.at, rows.length - 1)]?.key || "", day: "", more: false, other: false }); list1.at = Math.max(0, rows.findIndex((x) => x.key === list1.id));
   for (const li of $("list-box").querySelectorAll(".back-row")) { const on = wide && !shelf1.sel && li.dataset.key === list1.id, b = li.querySelector(".plan-name"); li.classList.toggle("is-on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); } if (side.hidden) return side.replaceChildren();
   if (shelf1.sel) { const ids = [...shelf1.sel]; return leadKeep(side, () => { if (!ids.length) return [el("h3", "", t("Choose several")), el("p", "soft", t("Tick what belongs together. Then give all of it a day, a length or a project at once."))]; const box = el("div", "side-set"); shelfForm(ids, box); return [el("h3", "", ids.length === 1 ? t("1 task") : t("{n} tasks", { n: ids.length })), box]; }); }
   const x = rows[list1.at]; listFill(side, () => [el("h3", "", x.title), ...listTask(base, x, () => { shelfDraw(); })]);
@@ -83,7 +85,7 @@ function listTask(base, x, again) {
   const why = one ? listWhy(base, x) : [t("growth step")], project = s.projects[one?.project]?.name; out.push(el("p", "side-why", [place >= 0 && list1.rows.length > 1 && shelfOrder() === "first" && !shelfOn() && t("Place {n} of {m}", { n: place + 1, m: list1.rows.length }), ...why, project].filter(Boolean).map(planBig).join(" · "))); const spot = one && areaPick(one, again); if (spot) out.push(spot);
   const done = x.kids && !x.kids.length; if (done) { const b = leadButton(t("Mark it as done"), (n) => planDone(x, n), "main"), foot = el("div", "row side-foot"); b.dataset.keep = "side-go"; foot.append(b, listAll(x)); out.push(foot); return out; }
   /* The day */
-  if (list1.day && list1.day < today) list1.day = ""; const day = list1.day || days.find((d) => listSpot(base, go, d) !== null) || days.at(-1), at = listSpot(base, go, day), box = el("div", "side-days"), other = leadButton(t("Another day"), () => { list1.other = !list1.other; again(); document.querySelector(".side-date input")?.focus({ preventScroll: true }); }, "link"); other.dataset.keep = "side-other"; other.setAttribute("aria-expanded", String(list1.other));
+  if (list1.day && list1.day < today) list1.day = ""; const day = list1.day || (list1.want > today && list1.want) || days.find((d) => listSpot(base, go, d) !== null) || days.at(-1), at = listSpot(base, go, day), box = el("div", "side-days"), other = leadButton(t("Another day"), () => { list1.other = !list1.other; again(); document.querySelector(".side-date input")?.focus({ preventScroll: true }); }, "link"); other.dataset.keep = "side-other"; other.setAttribute("aria-expanded", String(list1.other));
   for (const d of days) { const b = press(box, "", d === day, () => { Object.assign(list1, { day: d, other: false }); again(); }, `day-${d}`), h = dayHolds(d, base).hours; b.append(el("b", "", d === today ? t("Today") : nice(d, { weekday: "short" })), el("small", "", h.off ? t("day off") : listFree(Math.max(0, h.left ?? 0)))); b.setAttribute("aria-label", `${d === today ? t("Today") : nice(d, { weekday: "long", day: "numeric", month: "long" })}, ${b.lastChild.textContent}`); } const sec = part(t("Day"), box, other);
   if (list1.other) { const label = el("label", "side-date"), input = label.appendChild(el("input")); input.type = "date"; input.min = today; input.value = day; input.setAttribute("aria-label", t("Another day")); input.dataset.keep = "side-date"; input.oninput = (event) => event.stopPropagation(); input.onchange = () => { if (!isDay(input.value) || input.value < today) return toast(t("Choose a later day.")); list1.day = input.value; again(); }; sec.append(label); }
   if (one && !x.kids) {

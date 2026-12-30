@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="snap.css">
 <link rel="stylesheet" href="private.css">
 <link rel="stylesheet" href="parts.css">
-<link rel="stylesheet" href="one-page.css"><link rel="stylesheet" href="day-cal.css">
+<link rel="stylesheet" href="one-page.css"><link rel="stylesheet" href="day-cal.css"><link rel="stylesheet" href="day-side.css">
 <link rel="stylesheet" href="quick.css">
 <link rel="stylesheet" href="phone.css">
 </head>
@@ -94,7 +94,7 @@
     </form>
     <div id="first-read" class="sky" hidden><div class="sun"></div><div class="ask-box"><h1>What I see</h1><p>This is my first view, from what you told me. Correct me any time.</p><div id="read-body" class="card"></div>
       <div class="row"><button id="read-done" class="main">Show me my day</button><button id="read-aloud">Read it to me</button></div></div></div>
-    <section id="parts" aria-labelledby="pt-day" hidden><div id="pt-top"><h1 id="pt-day"></h1><span id="pg-turn" hidden></span><button type="button" id="pt-all" class="link">Show all</button><button type="button" id="pt-now" class="link" hidden>Today</button><button type="button" id="pt-week" class="link" hidden>Week</button><details id="pt-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="pt-ask" hidden></button><button type="button" id="pt-open" hidden>Show all</button><button type="button" id="pt-plan" hidden>Plan my week</button><button type="button" id="pt-look" hidden>Look at my week</button><button type="button" id="pt-habits" hidden>My habits this week</button><button type="button" id="pt-hours">See the hours</button><button type="button" id="pt-pick">Add from backlog</button><button type="button" id="pt-meet">Add meetings</button><button type="button" id="pt-go" hidden></button><button type="button" id="pt-close" hidden>Close the day</button><button type="button" id="pt-whole">Habits and times of my day</button><button type="button" id="pt-times">Other hours today</button><button type="button" id="pt-ways">What this page shows</button><button type="button" id="pt-set" hidden>Settings</button></div></details></div><div id="pg-strip" role="group" aria-label="Choose a day" hidden></div><div id="pt-parts"></div></section>
+    <section id="parts" aria-labelledby="pt-day" hidden><div id="pt-top"><h1 id="pt-day"></h1><span id="pg-turn" hidden></span><button type="button" id="pt-all" class="link">Show all</button><button type="button" id="pt-now" class="link" hidden>Today</button><button type="button" id="pt-week" class="link" hidden>Week</button><details id="pt-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="pt-ask" hidden></button><button type="button" id="pt-open" hidden>Show all</button><button type="button" id="pt-plan" hidden>Plan my week</button><button type="button" id="pt-look" hidden>Look at my week</button><button type="button" id="pt-habits" hidden>My habits this week</button><button type="button" id="pt-hours">See the hours</button><button type="button" id="pt-pick">Add from backlog</button><button type="button" id="pt-list" hidden>Backlog</button><button type="button" id="pt-meet">Add meetings</button><button type="button" id="pt-go" hidden></button><button type="button" id="pt-close" hidden>Close the day</button><button type="button" id="pt-whole">Habits and times of my day</button><button type="button" id="pt-times">Other hours today</button><button type="button" id="pt-ways">What this page shows</button><button type="button" id="pt-set" hidden>Settings</button></div></details></div><div id="pg-strip" role="group" aria-label="Choose a day" hidden></div><div id="pt-parts"></div></section>
     <section id="desk-day" aria-labelledby="desk-date" hidden><div id="desk-head"><h2 id="desk-date"></h2><span id="desk-turn"></span><span id="desk-sum"></span></div></section>
     <header id="hero" hidden>
       <div id="date-row"><p id="date"></p><span id="date-sum"></span><button type="button" id="day-back" class="link" hidden>Back to today</button></div>
@@ -129,6 +129,7 @@
   <div id="work" class="view" hidden><div class="in lead-page">
     <h1 id="work-name" class="sr">Tasks</h1>
     <div id="work-back" hidden><section id="backlog">
+      <button type="button" id="back-day" class="link" hidden></button>
       <div id="back-head"><h2 id="back-name">Backlog</h2><span id="back-sum"></span><span id="back-time"></span><button type="button" id="back-look" class="link">Find</button><details id="back-extra" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="back-many">Add many at once</button><button type="button" id="back-pick">Choose several</button><button type="button" id="back-sort">Go through them one by one</button><button type="button" id="back-show">Show only a part</button><button type="button" id="back-value">Value plans</button><button type="button" id="back-bin" hidden><span>Deleted</span> <span></span></button><button type="button" id="back-lists">Other lists</button></div></details></div>
       <form id="back-add" hidden><input id="back-text" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Find a task" placeholder="Find a task, with or without a day"><button id="back-go" class="link" hidden>Add</button></form>
       <div id="back-chosen" hidden></div><p id="back-part" hidden></p><p id="back-none" role="status" hidden></p>
@@ -406,7 +407,7 @@
 <script src="snap.js"></script>
 <script src="private.js"></script>
 <script src="parts.js"></script>
-<script src="one-page.js"></script><script src="day-cal.js"></script>
+<script src="one-page.js"></script><script src="day-cal.js"></script><script src="day-side.js"></script>
 <script src="anyai.js"></script>
 <script src="sync-core.js"></script><script src="sync.js"></script><script src="phone.js"></script>
 <script src="front.js"></script>

@@ -92,7 +92,7 @@ function readyOther(base, x, date, taken) {
 /* By itself once a day, on a day of work with nothing planned yet, and with at least two things to do. Otherwise with a tap on "Plan my day". */
 function readyAuto(base, day1) { const now = planClock(), { hours } = day1; return base.own && data.about.noDay !== base.today && !hours.off && now >= 240 && now < hours.to - 60 && !day1.list.some((x) => x.from !== undefined) && !day1.plan && !day1.closed.length; }
 function readyNow(base, date, day1) {
-  ready1.plan = null; if (!base.ready || !vPlain(vNow())) return null; if (ready1.on && ready1.on < base.today) readyClear(); const open = ready1.on === date, auto = !open && !ready1.on && date === base.today && readyAuto(base, day1) && !realNeeds(base); if (!open && !auto) return null;
+  ready1.plan = null; if (!base.ready || !vPlain(vNow())) return null; if (ready1.on && ready1.on < base.today) readyClear(); const open = ready1.on === date, auto = !open && !ready1.on && date === base.today && dc1.hand !== date && readyAuto(base, day1) && !realNeeds(base); if (!open && !auto) return null;
   const plan = readyPlan(base, date, open && ready1.mode === "fix"); if (auto && plan.rows.length < 2) return null; if (!plan.rows.length && !plan.left.length && !ready1.out.size) { readyClear(); return null; } if (auto) Object.assign(ready1, { on: date, mode: "plan" }); return (ready1.plan = plan);
 }
 /* Asked for with a tap. Without anything to plan the coach is asked, as before. */

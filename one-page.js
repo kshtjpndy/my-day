@@ -42,8 +42,8 @@ function pgFar(base, date, one, rows, times) {
   return { part, kind: "far", date, one, load, light, plan: date > base.today && base.ready && base.own && !load.off && !ready1.plan && !one.rows.some((x) => x.from !== undefined) && base.rank.length > 0 };
 }
 function pgHead(n) {
-  if (n.date < leadToday()) return []; const row = el("div", "row"), b = (text, id, run, look) => { const x = leadButton(text, run, look); x.id = x.dataset.keep = id; row.append(x); return x; }, add = () => openBox({ date: n.date }), back = () => $("day-pick").click(), plan = () => readyOpen("plan", n.date);
-  if (n.light.length) { b(t("Make it lighter"), "main-light", () => pgLighter(n.date), "main"); b(t("Add"), "main-add", add, "link"); } else if (n.plan) { b(t("Plan {day}", { day: nice(n.date, { weekday: "long" }) }), "main-plan", plan, "main"); b(t("Add"), "main-add", add, "link"); } else { b(t("Add"), "main-add", add, "main"); if (leadOnly()) b(t("From backlog"), "main-pick", back, "link"); } return [row];
+  if (n.date < leadToday()) return []; const row = el("div", "row"), b = (text, id, run, look) => { const x = leadButton(text, run, look); x.id = x.dataset.keep = id; row.append(x); return x; }, add = () => openBox({ date: n.date }), plan = () => readyOpen("plan", n.date);
+  if (n.light.length) { b(t("Make it lighter"), "main-light", () => pgLighter(n.date), "main"); b(t("Add"), "main-add", add, "link"); } else if (n.plan) { b(t("Plan {day}", { day: nice(n.date, { weekday: "long" }) }), "main-plan", plan, "main"); b(t("Add"), "main-add", add, "link"); } else { b(t("Add"), "main-add", add, "main"); } return [row];
 }
 
 /* ---- A day that is too full ---- */
@@ -74,7 +74,7 @@ async function pgAway(date, list) {
 }
 /* The lines of the day come before a card that asks for something. Where both don't fit, the card stands as one line under More. */
 function pgRoom() {
-  const card = [...$("turn").children].find((x) => !x.hidden && x.getClientRects().length), b = $("pt-ask"), bar = $("bar"); b.hidden = true; if (!pgOn() || pgWeek() || !card || $("turn").hidden || bar.hidden || !fitOn() || (vPlace() === "wide" ? !fitOver($("today"), fitLimit($("today"))).length : !dcOn())) return; const go = card.querySelector("button"); if (!go) return;
+  const card = [...$("turn").children].find((x) => !x.hidden && x.getClientRects().length), b = $("pt-ask"), bar = $("bar"); b.hidden = true; if (!pgOn() || pgWeek() || !card || $("turn").hidden || bar.hidden || (vPlace() === "wide" ? !sideLow() && (!fitOn() || !fitOver($("today"), fitLimit($("today"))).length) : !fitOn() || !dcOn())) return; const go = card.querySelector("button"); if (!go) return;
   b.hidden = false; b.textContent = go.textContent; b.onclick = () => go.click(); $("turn").hidden = true;
 }
 /* The parts of this page that only it has go when something else is shown. */
@@ -107,7 +107,7 @@ function pgTop(base, { all = false, shown = false, open = null } = {}) {
   set("pt-all", wide ? t("Hide again") : t("Hide"), () => partPick(null, { part: "day" }), shown).setAttribute("aria-label", t("Hide again")); set("pt-now", t("Today"), () => pgGo(today), (far && (wide || Lead.monday(at) !== here)) || (week && monday !== here && wide));
   set("pt-week", week ? (wide ? t("Back to today") : t("Day")) : wide ? t("Whole week") : t("Week"), () => (week ? (wkClear(), pgGo(today)) : (page1.monday = Lead.monday(at) === here ? "" : Lead.monday(at), planTab("week", true))));
   const turn = $("pg-turn"); turn.hidden = !week || Boolean(week1.plan); if (!turn.hidden) leadKeep(turn, () => { const a = vMini(V_LEFT, t("The week before"), () => pgTurn(Lead.plus(monday, -7)), "pg<"), b = vMini(V_RIGHT, t("The week after"), () => pgTurn(Lead.plus(monday, 7)), "pg>"); a.disabled = monday <= Lead.plus(here, -28); return [a, b]; }); else turn.replaceChildren();
-  set("pt-open", all ? t("Show less") : t("Show all"), open, !week && Boolean(open)); set("pt-pick", "", null, leadOnly() && !week && at >= today); set("pt-meet", "", null, !week && at >= today); set("pt-hours", "", null, false); set("pt-times", "", null, false); set("pt-whole", "", null, false); set("pt-plan", t("Plan my week"), () => wkOpen(), base.ready && base.own && !week1.plan); set("pt-look", t("Look at my week"), () => openWeek()); set("pt-habits", t("My habits this week"), () => pgHabits()); set("pt-close", t("Close the day"), () => readyEvening(), !week && at === today && base.ready && base.own && !vPad().shut?.[today]); set("pt-ways", "", null, false); set("pt-set", t("Settings"), pgSettings);
+  set("pt-open", all ? t("Show less") : t("Show all"), open, !week && Boolean(open)); set("pt-pick", "", null, false); set("pt-list", "", () => planTab("backlog"), week); set("pt-meet", "", null, !week && at >= today); set("pt-hours", "", null, false); set("pt-times", "", null, false); set("pt-whole", "", null, false); set("pt-plan", t("Plan my week"), () => wkOpen(), base.ready && base.own && !week1.plan); set("pt-look", t("Look at my week"), () => openWeek()); set("pt-habits", t("My habits this week"), () => pgHabits()); set("pt-close", t("Close the day"), () => readyEvening(), !week && at === today && base.ready && base.own && !vPad().shut?.[today]); set("pt-ways", "", null, false); set("pt-set", t("Settings"), pgSettings);
 }
 /* Everything that is set once, in one place. */
 function pgSettings() {

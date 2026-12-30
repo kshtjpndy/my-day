@@ -2,7 +2,7 @@
 /* My day as a calendar: Morning, Work and Evening stand open under each other, each with its hours, and everything that has a time lies there as a block. A part closes only
    when somebody closes it, and stays closed on that device (coach/views, shut). In the hours of work what is private is one line, as before (private.js).
    A block is moved by dragging, with a finger after holding it for a moment; with a mouse its edges make it longer or shorter, and drawing on free time adds something. A tap opens one
-   card with priority, day, start, end and length (hourOpen in hours.js). What has no time stands beside the calendar on a computer, and on top of its part on a phone.
+   card with priority, day, start, end and length (hourOpen in hours.js). What has no time stands beside the calendar on a computer, on top of the backlog (day-side.js), and on top of its part on a phone.
    The hours share the height of the window. Short things get more height than their minutes, so that each can be read and stands under the one before it; only if that isn't enough does the calendar scroll in itself. */
 const DAY_CAL = { wide: { least: 22, most: 66, block: 25 }, phone: { least: 40, most: 60, block: 44 }, usual: 46, hold: 330, gut: 50 };
 const DC_WAYS = [["", w("The whole day"), w("Morning, Work and Evening are open. A tap on a name closes one, and it stays closed until you open it")], ["now", w("What fits the time"), w("Work in the hours of work, before and after it what is personal")], ["work", w("Always work"), w("The other parts stay one line each")], ["own", w("Always personal"), w("Work stays one line")]];
@@ -95,10 +95,9 @@ function dcFill(sec, id, mine, c) {
   list.append(...[...timed].sort((p, q) => p.from - q.from).map((r) => dcBlock(r, c)), ...on.map((r) => { const li = el("li", "dc-ev is-on", t("{title}, until {time}", { title: planTitle(r.x.title, 40), time: hourText(dcSpan(r)[1]) })); li.setAttribute("aria-hidden", "true"); dc1.rows.set(li, { ...r, from: lo, x: { ...r.x, mins: dcSpan(r)[1] - lo } }); return li; }));
   dc1.cals.set(box, { id, lo, hi, segs: [] }); if (c.date >= leadToday()) dcFreeTaps(box, id, c);
 }
-/* Beside the calendar on a computer: what is now, what has no time, and what the page asks. */
+/* Beside the calendar on a computer: what is now, what the page asks, and the backlog (day-side.js). On a phone one line opens it. */
 function dcSide(home, c, main, turn) {
-  let side = $("dc-side"); if (vPlace() !== "wide") { side?.remove(); home.append(main, turn); return; } if (!side) { side = el("div"); side.id = "dc-side"; } home.append(side); let any = side.querySelector("#dc-any"); if (!any) { any = el("section"); any.id = "dc-any"; } side.append(main, any, turn);
-  const loose = c.rows.filter((r) => r.from === null && (c.open.has(r.part) || !privHidden() || r.part === "work")); any.hidden = !loose.length; leadKeep(any, () => { const h = el("h2", "", t("Without a time")), ul = el("ul", "pt-list"); ul.append(...loose.map((r) => dcBare(r, c))); return loose.length ? [h, ul] : []; });
+  if (vPlace() !== "wide") { sideOff(); home.append(sideDoor(), main, turn); return; } $("dc-door")?.remove(); let side = $("dc-side"); if (!side) { side = el("div"); side.id = "dc-side"; } if (side.parentNode !== home) home.append(side); const parts = [main, turn, $("backlog")]; if (parts.some((x, i) => side.children[i] !== x)) side.append(...parts); sideAny(c); // moving the list would send it back to its top
 }
 /* On a computer the button of now stands apart from its block, so it says what it is for. */
 function dcNamed(n) { if (vPlace() !== "wide" || !n.row || !["task", "habit"].includes(n.kind) || $("ready-use")) return; const { x } = n.row, now = planClock(), from = n.row.from, p = el("p", "dc-when", from === null ? t("Now") : from > now + 5 ? t("At {time}", { time: hourText(from) }) : x.mins && from + x.mins > now ? t("Now, until {time}", { time: hourText(from + x.mins) }) : t("Now")); $("main-box").prepend(p, el("h3", "dc-what", planTitle(x.title, 90))); }
@@ -129,45 +128,46 @@ function dcRules(box, c) {
 /* The line of now, which moves on by itself. */
 function dcNow(box, c) { const rules = box.firstChild; rules.querySelector("i")?.remove(); const now = planClock(); if (pgDate() !== leadToday() || now < c.lo || now >= c.hi) return; const x = el("i"); x.style.top = `${dcY(c, now)}px`; rules.append(x); }
 setInterval(() => { if (!document.hidden && loaded && dcOn()) for (const [box, c] of dc1.cals) if (box.isConnected && c.segs.length) dcNow(box, c); }, 30000);
-/* Things at the same time share the width. */
+/* Things at the same time share the width. Each says when it begins, so that one can see why; only where that leaves no room for the name, as on a phone, the name comes first. */
 function dcPlace(c, block) {
   const high = dcY(c, c.hi), rows = c.blocks.map((x) => { const y = dcY(c, x.from), tall = Math.max(block, dcY(c, x.to) - y - 2), top = Math.max(0, Math.min(y + 1, high - tall)); return { ...x, top, tall, end: top + tall }; }); let group = [], last = -1;
-  const close = () => { const lanes = []; for (const x of group) { let i = lanes.findIndex((y) => y <= x.top + 1.5); if (i < 0) i = lanes.length; lanes[i] = x.end; x.lane = i; } for (const x of group) { x.li.style.setProperty("--lane", x.lane); x.li.style.setProperty("--lanes", lanes.length); x.li.classList.toggle("is-tight", lanes.length > 1); const name = x.li.querySelector(".plan-name"); x.li.classList.remove("is-short"); if (name && name.scrollWidth > name.clientWidth + 1) x.li.classList.add("is-short"); } group = []; };
+  const close = () => { const lanes = []; for (const x of group) { let i = lanes.findIndex((y) => y <= x.top + 1.5); if (i < 0) i = lanes.length; lanes[i] = x.end; x.lane = i; } for (const x of group) { x.li.style.setProperty("--lane", x.lane); x.li.style.setProperty("--lanes", lanes.length); x.li.classList.toggle("is-tight", lanes.length > 1); const name = x.li.querySelector(".plan-name"); const cut = () => name && name.scrollWidth > name.clientWidth + 1; x.li.classList.remove("is-short", "is-bare"); if (cut()) x.li.classList.add("is-short"); if (lanes.length > 1 && x.li.offsetWidth < 210 && cut()) x.li.classList.add("is-bare"); } group = []; };
   for (const x of rows) { x.li.style.top = `${x.top}px`; x.li.style.height = `${x.tall}px`; x.li.classList.toggle("is-low", x.tall < 48); if (group.length && x.top >= last - 1.5) close(); last = group.length ? Math.max(last, x.end) : x.end; group.push(x); } close();
 }
 /* Everything between the top of the page and what stands below the calendar. small: only a little, while the rest of the page is measured (fit.js). */
 function dcFit(root, limit, small) {
   if (root.id !== "today" || !dcOn()) return; const box = $("pt-parts"); if (dc1.hold === null) dc1.hold = box.scrollTop; if (small) { box.style.height = "120px"; return; } const wide = vPlace() === "wide"; box.style.height = ""; const top = box.getBoundingClientRect().top;
-  const under = wide ? 0 : ["main-box", "turn"].reduce((n, id) => n + ($(id).getClientRects().length ? $(id).offsetHeight : 0), 0), room = Math.max(120, Math.floor(limit - top - under - (wide ? 0 : 4))); dcLay(room); box.style.height = `${room}px`; const more = box.scrollHeight > room + 1; box.classList.toggle("is-long", more); if (!more) box.style.height = `${Math.min(room, box.scrollHeight)}px`;
-  const c = dc1.at, seen = c && `${c.date} ${c.n.part} ${vPlace()} ${privHidden()}`; if (more && c && dc1.seen !== seen) { dc1.seen = seen; const now = c.date === leadToday() ? planClock() : -1, all = [...dc1.cals].filter(([x]) => x.isConnected), i = all.find(([, y]) => now >= y.lo && now < y.hi) || all.find(([, y]) => y.id === c.n.part); if (i) { dc1.hold = i[0].getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + dcY(i[1], Math.max(i[1].lo, now)) - 90; } } box.scrollTop = dc1.hold; dc1.hold = null;
+  const under = wide ? 0 : ["dc-door", "main-box", "turn"].reduce((n, id) => n + ($(id)?.getClientRects().length ? $(id).offsetHeight : 0), 0), room = Math.max(120, Math.floor(limit - top - under - (wide ? 0 : 4))); dcLay(room); box.style.height = `${room}px`; const more = box.scrollHeight > room + 1; box.classList.toggle("is-long", more); if (!more) box.style.height = `${Math.min(room, box.scrollHeight)}px`;
+  const c = dc1.at, seen = c && `${c.date} ${c.n.part} ${vPlace()} ${privHidden()}`; if (more && c && dc1.seen !== seen) { dc1.seen = seen; const now = c.date === leadToday() ? planClock() : -1, all = [...dc1.cals].filter(([x]) => x.isConnected), i = all.find(([, y]) => now >= y.lo && now < y.hi) || all.find(([, y]) => y.id === c.n.part); if (i) { dc1.hold = i[0].getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + dcY(i[1], Math.max(i[1].lo, now)) - 90; } } box.scrollTop = dc1.hold; dc1.hold = null; sideFit();
 }
 
 /* ---- Moving ---- */
 /* Where the pointer is: a time on the hours, a day above them, or the place for what has no time. */
 function dcAt(px, py, grab, mins) {
-  const at = document.elementFromPoint(px, py), day = at?.closest?.(".pg-day"); if (day) return { day }; if (at?.closest?.("#dc-any")) return { loose: at.closest("#dc-any") }; const cal = at?.closest?.(".dc-cal"), c = cal && dc1.cals.get(cal); if (!c) return null;
+  const at = document.elementFromPoint(px, py), day = at?.closest?.(".pg-day"); if (day) return { day }; if (at?.closest?.("#dc-any")) return { loose: at.closest("#dc-any") }; if (at?.closest?.("#dc-side #backlog")) return { back: $("backlog") }; const cal = at?.closest?.(".dc-cal"), c = cal && dc1.cals.get(cal); if (!c) return null;
   const from = Math.max(c.lo, Math.min(hourSnap(dcMin(c, py - cal.getBoundingClientRect().top - grab)), Math.min(1440 - mins, c.hi - 15))); return { cal, c, from };
 }
 /* The place it would take, shown before it is let go. */
 function dcGhost(spot, mins, title = "") {
   document.querySelectorAll(".dc-ghost").forEach((x) => { if (x.parentNode !== spot?.cal) x.remove(); }); if (!spot?.cal) return; const { cal, c, from } = spot, box = cal.querySelector(".dc-ghost") || cal.appendChild(el("div", "dc-ghost")), y = dcY(c, from), end = dcY(c, Math.min(c.hi, from + mins)); box.style.top = `${y}px`; box.style.height = `${Math.max(22, end - y - 2)}px`; box.replaceChildren(el("b", "", title ? planTitle(title, 60) : hourSpan(from, mins)), el("small", "", title ? hourSpan(from, mins) : leadLong(mins)));
 }
-function dcOver(spot) { document.querySelectorAll(".dc-over").forEach((x) => { if (x !== spot?.day && x !== spot?.loose) x.classList.remove("dc-over"); }); (spot?.day || spot?.loose)?.classList.add("dc-over"); }
+function dcOver(spot) { document.querySelectorAll(".dc-over").forEach((x) => { if (![spot?.day, spot?.loose, spot?.back].includes(x)) x.classList.remove("dc-over"); }); (spot?.day || spot?.loose || spot?.back)?.classList.add("dc-over"); }
 /* A drag from start to end, the same for a mouse and a finger. */
 function dcTravel(li, r, c, py) {
   const { x } = r, mins = x.mins || (x.kind === "item" ? Math.min(480, deskNeed(x)) : x.kind === "habit" ? 15 : HOURS1.usual), grab = r.from === null ? 0 : Math.max(0, Math.min(py - li.getBoundingClientRect().top, 40)), all = $("pt-parts"); let spot = null, last = null, roll = 0; li.classList.add("is-drag"); document.body.classList.add("dc-moving"); dc1.busy = true;
   /* Near the upper or lower edge the list moves on by itself, as long as it is held there; not where the block was picked up. */
   const edge = () => { const r1 = all.getBoundingClientRect(); if (!last || !all.classList.contains("is-long") || Math.abs(last[1] - py) < 12) return 0; const [px, y] = last; if (px < r1.left || px > r1.right) return 0; return y < r1.top + 60 && y > r1.top - 12 && y < py ? -6 : y > r1.bottom - 36 && y > py ? 6 : 0; };
-  const look = ([px, y]) => { spot = dcAt(px, y, grab, mins); if (x.offer && !spot?.cal && !spot?.loose) spot = null; dcOver(spot); dcGhost(spot, mins, x.title); }, on = () => { roll = 0; const by = edge(), was = all.scrollTop; if (!by) return; all.scrollTop += by; if (all.scrollTop !== was) { look(last); roll = requestAnimationFrame(on); } };
+  const look = ([px, y]) => { spot = dcAt(px, y, grab, mins); if (x.offer && !spot?.cal && !spot?.loose && !spot?.back) spot = null; if (spot?.back && sideHas(x)) spot = null; dcOver(spot); dcGhost(spot, mins, x.title); }, on = () => { roll = 0; const by = edge(), was = all.scrollTop; if (!by) return; all.scrollTop += by; if (all.scrollTop !== was) { look(last); roll = requestAnimationFrame(on); } };
   return { to(px, y) { last = [px, y]; look(last); roll ||= requestAnimationFrame(on); },
     end(keep) { cancelAnimationFrame(roll); li.classList.remove("is-drag"); document.body.classList.remove("dc-moving"); dcGhost(null); dcOver(null); dc1.busy = false; dc1.moved = true; setTimeout(() => { dc1.moved = false; }, 0); if (keep && spot) dcDrop(x, c.date, spot, mins); } };
 }
 function dcDrop(x, date, spot, mins) {
-  if (x.offer) return spot.cal ? readyWish(x, spot.from) : readyOut(x.key); if (spot.cal) return spot.from === x.from ? null : dcMove(x, date, spot.from, mins); if (spot.loose) return x.from === undefined || x.kind === "meet" ? null : dcLoose(x, date);
+  if (!x.offer && !spot.cal && x.from !== undefined) dc1.hand = date; // taken out by hand: the day isn't laid out anew by itself right after that, only when somebody asks (ready.js)
+  if (x.offer) return spot.cal ? readyWish(x, spot.from) : readyOut(x.key); if (spot.cal) return spot.from === x.from ? null : dcMove(x, date, spot.from, mins); if (spot.back) return sideDrop(x, date); if (spot.loose) return x.kind === "meet" ? null : x.from !== undefined ? dcLoose(x, date) : sideHas(x) ? vGo(x, `day:${date}`) : null;
   const to = spot.day.dataset.day; if (to === date || to < leadToday()) return null; if (x.kind === "habit" || (x.kind === "meet" && !x.id)) return toast(t("This stays on its day.")); return x.kind === "meet" ? dcMove(x, to, x.from, mins) : deskToday(x, null, to);
 }
 function dcHold(li, r, c) {
-  const skip = (event) => event.target.closest(".pt-sign,.dc-flag,.dc-cut,.dc-at,.dc-grip");
+  const skip = (event) => event.target.closest(".pt-sign,.tick,.dc-flag,.dc-cut,.dc-at,.dc-grip");
   /* With a mouse at once, after a few pixels. */
   li.addEventListener("pointerdown", (event) => { if (event.pointerType === "touch" || event.button || skip(event)) return; const px = event.clientX, py = event.clientY; let go = null; hourFollow((e) => { if (!go && Math.hypot(e.clientX - px, e.clientY - py) < 5) return; go ||= dcTravel(li, r, c, py); go.to(e.clientX, e.clientY); }, (keep) => go?.end(keep)); document.body.classList.remove("is-sizing"); });
   /* With a finger after a moment, so that the page can still be moved. */
