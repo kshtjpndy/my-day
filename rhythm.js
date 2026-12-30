@@ -56,10 +56,10 @@ async function ryHardDay(date) { const on = !ryHard(date); if (await vKeep({ har
 
 /* ---- Now ---- */
 /* The one thing that comes now, from the whole day. Something with a time comes when its time has come, and goes again after an hour and a half. */
-function ryNow(base, times = ryTimes(base)) {
+function ryNow(base, times = ryTimes(base), close = true) { /* close: whether the end of the day asks for its two minutes. On My day it waits under More. */
   const now = planClock(), { today } = base, part = ryPart(times, now), open = (privHidden() ? [] : ryAll()).filter((h) => ryOn(h, today) && !ryDone(h, today) && !ryOff(h, today)), due = (h) => h.at && planMinutes(h.at) <= now + 5 && now < planMinutes(h.at) + 90, mine = open.filter((h) => h.part === part && !h.at);
   if (now < times.up - 60 || now >= times.bed) return { part, kind: "night" };
-  if (part === "evening" && now >= times.bed - 60 && !vPad().shut?.[today]) return { part, kind: "close" };
+  if (close && part === "evening" && now >= times.bed - 60 && !vPad().shut?.[today]) return { part, kind: "close" };
   const timed = open.filter(due).sort((a, b) => a.at.localeCompare(b.at))[0]; if (timed) return { part, kind: "habit", h: timed };
   if (part !== "day" && mine.length) return { part, kind: "habit", h: mine[0] };
   if (part === "day" && !times.off) return { part, kind: "work" };

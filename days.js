@@ -12,9 +12,9 @@ function dayMove() {
   const hour = new Date().getHours(), week = new Date().getDay(), d = dayOf();
   if (weekDue() && wcOn()) return wcAsk();
   if (weekDue()) return { title: t("Look back at your week"), text: t("What got done, what slipped, and what comes first next week. About five minutes."), button: t("Review my week"), run: () => openWeek(), second: [t("Not now"), () => keepAbout({ noWeek: day() }).then(drawToday)] };
-  const close = readyClosing(); if (close) return close;
+  const close = readyClosing(), quiet = pgOn(); if (close) return quiet ? null : close; /* on My day it waits under More */
   if (d) {
-    if (d.closed || hour < EVENING) return null;
+    if (quiet || d.closed || hour < EVENING) return null;
     return { title: t("Close your day"), text: t("Two minutes: what got done, what is worth keeping as proof, and your first move tomorrow."), button: t("Close my day"), run: () => closeDay(d), second: [t("Just close it"), () => shutDay(d)] };
   }
   if (hour < 4 || hour >= EVENING || week === 0 || week === 6 || data.about.noDay === day() || data.about.intake === day() || workTop().length) return null; // with work to choose from, today has its priorities already

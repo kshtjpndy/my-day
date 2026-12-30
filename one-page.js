@@ -1,10 +1,10 @@
 "use strict";
 /* My day with everything on it: seven days stand above the parts of the day (parts.js), each with a small line for how full it is. A tap opens that day.
-   "Week" shows the whole week on the same page: a line for each day on a phone, and on a computer the parts of all seven days beside each other. What matters, the areas of life in focus
-   and the project that runs, stands below it, on a computer beside the day. So the pages Week and Life are no tabs any more.
+   "Week" shows the whole week on the same page: a line for each day on a phone, and on a computer the parts of all seven days beside each other. So the pages Week and Life are no tabs
+   any more. How the habits went this week, and the end of the day, wait under More: the page asks for neither.
    Nothing here is a list of its own. A day that is over shows what was done; in the hours of work the rest of life says only that it is private.
    Whoever wants the two tabs back finds that under More, Settings (apart: false in coach/life; true is Plan and Life in two tabs). */
-const page1 = { off: false, past: "", area: "", monday: "", far: false };
+const page1 = { off: false, past: "", monday: "", far: false };
 const pgOn = () => !page1.off && oneTab() && lifeNote().apart !== false, pgWeek = () => pgOn() && vNow().id === "week";
 /* The day that is shown. One that is over can be looked at, but nothing new is put there. */
 const pgDate = () => (pgOn() && page1.past) || planDate(), pgMonday = () => page1.monday || Lead.monday(leadToday()), pgDays = (monday) => [0, 1, 2, 3, 4, 5, 6].map((i) => Lead.plus(monday, i));
@@ -78,7 +78,7 @@ function pgRoom() {
   b.hidden = false; b.textContent = go.textContent; b.onclick = () => go.click(); $("turn").hidden = true;
 }
 /* The parts of this page that only it has go when something else is shown. */
-function pgFrame(on) { const page = on && pgOn(); $("day-week").hidden = !(pgOn() && partWay() === "hours"); if (page) return; for (const id of ["pg-strip", "pg-side", "pg-turn", "pt-now", "pt-week", "pt-open", "pt-plan", "pt-look", "pt-set", "pt-ask"]) $(id).hidden = true; for (const id of ["pg-strip", "pg-side", "pg-turn"]) $(id).replaceChildren(); $("today").classList.remove("is-far", "is-week"); $("pt-all").hidden = $("pt-ways").hidden = $("pt-hours").hidden = $("pt-meet").hidden = $("pt-times").hidden = false; $("pt-all").removeAttribute("aria-label"); $("pt-times").textContent = t("Other hours today"); page1.area = ""; }
+function pgFrame(on) { const page = on && pgOn(); $("day-week").hidden = !(pgOn() && partWay() === "hours"); if (page) return; for (const id of ["pg-strip", "pg-turn", "pt-now", "pt-week", "pt-open", "pt-plan", "pt-look", "pt-set", "pt-ask", "pt-habits", "pt-close"]) $(id).hidden = true; for (const id of ["pg-strip", "pg-turn"]) $(id).replaceChildren(); $("today").classList.remove("is-far", "is-week"); $("pt-all").hidden = $("pt-ways").hidden = $("pt-hours").hidden = $("pt-meet").hidden = $("pt-times").hidden = $("pt-whole").hidden = false; $("pt-all").removeAttribute("aria-label"); }
 
 /* ---- How full a day is ---- */
 /* The hours of work against what stands in them. On a day off: what is planned, against eight hours. */
@@ -107,63 +107,61 @@ function pgTop(base, { all = false, shown = false, open = null } = {}) {
   set("pt-all", wide ? t("Hide again") : t("Hide"), () => partPick(null, { part: "day" }), shown).setAttribute("aria-label", t("Hide again")); set("pt-now", t("Today"), () => pgGo(today), (far && (wide || Lead.monday(at) !== here)) || (week && monday !== here && wide));
   set("pt-week", week ? (wide ? t("Back to today") : t("Day")) : wide ? t("Whole week") : t("Week"), () => (week ? (wkClear(), pgGo(today)) : (page1.monday = Lead.monday(at) === here ? "" : Lead.monday(at), planTab("week", true))));
   const turn = $("pg-turn"); turn.hidden = !week || Boolean(week1.plan); if (!turn.hidden) leadKeep(turn, () => { const a = vMini(V_LEFT, t("The week before"), () => pgTurn(Lead.plus(monday, -7)), "pg<"), b = vMini(V_RIGHT, t("The week after"), () => pgTurn(Lead.plus(monday, 7)), "pg>"); a.disabled = monday <= Lead.plus(here, -28); return [a, b]; }); else turn.replaceChildren();
-  set("pt-open", all ? t("Show less") : t("Show all"), open, !week && Boolean(open)); set("pt-pick", "", null, leadOnly() && !week && at >= today); set("pt-meet", "", null, !week && at >= today); set("pt-hours", "", null, !week && at >= today); set("pt-times", at === today ? t("Other hours today") : t("Other hours that day"), null, !week && at >= today); set("pt-plan", t("Plan my week"), () => wkOpen(), base.ready && base.own && !week1.plan); set("pt-look", t("Look at my week"), () => openWeek()); set("pt-ways", "", null, false); set("pt-set", t("Settings"), pgSettings);
+  set("pt-open", all ? t("Show less") : t("Show all"), open, !week && Boolean(open)); set("pt-pick", "", null, leadOnly() && !week && at >= today); set("pt-meet", "", null, !week && at >= today); set("pt-hours", "", null, !week && at >= today); set("pt-times", "", null, false); set("pt-whole", "", null, false); set("pt-plan", t("Plan my week"), () => wkOpen(), base.ready && base.own && !week1.plan); set("pt-look", t("Look at my week"), () => openWeek()); set("pt-habits", t("My habits this week"), () => pgHabits()); set("pt-close", t("Close the day"), () => readyEvening(), !week && at === today && base.ready && base.own && !vPad().shut?.[today]); set("pt-ways", "", null, false); set("pt-set", t("Settings"), pgSettings);
 }
 /* Everything that is set once, in one place. */
 function pgSettings() {
+  const at = pgDate();
   leadOpen(t("Settings"), (body) => {
     const box = body.appendChild(el("div", "sort-to")), add = (name, about, run, on = true) => { if (!on) return; const b = box.appendChild(leadButton("", run)); b.append(el("b", "", name), el("small", "", about)); };
-    add(t("What this page shows"), t("Work, personal, everything, or the hours"), () => partSheet()); add(t("Change my hours"), t("When your work begins and ends"), () => leadSettings()); add(t("Private at work"), t("What others see in the hours of work"), () => privSheet()); add(t("All areas of life"), t("Health, mind, learning, career and money"), () => { leadClose(true); show("life"); });
+    add(t("What this page shows"), t("Work, personal, everything, or the hours"), () => partSheet()); add(t("Change my hours"), t("When your work begins and ends"), () => leadSettings()); add(at === leadToday() ? t("Other hours today") : t("Other hours that day"), t("Only for {day}", { day: nice(at, { weekday: "long", day: "numeric", month: "long" }) }), () => leadDaySheet(at), !pgWeek() && at >= leadToday()); add(t("Habits and times of my day"), t("Your whole day, from getting up to bed"), () => ryDoor()); add(t("Private at work"), t("What others see in the hours of work"), () => privSheet()); add(t("All areas of life"), t("Health, mind, learning, career and money"), () => { leadClose(true); show("life"); });
     add(t("Which AI answers"), t("Claude, ChatGPT or Copilot"), () => aiSheet()); add(t("Save a copy of my notes"), t("A file that you own"), () => copyFile()); add(t("About this app"), t("Phone and computer, and what is new"), () => phoneSheet(), !$("life-app").hidden); add(t("Week and Life as tabs"), t("The page as it was before"), () => { leadClose(true); pgSplit(true); });
   });
 }
 /* The two tabs come back, or go again. */
-async function pgSplit(on) { const was = lifeNote().apart ?? null; if (!(await vKeep({ apart: on ? false : null }, "life"))) return toast(t("That didn't save. Try again.")); Object.assign(page1, { area: "", past: "", monday: "" }); planTab("day"); toast(on ? t("Week and Life have a tab each again.") : t("Week and Life stand in My day now."), async () => { await vKeep({ apart: was }, "life"); planTab("day"); }); }
+async function pgSplit(on) { const was = lifeNote().apart ?? null; if (!(await vKeep({ apart: on ? false : null }, "life"))) return toast(t("That didn't save. Try again.")); Object.assign(page1, { past: "", monday: "" }); planTab("day"); toast(on ? t("Week and Life have a tab each again.") : t("Week and Life stand in My day now."), async () => { await vKeep({ apart: was }, "life"); planTab("day"); }); }
 
-/* ---- What matters ---- */
-/* Seven small circles: done, today, still to come, and a dot for a day without it. A day that was missed is only a dot. */
+/* ---- My habits this week ---- */
+/* Under More, for whoever wants to look: each habit with the seven days of the week that stands on the page. The page itself shows only what is to do.
+   Seven small circles: done, today, still to come, and a dot for a day without it. A day that was missed is only a dot. */
 const pgShown = () => (pgWeek() ? pgMonday() : Lead.monday(pgDate())); // the Monday of the week that stands on the page
-function pgDots(h, today) { const box = el("span", "pg-dots"); box.setAttribute("aria-hidden", "true"); for (const d of pgDays(pgShown())) { const on = ryOn(h, d) && !ryOff(h, d); box.append(el("i", ryDone(h, d) ? "is-on" : d === today && on ? "is-now" : d > today && on ? "" : "is-free")); } return box; }
-/* The project that needs somebody first, or is nearest to its end. */
-function pgWork(base) { if (!base.ready) return null; for (const { p, on } of LeadProject.list(base.s, base.ctx, { fits: false })) { if (!["late", "risk", "good", "none"].includes(on)) continue; const all = LeadProject.workOf(base.s, p.id), n = all.filter((x) => !Lead.isOpen(x)).length; if (all.length) return { p, n, m: all.length }; } return null; }
-function pgLine(name, what, side, run, key, say) { const li = el("li"), b = li.appendChild(vKept(leadButton("", run, "pg-line"), key)), text = b.appendChild(el("span", "pg-what")); text.append(el("b", "", name), el("small", "", what)); if (side) b.append(side); b.setAttribute("aria-label", [name, what, say].filter(Boolean).join(", ")); return li; }
-function pgMatters(base) {
-  const { today } = base, wide = vPlace() === "wide", hid = privHidden(), out = [], ul = el("ul", "pg-areas"), week = hid || !areaOn(base) ? null : areaWeek(base), work = pgWork(base), head = el("div", "pg-head"); head.append(el("h2", "", t("What matters")));
-  if (hid) head.append(el("small", "", t("this week"))); else head.append(vKept(leadButton(t("All areas"), () => show("life"), "link"), "pg-all"));
-  if (!hid && lifeNew()) for (const x of [...lifeRows().on].sort((a, b) => Number(!lifeHabit(a.id)) - Number(!lifeHabit(b.id)))) { const h = lifeHabit(x.id), n = h && lifeWeek(h, pgShown()), tasks = week ? areaTasks(week[x.id]) : ""; ul.append(pgLine(t(x.name), h ? `${planTitle(ryName(h, today), 34)}${wide ? `, ${t("{n} of {m}", { n: n.n, m: n.want })}` : ""}` : tasks || t("Next step"), h ? pgDots(h, today) : null, () => pgOpen(x.id), `pa${x.id}`, n?.text)); }
-  if (work) { const dots = el("span", "pg-dots"); dots.setAttribute("aria-hidden", "true"); if (work.m <= 7) for (let i = 0; i < work.m; i++) dots.append(el("i", i < work.n ? "is-on" : "")); ul.append(pgLine(t("Work"), t("{name}, {n} of {m} steps", { name: planTitle(work.p.name, wide ? 26 : 18), n: work.n, m: work.m }), dots, () => projOpen(work.p.id), "pawork")); }
-  if (hid) { const li = el("li", "pg-hid"); li.append(el("span", "", t("Your life, private until {time}", { time: privOver() })), vKept(leadButton(t("Show"), () => privShow(), "link"), "pg-show")); ul.append(li); } else if (!ul.childElementCount) out.push(el("p", "soft pg-none", t("Nothing is in focus yet. Choose one area and begin with one small habit.")));
-  return [head, ...(ul.childElementCount ? [ul] : []), ...out];
+function pgDots(h, today, monday) { const box = el("span", "pg-dots"); box.setAttribute("aria-hidden", "true"); for (const d of pgDays(monday)) { const on = ryOn(h, d) && !ryOff(h, d); box.append(el("i", ryDone(h, d) ? "is-on" : d === today && on ? "is-now" : d > today && on ? "" : "is-free")); } return box; }
+function pgHabits(monday = pgShown()) {
+  if (privStop(() => pgHabits(monday))) return; const here = Lead.monday(leadToday()), name = monday === here ? t("My habits this week") : monday < here ? t("My habits that week") : t("My habits next week");
+  leadOpen(name, (body) => { const box = body.appendChild(el("div", "pg-habits")); box.id = "pg-habits"; box.dataset.monday = monday; pgFillHabits(box); }, { again: () => pgHabits(monday) });
+}
+function pgFillHabits(box) {
+  const { monday } = box.dataset, today = leadToday(), all = ryAll(), then = (run) => () => { lead.after = () => pgHabits(monday); run(); };
+  leadKeep(box, () => {
+    const ul = el("ul", "pg-areas"), row = el("div", "row"); row.append(vKept(leadButton(t("Add a habit"), then(() => ryEdit(null)), all.length ? "link" : "main"), "ph-add"), vKept(leadButton(t("All areas of life"), () => { leadClose(true); show("life"); }, "link"), "ph-all"));
+    for (const h of all) { const area = LIFE.find((x) => lifeHabit(x.id)?.id === h.id), n = Math.min(ryCount(h, monday), 7), want = ryWant(h), li = ul.appendChild(el("li")), b = li.appendChild(vKept(leadButton("", area ? () => pgOpen(area.id, () => pgHabits(monday)) : then(() => ryEdit(h)), "pg-line"), `ph${h.id}`)), what = b.appendChild(el("span", "pg-what")), says = t("{n} of {m} days", { n, m: want }); what.append(el("b", "", h.name), el("small", "", [area ? t(area.name) : "", says].filter(Boolean).join(", "))); b.append(pgDots(h, today, monday)); b.setAttribute("aria-label", [h.name, area ? t(area.name) : "", says].filter(Boolean).join(", ")); }
+    return [el("p", "soft", all.length ? t("Monday to Sunday. Full is done, a ring is today, a dot is a day without it.") : t("No habit yet. One small one is enough to begin with.")), ...(all.length ? [ul] : []), row];
+  });
 }
 
 /* ---- One area ---- */
-/* Beside the day on a computer, else on a sheet. */
-function pgOpen(id) { if (privStop(() => pgOpen(id))) return; life1.aim = false; if (vPlace() === "wide" && partsOn() && !pgWeek()) { page1.area = id; return drawPlanDay(); } leadOpen(t(lifeOf(id).name), (body) => { const box = body.appendChild(el("div", "pg-side")); box.id = "pg-area"; box.dataset.area = id; pgFill(box); }, { again: () => pgOpen(id) }); }
+/* On a sheet. back: where it was opened from. */
+function pgOpen(id, back) { if (privStop(() => pgOpen(id, back))) return; life1.aim = false; leadOpen(t(lifeOf(id).name), (body) => { const box = body.appendChild(el("div", "pg-side")); box.id = "pg-area"; box.dataset.area = id; pgFill(box); }, { back, again: () => pgOpen(id, back) }); }
 function pgFill(box) { const x = lifeOf(box.dataset.area); if (!x || (life1.aim && box.contains(document.activeElement) && document.activeElement.id === "life-aim")) return; leadKeep(box, () => pgArea(x)); }
-/* Something was changed: what is open is drawn again. The page Life keeps no second copy of the fields. */
-function pgFresh() { if (tab !== "life") $("life-side").replaceChildren(); const box = $("pg-area"); if (box) pgFill(box); else if (page1.area && partsOn() && !pgWeek() && vPlace() === "wide") pgSide(planBase()); }
+/* Something was changed: the sheet that is open is drawn again. The page Life keeps no second copy of the fields. */
+function pgFresh() { if (tab !== "life") $("life-side").replaceChildren(); const box = $("pg-area"), list = $("pg-habits"); if (box) pgFill(box); if (list) pgFillHabits(list); }
 const pgFact = (name, what, run, key) => { const li = el("li"); li.append(run ? vKept(leadButton(name, run, "plan-name"), key) : el("span", "", name), el("small", "", what)); return li; };
 function pgArea(x) {
-  const today = leadToday(), h = lifeIn(x.id) ? lifeHabit(x.id) : null; if (!h) return lifePanel(x).slice(1); const { n, want } = lifeWeek(h), done = ryDone(h, today), past = ryPast(h, today), base = planBase(), facts = el("ul", "pg-facts"), row = el("div", "row life-go"), fold = el("details", "lead-more"), more = el("div", "row life-foot"), again = (run) => () => { if ($("pg-area")) lead.after = () => pgOpen(x.id); run(); };
+  const today = leadToday(), h = lifeIn(x.id) ? lifeHabit(x.id) : null; if (!h) return lifePanel(x).slice(1); const { n, want } = lifeWeek(h), done = ryDone(h, today), past = ryPast(h, today), base = planBase(), facts = el("ul", "pg-facts"), row = el("div", "row life-go"), fold = el("details", "lead-more"), more = el("div", "row life-foot"), again = (run) => () => { const back = lead.sheet?.back; if ($("pg-area")) lead.after = () => pgOpen(x.id, back); run(); };
   facts.append(pgFact(h.name, [h.at || (h.after ? t("after {what}", { what: h.after }) : ""), h.mins ? leadLong(h.mins) : ""].filter(Boolean).join(", "))); if (h.small && h.small !== h.name) facts.append(pgFact(t("On a hard day"), h.small)); if (past.length) facts.append(pgFact(past.length === 1 ? t("Last week") : t("Last {n} weeks", { n: past.length }), t("{list} days", { list: past.join(", ") })));
   if (areaOn(base) && base.ready) { const tasks = areaWeek(base)[x.id].filter((y) => !y.done); for (const y of tasks.slice(0, innerHeight < 700 ? 1 : 3)) facts.append(pgFact(planTitle(y.title, 50), y.date === today ? t("today") : nice(y.date, { weekday: "long" }), again(() => planOpen(y)), `pf${y.key}`)); }
   row.append(vKept(leadButton(done ? t("Not done yet") : t("Done today"), () => ryTick(h, today, !done).then(pgFresh), done ? "" : "main"), "pg-done"), vKept(leadButton(t("Change"), again(() => ryEdit(h)), "link"), "pg-change"), vKept(leadButton(t("Let it rest"), () => lifeRest(x.id).then(pgFresh), "link"), "pg-rest"));
   const [said, remind] = lifeRemind(h); remind.className = "link"; more.append(...(x.id === "learning" ? [leadButton(t("Start today's ten minutes"), () => startMode("next"), "link")] : []), ...(x.id === "career" ? [leadButton(t("Next step"), () => show("growth"), "link")] : []), remind, leadButton(t("Add a task"), () => areaAdd(x), "link"), ...x.doors().map(([name, run]) => leadButton(name, run, "link"))); fold.append(el("summary", "", t("More")), ...(said ? [said] : []), more); fold.open = Boolean(document.querySelector(".pg-side .lead-more")?.open);
   return [lifeWant(x), lifeDay(h, today), el("p", "soft", n >= want ? t("{n} of {m} this week. That is enough.", { n, m: want }) : t("{n} of {m} this week. One missed day breaks nothing.", { n, m: want })), facts, row, fold];
 }
-/* What stands beside the day on a computer. */
-function pgSide(base) {
-  const box = $("pg-side"), on = vPlace() === "wide" && !pgWeek(); box.hidden = !on; if (!on || (page1.area && privHidden())) page1.area = ""; if (!on) return box.replaceChildren(); const x = lifeOf(page1.area); if (x && life1.aim && box.contains(document.activeElement) && document.activeElement.id === "life-aim") return;
-  leadKeep(box, () => { if (!x) return pgMatters(base); const head = el("div", "pg-head"); head.append(el("h2", "", t(x.name)), vKept(leadButton(t("Close"), () => { page1.area = ""; drawPlanDay(); box.querySelector(`[data-keep=pa${x.id}]`)?.focus({ preventScroll: true }); }, "link"), "pg-close")); return [head, ...pgArea(x)]; });
-}
 
 /* ---- The whole week ---- */
 function pgDrawWeek(base) {
-  const wide = vPlace() === "wide", { plan } = week1, { today } = base, days = plan ? plan.days.map((f) => f.date) : pgDays(pgMonday()), all = days.map((d) => { const x = pgAll(base, d, plan); return { d, ...x, load: pgLoad(base, d, x.one) }; }), box = $("pt-parts"), main = $("main-box"), home = $("parts"), at = document.activeElement, had = main.contains(at) ? at.dataset.keep : ""; pgTop(base); pgStrip(base); pgSide(base); home.classList.remove("is-all"); box.style.gridTemplateColumns = ""; home.append(main, $("turn")); $("turn").hidden = !wkAsk(base); part1.seen = "";
+  const wide = vPlace() === "wide", { plan } = week1, { today } = base, days = plan ? plan.days.map((f) => f.date) : pgDays(pgMonday()), all = days.map((d) => { const x = pgAll(base, d, plan); return { d, ...x, load: pgLoad(base, d, x.one) }; }), box = $("pt-parts"), main = $("main-box"), home = $("parts"), at = document.activeElement, had = main.contains(at) ? at.dataset.keep : ""; pgTop(base); pgStrip(base); home.classList.remove("is-all"); box.style.gridTemplateColumns = ""; home.append(main, $("turn")); $("turn").hidden = !wkAsk(base); part1.seen = "";
   main.replaceChildren(...(plan ? wkHead(plan).filter(Boolean) : [])); main.hidden = !main.childElementCount; if (had) [...main.querySelectorAll("[data-keep]")].find((x) => x.dataset.keep === had)?.focus({ preventScroll: true });
-  if (!wide) return leadKeep(box, () => { const ul = el("ul", "pg-days"), low = el("section", "pg-low"); all.forEach((x) => ul.append(pgDayLine(base, x, plan))); low.append(...pgMatters(base)); return [ul, ...(plan ? [] : [low])]; });
+  if (!wide) return leadKeep(box, () => { const ul = el("ul", "pg-days"); all.forEach((x) => ul.append(pgDayLine(base, x, plan))); return [ul]; });
   /* As many lines in a day as the window has room for, first with long names on one line; the rest is one tap away. */
-  for (const [most, tight] of [[7, false], [7, true], [6, true], [5, true], [4, true], [3, true], [2, true], [1, true]]) { box.classList.toggle("is-tight", tight); leadKeep(box, () => [pgGrid(base, all, most, plan), ...(plan ? [] : [Object.assign(el("section", "pg-low"), {})])]); if (!plan) box.lastChild.append(...pgMatters(base)); const bar = $("bar").getBoundingClientRect(), low = Math.min(bar.height ? bar.top : innerHeight, fitOn() ? fitLimit($("today")) : 1e6); if (Math.max(box.getBoundingClientRect().bottom, main.hidden ? 0 : main.getBoundingClientRect().bottom) <= low - 6) break; }
+  for (const [most, tight] of [[7, false], [7, true], [6, true], [5, true], [4, true], [3, true], [2, true], [1, true]]) { box.classList.toggle("is-tight", tight); leadKeep(box, () => [pgGrid(base, all, most, plan)]); const bar = $("bar").getBoundingClientRect(), low = Math.min(bar.height ? bar.top : innerHeight, fitOn() ? fitLimit($("today")) : 1e6); if (Math.max(box.getBoundingClientRect().bottom, main.hidden ? 0 : main.getBoundingClientRect().bottom) <= low - 6) break; }
 }
 /* A day as one line: what comes first on it, and how full it is. */
 function pgDayLine(base, { d, one, rows, load }, plan) {
