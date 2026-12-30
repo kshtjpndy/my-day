@@ -37,16 +37,16 @@ function boxRoute(text) {
 const BOX_GOES = { task: w("Goes to your tasks"), coach: w("Goes to your coach"), meeting: w("Goes to your meetings"), day: w("Plans the day with this"), week: w("Opens the review of your week"), photo: w("Reads your meetings from a picture") };
 /* Words that ask for slides are kept as a task, and the person hears where slides are made. */
 const boxSlides = (text) => { const x = text.trim().toLowerCase().replace(/^(please|pls)\s+/, ""); return !/\n/.test(x) && (BOX_MAKE.test(x) || BOX_NAMED.test(x)); };
-const box1 = { ask: false, wait: false, slot: null, wish: null }; // slot: the free time or the day it was opened from. ask: they tapped the arrow and it wasn't clear where to. wait: the last spoken words are still arriving
-/* From a free time something to do is meant, unless the words plainly say another thing. */
-const boxTo = (text = $("box-text").value) => boxRoute(text) || (box1.slot && text.trim() ? "task" : "");
-function openBox(slot = null) { const add = $("add"); box1.slot = slot; $("box-ask").textContent = !slot ? t("What do you want to do?") : slot.life ? t("What do you want to do for yourself?") : slot.from !== undefined ? t("What will you do at {time}?", { time: Lead.clockText(slot.from) }) : slot.date === leadToday() ? t("What has to be done today?") : t("What has to be done on {day}?", { day: nice(slot.date, { weekday: "long" }) }); $("box-life").checked = Boolean(slot?.life); if (!add.open) { add.showModal(); add.append($("toast")); } drawBox(); fit($("box-text")); $("box-text").focus(); }
+const box1 = { ask: false, wait: false, slot: null, wish: null, picked: {} }; // slot: the free time or the day it was opened from. ask: they tapped the arrow and it wasn't clear where to. wait: the last spoken words are still arriving. picked: what was tapped on the card (quick.js)
+/* One short line that isn't plainly for another place is something to add: it is shown first, and the other places stay one tap away. */
+const boxLine = (text) => { const x = text.trim(); return Boolean(x) && x.length <= 160 && !/\n|\?$/.test(x) && /\p{L}/u.test(x) && workReady(); };
+const boxTo = (text = $("box-text").value) => boxRoute(text) || (text.trim() && (box1.slot || boxLine(text)) ? "task" : "");
+function openBox(slot = null) { const add = $("add"); box1.slot = slot; box1.picked = {}; $("box-ask").textContent = slot?.part ? (slot.part === "morning" ? t("What do you want to do in the morning?") : slot.part === "evening" ? t("What do you want to do in the evening?") : t("What do you want to do?")) : !slot ? t("What do you want to do?") : slot.life ? t("What do you want to do for yourself?") : slot.from !== undefined ? t("What will you do at {time}?", { time: Lead.clockText(slot.from) }) : slot.date === leadToday() ? t("What has to be done today?") : t("What has to be done on {day}?", { day: nice(slot.date, { weekday: "long" }) }); $("box-life").checked = Boolean(slot?.life); if (!add.open) { add.showModal(); add.append($("toast")); } drawBox(); fit($("box-text")); $("box-text").focus(); }
 /* What was typed stays in the box until something has taken it. */
-function closeBox() { const add = $("add"); if (!add.open) return; boxQuiet(); add.close(); document.body.append($("toast")); box1.slot = null; }
+function closeBox() { const add = $("add"); if (!add.open) return; boxQuiet(); add.close(); document.body.append($("toast")); box1.slot = null; box1.picked = {}; }
 function drawBox() {
   const text = $("box-text").value, to = boxTo(text), says = !loaded ? "" : box1.ask && !to && text.trim() ? t("Where should this go? Tap one.") : to ? t(BOX_GOES[to]) : ""; if ($("box-goes").textContent !== says) $("box-goes").textContent = says;
-  $("box-own").hidden = !(ryFrame() && (to === "task" || (box1.slot?.life && !text.trim())));
-  $("box-to").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.to === to))); $("box-to").classList.toggle("asks", says !== "" && !to); $("box-to").querySelector('[data-to="coach"]').hidden = !text.trim() || !["", "coach"].includes(to); // the coach is offered for words that may be a question
+  $("box-to").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.to === to))); $("box-to").classList.toggle("asks", says !== "" && !to); $("box-to").querySelector('[data-to="coach"]').hidden = !text.trim() || !["", "coach"].includes(boxRoute(text)); // the coach is offered for words that may be a question
  
   if (ears && !refused.ears && !$("box-mic").childElementCount) $("box-mic").append(...micFor($("box-text"), "box-speak", { look: "round quiet", icon: "i-mic" })); if (refused.ears) $("box-mic").replaceChildren(); drawWish();
 }
@@ -55,7 +55,7 @@ function drawNews() {
   const box = $("news"); box.hidden = data.about.news === "s4" || (ALONE && !data.hasAbout); if (box.hidden || box.childElementCount) return; const list = el("ul"), row = el("div", "row");
   [t("Your day stands there as blocks of time. What has no day yet waits under Backlog, and one tap gives it the next free time."), t("The line at the bottom takes whatever you want to do, on every page, and shows it to you first."), t("Your layouts and the text size are behind the small sign at the top right.")].forEach((x) => list.append(el("li", "", x))); row.append(leadButton(t("Got it"), (b) => { b.disabled = true; keepAbout({ news: "s4" }).then((ok) => { b.disabled = false; if (ok) { data.about.news = "s4"; drawNews(); drawFront(); } }); })); box.append(el("h2", "", t("This page is simpler now")), list, row);
 }
-const boxEmpty = () => { $("box-text").value = ""; box1.ask = false; fit($("box-text")); drawBox(); };
+const boxEmpty = () => { $("box-text").value = ""; box1.ask = false; box1.picked = {}; fit($("box-text")); drawBox(); };
 /* Spoken words go on arriving until listening has really ended. */
 async function boxQuiet() { if (ears?.active() && micFor.at === "box-speak") await Promise.race([ears.stop().catch(() => {}), new Promise((done) => setTimeout(done, 2500))]); } // if listening never answers, the box goes on without it
 /* What keeps the words here instead of sending them to the coach. A private chat is kept nowhere, so it is never replaced by this. */
@@ -67,8 +67,8 @@ async function boxDay() { await boxQuiet(); const text = $("box-text").value.tri
 async function boxGo(to) {
   if (box1.wait) return; box1.wait = true; try { await boxQuiet(); } finally { box1.wait = false; }
   const box = $("box-text"), text = box.value.trim(); if (!loaded) return toast(t("Your notes are still loading. Try again in a moment."));
-  if (to === "task") { if (!text) { box.focus(); return; } if (text.length > 300 && !/\n/.test(text)) return sample ? leadAsk({ words: text }) : leadRows(text, { box }); if (/\n/.test(text)) return leadRows(text, { box }); const timed = box1.slot?.from === undefined ? wishSlot(text) : null; await leadCapture(box, $("box-go"), timed ? timed.plain : boxTask(text), timed?.slot || box1.slot); if (!box.value.trim()) closeBox(); return; }
-  if (to === "meeting") return leadMeeting("", { ...(text ? boxMeeting(text) : {}), ...(box1.slot && { date: box1.slot.date, from: box1.slot.from }) }, text ? box : null);
+  if (to === "task") { if (!text) { box.focus(); return; } if (text.length > 300 && !/\n/.test(text)) return sample ? leadAsk({ words: text }) : leadRows(text, { box }); if (/\n/.test(text)) return leadRows(text, { box }); if (!(await quickGo(text, box))) await leadCapture(box, $("box-go"), boxTask(text), box1.slot); if (!box.value.trim()) closeBox(); return; }
+  if (to === "meeting") return leadMeeting("", { ...(text ? boxMeeting(text) : {}), ...(box1.slot && { date: box1.slot.date, ...(box1.slot.from !== undefined && { from: box1.slot.from }) }) }, text ? box : null);
   if (to === "week") { openWeek(); return boxEmpty(); } if (to === "photo") { snapOpen(); return boxEmpty(); }
   if (to === "day") return boxDay();
   const why = text ? boxStays() : ""; if (why) return toast(why); if (text) { boxEmpty(); chat = null; $("web").checked = false; drawQuery(""); drawChat(); show("coach"); return send(text); } show("coach");
@@ -83,12 +83,13 @@ function boxTask(text) {
 /* The day, if it is written in a clear form. "Next monday" can mean two days, and "the 5th" isn't read, so there the person chooses. A long text stays whole, in the notes. */
 const BOX_ANY = new RegExp(`\\b(?:on )?(${BOX_DATE}|in \\d{1,3} (?:day|week)s?|mon|tues?|wed|thu(?:rs?)?|fri)\\b`, "i"), BOX_VAGUE = new RegExp(`\\b(?:(?:next|last|this|every|each)\\s+(?:week|month|quarter|\\w+day|${BOX_MONTH})|(?:on |by )?the \\d{1,2}(?:st|nd|rd|th)|${BOX_MONTH}(?= the \\d)|in \\d+ months?|\\d{1,2}[/.]\\d{1,2})\\b`, "i");
 function boxMeeting(text) {
+  const q = quickRead(text); if (q?.from !== undefined && !q.each && !BOX_VAGUE.test(text)) { const now = q.from < planClock(), title = q.title.slice(0, 200); return { title, date: q.date || (now ? Lead.plus(leadToday(), 1) : leadToday()), from: q.from, ...(q.mins && { mins: q.mins }) }; }
   const vague = BOX_VAGUE.test(text), found = vague ? null : text.match(BOX_ANY), read = found ? LeadText.readDay(found[1], leadToday()) || "" : "", date = found ? read : vague ? "" : leadToday();
   const bare1 = (read ? text.replace(found[0], " ") : text).replace(/^\s*(add|note)\s+/i, "").replace(/\s+/g, " ").replace(/\s+([,.])/g, "$1").trim() || text.trim(), title = bare1[0].toUpperCase() + bare1.slice(1);
   return title.length > 200 ? { title: `${title.slice(0, 190).replace(/\s+\S*$/, "")}…`, date, notes: text } : { title, date };
 }
 $("box-form").onsubmit = async (event) => { event.preventDefault(); if (box1.wait) return; box1.wait = true; try { await boxQuiet(); } finally { box1.wait = false; } const text = $("box-text").value, to = boxTo(text); if (!text.trim()) return $("box-text").focus(); if (box1.wish) { const first = $("box-picks").querySelector("button"); return first ? first.focus() : void wishRun(box1.wish.run, $("box-yes")); } if (to) return void boxGo(to); box1.ask = true; drawBox(); $("box-to").querySelector("button").focus(); };
-$("box-text").oninput = () => { if (!$("box-text").value.trim()) box1.ask = false; fit($("box-text")); drawBox(); };
+$("box-text").oninput = () => { if (!$("box-text").value.trim()) { box1.ask = false; box1.picked = {}; } fit($("box-text")); drawBox(); };
 $("box-text").onkeydown = (event) => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing && matchMedia("(pointer:fine)").matches) { event.preventDefault(); $("box-form").requestSubmit(); } };
-$("box-to").onclick = (event) => { const b = event.target.closest("[data-to]"); if (b) boxGo(b.dataset.to); };
+$("box-to").onclick = (event) => { const b = event.target.closest("[data-to]"); if (b) boxGo(b.dataset.to); }; $("box-life").onchange = () => { box1.picked.life = $("box-life").checked; drawBox(); };
 const boxFrom = () => (tab === "today" && planDate() > leadToday() ? { date: planDate() } : null); $("nav-add").onclick = () => openBox(boxFrom()); $("bar-mic").onclick = () => { openBox(boxFrom()); $("box-mic").querySelector("button")?.click(); }; $("add-close").onclick = closeBox; $("add").addEventListener("cancel", (event) => { event.preventDefault(); closeBox(); }); $("add").onclick = (event) => { if (event.target === $("add")) closeBox(); };
