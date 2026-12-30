@@ -9,27 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My day">
 <meta name="theme-color" content="#f7f9fa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e151b" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="views.css">
-<link rel="stylesheet" href="quiet.css">
-<link rel="stylesheet" href="desk.css">
-<link rel="stylesheet" href="hours.css">
-<link rel="stylesheet" href="bin.css">
-<link rel="stylesheet" href="value.css">
-<link rel="stylesheet" href="project.css">
-<link rel="stylesheet" href="shelf.css">
-<link rel="stylesheet" href="list.css">
-<link rel="stylesheet" href="life.css">
-<link rel="stylesheet" href="areas.css">
-<link rel="stylesheet" href="weekly.css">
-<link rel="stylesheet" href="snap.css">
-<link rel="stylesheet" href="private.css">
-<link rel="stylesheet" href="parts.css">
-<link rel="stylesheet" href="one-page.css"><link rel="stylesheet" href="day-cal.css"><link rel="stylesheet" href="day-side.css">
-<link rel="stylesheet" href="quick.css">
-<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="all.css?v=890e788496b9">
 </head>
-<body>
+<body class="is-early">
 <svg hidden aria-hidden="true"><defs>
   <symbol id="i-day" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
   <symbol id="i-deck" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M12 17v3M8.5 20h7"/></symbol>
@@ -47,6 +29,7 @@
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
 </defs></svg>
 <main>
+  <div id="early" aria-hidden="true"></div>
   <div id="plan-tabs" hidden><div id="plan-picks" role="group" aria-label="How much of your plan you see"></div><button type="button" id="plan-view" aria-haspopup="dialog"><svg><use href="#i-view"/></svg></button></div>
   <div id="priv-line" role="group" aria-label="Private at work" hidden></div>
   <div id="notice" role="status">Opening your notes</div>
@@ -303,118 +286,6 @@
 <dialog id="lead-sheet" aria-labelledby="lead-title"><div id="lead-top"><button id="lead-back" hidden>Back</button><h2 id="lead-title" tabindex="-1"></h2><button id="lead-close">Close</button></div>
   <div id="lead-leave" role="alert" hidden><p>What you typed isn't saved yet.</p><div class="row"><button id="lead-stay" class="main">Keep writing</button><button id="lead-go">Close without saving</button></div></div><div id="lead-body"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-<script src="words-list.js"></script>
-<script src="words.js"></script>
-<script src="build.js"></script>
-<script src="schema.js"></script>
-<script src="store.js"></script>
-<script src="voice.js"></script>
-<script src="jobs.js"></script>
-<script src="records.js"></script>
-<script src="notes.js"></script>
-<script src="save.js"></script>
-<script src="backup.js"></script>
-<script src="skills.js"></script>
-<script src="progress.js"></script>
-<script src="scene.js"></script>
-<script src="app.js"></script>
-<script src="moments.js"></script>
-<script src="room.js"></script>
-<script src="days.js"></script>
-<script src="icons.js"></script>
-<script src="figures.js"></script>
-<script src="sheets.js"></script>
-<script src="themes.js"></script>
-<script src="cast.js"></script>
-<script src="slides.js"></script>
-<script src="looks.js"></script>
-<script src="boards.js"></script>
-<script src="pptx.js"></script>
-<script src="extras.js"></script>
-<script src="template.js"></script>
-<script src="package.js"></script>
-<script src="evidence.js"></script>
-<script src="privacy.js"></script>
-<script src="studio.js"></script>
-<script src="editions.js"></script>
-<script src="reader.js"></script>
-<script src="smart.js"></script>
-<script src="editor.js"></script>
-<script src="stage.js"></script>
-<script src="chooser.js"></script>
-<script src="registry.js"></script>
-<script src="strategy.js"></script>
-<script src="maker.js"></script>
-<script src="prompt.js"></script>
-<script src="artist.js"></script>
-<script src="makeover.js"></script>
-<script src="outbox.js"></script>
-<script src="handover.js"></script>
-<script src="ideas.js"></script>
-<script src="explain.js"></script>
-<script src="maps.js"></script>
-<script src="briefing.js"></script>
-<script src="length.js"></script>
-<script src="worklog.js"></script>
-<script src="keep.js"></script>
-<script src="styles.js"></script>
-<script src="draft.js"></script>
-<script src="quality.js"></script>
-<script src="versions.js"></script>
-<script src="pdf.js"></script>
-<script src="talk.js"></script>
-<script src="intake.js"></script>
-<script src="journey.js"></script>
-<script src="lead-core.js"></script>
-<script src="lead-text.js"></script>
-<script src="lead-import.js"></script>
-<script src="lead-value.js"></script>
-<script src="lead-brief.js"></script>
-<script src="lead-project.js"></script>
-<script src="lead-store.js"></script>
-<script src="lead-agent.js"></script>
-<script src="lead.js"></script>
-<script src="calendar.js"></script>
-<script src="lead-focus.js"></script>
-<script src="lead-work.js"></script>
-<script src="subtasks.js"></script>
-<script src="value.js"></script>
-<script src="project.js"></script>
-<script src="lead-people.js"></script>
-<script src="lead-growth.js"></script>
-<script src="lead-ask.js"></script>
-<script src="lead-out.js"></script>
-<script src="box.js"></script>
-<script src="week.js"></script>
-<script src="backlog.js"></script><script src="begin.js"></script>
-<script src="plan.js"></script>
-<script src="rhythm.js"></script>
-<script src="view-parts.js"></script>
-<script src="views.js"></script>
-<script src="desk.js"></script>
-<script src="hours.js"></script>
-<script src="bin.js"></script>
-<script src="dump.js"></script>
-<script src="ready.js"></script>
-<script src="ready-week.js"></script>
-<script src="real.js"></script>
-<script src="shelf.js"></script>
-<script src="list.js"></script>
-<script src="life.js"></script>
-<script src="areas.js"></script>
-<script src="weekly.js"></script>
-<script src="snap-read.js"></script>
-<script src="snap.js"></script>
-<script src="private.js"></script>
-<script src="parts.js"></script>
-<script src="one-page.js"></script><script src="day-cal.js"></script><script src="day-side.js"></script>
-<script src="anyai.js"></script>
-<script src="sync-core.js"></script><script src="sync.js"></script><script src="phone.js"></script>
-<script src="front.js"></script>
-<script src="wish.js"></script>
-<script src="quick.js"></script>
-<script src="fit.js"></script>
-<script src="tools.js"></script>
-<script src="start.js"></script>
+<script src="all.js?v=41568f11bf1a"></script>
 </body>
 </html>
