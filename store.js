@@ -36,7 +36,7 @@ function browserStore(person, own1 = null) { // own1: a bigger store of the app 
       limit: (n) => query(name, order, n, after),
       get: async () => docs(),
       onSnapshot(next) {
-        const send = () => next(docs());
+        let seen = null; const send = () => { const now = paths().filter((path) => path.startsWith(`${name}/`)).map((path) => [path, box.getItem(ROOT + path)]); if (seen && seen.length === now.length && now.every(([path, text], i) => path === seen[i][0] && text === seen[i][1])) return; seen = now; next(docs()); }; // only when something in this collection is different: each call redraws pages
         listeners.add(send);
         setTimeout(send);
         return () => listeners.delete(send);
@@ -44,6 +44,9 @@ function browserStore(person, own1 = null) { // own1: a bigger store of the app 
     };
   };
   return {
+    /* Every note at one moment, and many changes at one moment (sync.js). change gets each note as it stands now and says what it should be; undefined takes it away. */
+    peek: () => Object.fromEntries(paths().map((path) => [path, read(path)]).filter(([, body]) => body)),
+    lay: async (list, change) => { let n = 0; for (const path of list) { const now = read(path) || undefined, next = change(path, now); if (next === undefined ? now === undefined : JSON.stringify(next) === JSON.stringify(now)) continue; n++; if (next === undefined) box.removeItem(ROOT + path); else box.setItem(ROOT + path, JSON.stringify(safe(next))); } if (n) { tidy(); tell(); await sure(); } return n; },
     collection: (name) => query(name),
     doc: (path) => ({
       async get() { const now = read(path); return { exists: Boolean(now), data: () => now || undefined }; },

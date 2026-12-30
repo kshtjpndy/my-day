@@ -61,7 +61,8 @@ function readBackup(raw) {
 }
 /* Makes the notes exactly these, then reads them back to be sure. There are no all-or-nothing writes here, so if
    a part fails the old notes are put back and checked too. Answers "done", "undone" or "broken", with the old notes. */
-async function replaceNotes(notes) {
+async function replaceNotes(notes) { await syncHold(true); try { return await replaceAll(notes); } finally { syncHold(false); } }
+async function replaceAll(notes) {
   let before;
   try { before = await allNotes(); } catch { return { state: "undone" }; }
   const change = async (to) => {

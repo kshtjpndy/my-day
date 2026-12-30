@@ -48,6 +48,8 @@ function makeLeadStore({ db, holder, now = () => Date.now(), outer = () => null,
     restore: (id, item, label = "") => queue(() => turn((state, log) => { const receipt = log.find((x) => x.id === id); if (!receipt) throw failed("gone", w("This can't be brought back any more.")); return Lead.restore(state, receipt, item, { now: now(), outer: outer(), label }); })),
     /* For good: every receipt that still holds one of these tasks goes, not only the one of its deletion. */
     empty: (items) => queue(() => turn((state, log) => { const gone = new Set(items.filter((id) => !state.items[id])), rest = log.filter((x) => !x.changes.some((c) => c.kind === "items" && gone.has(c.id))); if (rest.length === log.length) return { state, receipt: null }; const key = `empty:${now()}:${state.rev}`; return { state: { ...state, rev: state.rev + 1 }, receipt: { id: key, key, at: now(), by: "me", label: "", changes: [] }, log: rest }; })),
+    /* What came from another device (sync.js). make gets the newest state, so that nothing typed meanwhile is lost, and gives the next one, or nothing. */
+    join: (make) => queue(() => turn((state, log) => { const got = make(state, log); if (!got) return { state, receipt: null }; const key = `join:${now()}:${state.rev}`; return { state: { ...got.state, rev: state.rev + 1 }, receipt: { id: key, key, at: now(), by: "me", label: "", changes: [] }, log: trimmed(got.log) }; })),
     /* If the newest state can't be read, the one before it can be opened again. Only when the person says so, only while no other window saves, and
        only if it still can't be read then. What is set aside stays the state before, so nothing is thrown away by this. */
     back: () => queue(async () => {

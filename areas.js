@@ -10,7 +10,8 @@ const AREA_SIGNS = [
   ["mind", /\b(?:meditat\w+|pray(?:er)?|my journal|(?:my )?(?:mum|mom|mother|dad|father|wife|husband|brother|sister|parents|kids|children|family)|birthday|anniversary)\b/i],
 ];
 const area1 = { signs: new Map(), index: null };
-const areaOn = (base) => lifeNew() && !lead.demo && (!base || base.own), areaPicks = () => data.areas?.of || {}, areaName = (id) => t(lifeOf(id).name);
+const NO_PICKS = Object.freeze({}); // always the same one, because what was worked out is kept for as long as it is
+const areaOn = (base) => lifeNew() && !lead.demo && (!base || base.own), areaPicks = () => data.areas?.of || NO_PICKS, areaName = (id) => t(lifeOf(id).name);
 
 /* ---- Which area ---- */
 const areaSign = (text) => { const key = String(text || ""); if (!area1.signs.has(key)) { if (area1.signs.size > 3000) area1.signs.clear(); area1.signs.set(key, AREA_SIGNS.find(([, x]) => x.test(key))?.[0] || ""); } return area1.signs.get(key); };

@@ -1,6 +1,6 @@
 "use strict";
 /* The app on its own web address, without Claude: put on the Home Screen of a phone it opens like any other app, also without a connection (tools/phone.js makes the files).
-   All notes stay on the device. The page is not allowed to send anything anywhere, so the person's copy as a file is the only second place there is, and the app asks for it once a week.
+   All notes stay on the device, unless the person connects a second one: then they also lie, locked, in the person's own private place on GitHub (sync.js), the only address the page may talk to. Without that, the person's copy as a file is the only second place there is, and the app asks for it once a week.
    None of this shows on the page in Claude. */
 const OWN_APP = ALONE && location.protocol !== "file:", IN_APP = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, phone1 = { reg: null, safe: null, back: null, off: false };
 
@@ -13,10 +13,10 @@ async function bigBox(name = "my-day") {
   let store = await open(), waiting = [], told = () => {}; const again = async (mode, work) => { try { return await run(mode, work); } catch { try { store.close(); } catch { /* closed already */ } store = await open(); return run(mode, work); } };
   const keys = await again("readonly", (x) => x.getAllKeys()), values = await again("readonly", (x) => x.getAll()), all = new Map(keys.map((key, i) => [key, values[i]])), air = "BroadcastChannel" in window ? new BroadcastChannel(name) : null;
   if (air) air.onmessage = async ({ data: key }) => { const value = await again("readonly", (x) => x.get(key)).catch(() => undefined); if (value === undefined) all.delete(key); else all.set(key, value); told(); };
-  const keep = (key, value) => { const old = all.get(key); if (value === undefined) all.delete(key); else all.set(key, value); waiting.push(again("readwrite", (x) => (value === undefined ? x.delete(key) : x.put(value, key))).then(() => air?.postMessage(key), (error) => { if (all.get(key) === value) { if (old === undefined) all.delete(key); else all.set(key, old); } throw error; })); };
-  return { getItem: (key) => all.get(key) ?? null, setItem: (key, value) => keep(key, value), removeItem: (key) => { if (all.has(key)) keep(key); }, keys: () => [...all.keys()], saved: () => { const now = waiting; waiting = []; return Promise.all(now); }, onchange: (run2) => { told = run2; } };
+  const keep = (key, value) => { out.wrote?.(key); const old = all.get(key); if (value === undefined) all.delete(key); else all.set(key, value); waiting.push(again("readwrite", (x) => (value === undefined ? x.delete(key) : x.put(value, key))).then(() => air?.postMessage(key), (error) => { if (all.get(key) === value) { if (old === undefined) all.delete(key); else all.set(key, old); } throw error; })); };
+  const out = { getItem: (key) => all.get(key) ?? null, setItem: (key, value) => keep(key, value), removeItem: (key) => { if (all.has(key)) keep(key); }, keys: () => [...all.keys()], saved: () => { const now = waiting; waiting = []; return Promise.all(now); }, onchange: (run2) => { told = run2; } }; return out;
 }
-const ownStore = async () => browserStore(OWN_PLACE, OWN_APP ? await bigBox() : null);
+const ownStore = async () => { if (!OWN_APP) return browserStore(OWN_PLACE, null); const box = await bigBox(), store = browserStore(OWN_PLACE, box); syncStart(box, store); return store; };
 
 /* ---- Handing over a file ---- */
 /* An app on the Home Screen of an iPhone can't download. It hands the file to the sheet for sharing instead, where "Save to Files" keeps it. That sheet only opens right after a tap, so if too much time has passed the page asks for one more. */
@@ -38,6 +38,7 @@ function phoneInstall(first = false) {
 /* What stands under "Choose my saved copy" while there are no notes yet. */
 function phoneFirst(body) {
   const how = el("details"), list = el("ol", "where-steps"), paste = el("details"), text = el("textarea"), wrong = el("p", "lead-wrong"); wrong.hidden = true; wrong.setAttribute("role", "alert"); text.rows = 4; text.id = "phone-paste"; text.placeholder = t("Paste the whole copy here"); text.setAttribute("aria-label", text.placeholder);
+  const other = el("div", "row"); other.append(leadButton(t("I have a set-up code"), () => syncJoin(), "link")); body.append(el("p", "soft", t("Do you use this app on another device? Then connect the two.")), other);
   [t("Open your page in Claude and tap Life, More, Save a copy of my notes."), t("Choose Save to Files."), t("Come back here and choose that file.")].forEach((x) => list.append(el("li", "", x))); how.append(el("summary", "", t("Where do I get the file?")), list);
   paste.append(el("summary", "", t("Paste it instead")), el("p", "soft", t("In Claude, search All tools for Copy my notes. That copies everything as text.")), text, wrong, leadButton(t("Bring these notes in"), async () => { const found = readBackup(text.value.trim()); wrong.textContent = t("That isn't a complete copy of your notes. Nothing was changed."); wrong.hidden = Boolean(found); if (!found) return; leadClose(true); await swap(found.notes, t("Your notes are back.")); })); body.append(how, paste);
 }
@@ -45,15 +46,15 @@ function phoneFirst(body) {
 /* ---- The copy once a week ---- */
 const COPY_DAYS = 7;
 /* One line on top of Plan. Without it nobody would think of the copy before the phone is lost. */
-function phoneLine() { if (!OWN_APP || !loaded || phone1.off) return; const now = $("where").dataset.what || "", due = tab === "today" && !lead.demo && Boolean(lifeCopy()); if (due && !now) drawWhere("copy"); else if (!due && now === "copy") drawWhere(""); }
+function phoneLine() { if (!OWN_APP || !loaded || phone1.off) return; const now = $("where").dataset.what || "", on = tab === "today" && !lead.demo, due = on && syncTrouble() ? "sync" : on && lifeCopy() ? "copy" : ""; if (due && (!now || now === "copy")) drawWhere(due); else if (!due && ["copy", "sync"].includes(now)) drawWhere(""); }
 const phoneCopy = () => { const row = el("div", "row"); row.append(leadButton(t("Save a copy"), async () => { await copyFile(); phoneLine(); }), leadButton(t("Later"), async () => { await vKeep({ later: leadToday() }, "life"); phoneLine(); }, "link")); return [el("p", "", t("Your notes are only on this device.")), row]; };
 
 /* ---- About this app ---- */
 async function phoneSheet() {
   let kept = null; try { kept = await navigator.storage?.persisted?.() ?? null; } catch { /* not known */ } const last = data.life?.copied;
   leadOpen(t("About this app"), (body) => { const part = (title, text, ...more) => body.append(el("h3", "", title), el("p", "", text), ...more), row = (...x) => { const r = el("div", "row"); r.append(...x); return r; }, state = el("p", "soft"); state.setAttribute("role", "status");
-    part(t("Your notes"), t("They are kept on this device and nowhere else. The app can't send them anywhere by itself."), el("p", "soft", kept ? t("This device has promised not to clear them to make room.") : t("This device may clear them if it runs out of room, so keep a copy.")), el("p", "", last ? t("Last copy: {date}", { date: nice(last) }) : t("No copy yet.")), row(leadButton(t("Save a copy"), () => copyFile(), "main"), leadButton(t("Bring back a copy"), () => $("copy-pick").click(), "link")));
-    part(t("Phone and computer"), t("They don't update each other. To go on elsewhere, save a copy here and bring it back there. It replaces what is there.")); if (!IN_APP) body.append(row(leadButton(t("Put it on your Home Screen"), () => phoneInstall(), "link")));
+    const link = syncLink(); part(t("Your notes"), link ? t("They are kept on this device and, locked with your password, in your own place on GitHub.") : t("They are kept on this device and nowhere else. The app doesn't send them anywhere by itself."), el("p", "soft", kept ? t("This device has promised not to clear them to make room.") : t("This device may clear them if it runs out of room, so keep a copy.")), el("p", "", last ? t("Last copy: {date}", { date: nice(last) }) : t("No copy yet.")), row(leadButton(t("Save a copy"), () => copyFile(), "main"), leadButton(t("Bring back a copy"), () => $("copy-pick").click(), "link")));
+    part(t("Phone and computer"), link ? syncWords() : t("The same notes on all your devices, kept up to date by themselves."), row(leadButton(link ? t("Look at it") : t("Connect"), () => syncSheet(), "link"))); if (!IN_APP) body.append(row(leadButton(t("Put it on your Home Screen"), () => phoneInstall(), "link")));
     part(t("Version"), BUILD, row(leadButton(t("Look for a new version"), async () => { state.textContent = t("Looking"); try { await phone1.reg?.update(); } catch { state.textContent = t("That needs a connection."); return; } if (!phone1.reg) state.textContent = t("This browser doesn't keep the app, so it is always the newest."); else if (phone1.reg.installing || phone1.reg.waiting) { state.textContent = t("There is a new one. It opens in a moment."); phoneTurn(); } else state.textContent = t("You have the newest one."); }, "link")), state); });
 }
 /* What only works in Claude has no door here. */
