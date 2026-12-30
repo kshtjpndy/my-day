@@ -140,7 +140,7 @@ function planTo(date) { plan1.date = date; plan1.all = false; desk1.at = null; d
 function drawPlanList({ base, date, day1, today, line }) {
   const { main, rows, hours, meets } = day1, wide = deskWide(), loose = [...meets, ...day1.list].filter((x) => x.from === undefined && x !== main), work = rows.reduce((n, x) => n + ((!x.guess && x.mins) || 0), 0); $("day-name").textContent = today ? t("Today") : dayName(date); $("line-sum").textContent = work ? t("{time} of work", { time: leadLong(work) }) : ""; $("line-box").hidden = false;
   drawHours({ base, date, day1, today, line }); drawDeskTop(base, date, day1); if (wide) drawWeekBars(base, date);
-  $("day-meet").hidden = !(base.ready && !meets.length && !hours.off && !hours.told); $("day-meet").onclick = () => calMeet(date);
+  $("day-meet").hidden = !base.ready || hours.off; $("day-meet").onclick = () => snapOpen(date);
   const shown = plan1.all || fitOn() ? loose : loose.slice(0, BACK.few); $("loose-box").hidden = !loose.length; $("loose").dataset.most = wide ? 4 : 3; const free = line.filter((x) => x.free); leadKeep($("loose"), () => shown.map((x) => { const li = planTodo(x); deskDrag(li, x); deskSlot(li, x, date, free); return li; })); $("loose-none").hidden = true;
   $("loose-more").hidden = fitOn() || loose.length <= BACK.few; $("loose-more").textContent = plan1.all ? t("Show fewer") : t("Show {n} more", { n: loose.length - BACK.few }); $("loose-more").onclick = () => { plan1.all = !plan1.all; drawPlanDay(); };
   drawBacklog(base); drawAskOne(base); drawCalendar(base);

@@ -21,7 +21,7 @@ function boxRoute(text) {
   const rows = String(text || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean); if (!rows.length) return "";
   if (rows.length > 1) return rows.every((x) => x.length <= 160 && !/\?$/.test(x)) ? "task" : ""; // a list: every line is shown before anything is saved
   const x = rows[0].toLowerCase().replace(/’/g, "'").replace(/^(please|pls|hey|hi|ok|okay|so|and|also|well)[\s,]+/, ""), due = /\b(due|by|until|before)\s+(today|tomorrow|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d|the end|next)/.test(x), dated = due || BOX_DAY.test(x), asks = /\?$/.test(x);
-  if (/^plan (?:(?:my|the) day(?: (?:today|tomorrow|with me|for me|around)\b.*)?|today|tomorrow)(?:[.!:,;].*)?$/.test(x)) return "day"; if (/^(review|look back (at|on)|close) (my |the |this )?week( with me)?[.!]?$/.test(x)) return "week";
+  if (/^plan (?:(?:my|the) day(?: (?:today|tomorrow|with me|for me|around)\b.*)?|today|tomorrow)(?:[.!:,;].*)?$/.test(x)) return "day"; if (/^(review|look back (at|on)|close) (my |the |this )?week( with me)?[.!]?$/.test(x)) return "week"; if (/^(?:(?:read|take|use|add|import|here is|here's|from)\s+)?(?:(?:a|the|my)\s+)?(?:photo|picture|screenshot)\s+(?:of|from)\s+(?:(?:my|the|today's|todays)\s+)*calendar[.!]?$/.test(x) || /^(?:add|import|read|bring in)\s+(?:(?:my|all|today's|todays|the)\s+)*(?:meetings|calendar)(?: (?:for )?today| from (?:a |my )?(?:photo|picture|screenshot|calendar))?[.!]?$/.test(x)) return "photo";
   if (BOX_LEAD.test(rows[0])) return "task"; if ((/^(practi[sc]e|rehearse)\b/.test(x) && !dated) || /^(i want to |i need to |i'd like to )?(improve|be better|get better|work on) .*\bskills?\b/.test(x) || (/^(i|i'm|my|we)\b/.test(x) && BOX_FEEL.test(x)) || /\bhelp me[.!]?$/.test(x)) return "coach";
   if (BOX_MAKE.test(x)) return "task"; if (BOX_NAMED.test(x)) return dated || BOX_SAYS.test(x) ? "" : "task"; // something to do; the line below the box says where slides are made
   if (/^(can|could|will|would) you (please )?(send|call|phone|ring|email|mail|book|pay|buy|order|submit|forward|print|remind|invite)\b/.test(x)) return ""; // the coach can't do these; a note of it may be meant
@@ -34,7 +34,7 @@ function boxRoute(text) {
   if (BOX_DO.test(x) || /^(do|i (need|have) to|i must)\b/.test(x) || due || /(^|\s)(![0-4]|[@#][\p{L}\p{N}]|\d+\s?(m|min|h|hours?)$)/u.test(x)) return x.length <= 300 ? "task" : "";
   return "";
 }
-const BOX_GOES = { task: w("Goes to your tasks"), coach: w("Goes to your coach"), meeting: w("Goes to your meetings"), day: w("Plans the day with this"), week: w("Opens the review of your week") };
+const BOX_GOES = { task: w("Goes to your tasks"), coach: w("Goes to your coach"), meeting: w("Goes to your meetings"), day: w("Plans the day with this"), week: w("Opens the review of your week"), photo: w("Reads your meetings from a picture") };
 /* Words that ask for slides are kept as a task, and the person hears where slides are made. */
 const boxSlides = (text) => { const x = text.trim().toLowerCase().replace(/^(please|pls)\s+/, ""); return !/\n/.test(x) && (BOX_MAKE.test(x) || BOX_NAMED.test(x)); };
 const box1 = { ask: false, wait: false, slot: null, wish: null }; // slot: the free time or the day it was opened from. ask: they tapped the arrow and it wasn't clear where to. wait: the last spoken words are still arriving
@@ -69,7 +69,7 @@ async function boxGo(to) {
   const box = $("box-text"), text = box.value.trim(); if (!loaded) return toast(t("Your notes are still loading. Try again in a moment."));
   if (to === "task") { if (!text) { box.focus(); return; } if (text.length > 300 && !/\n/.test(text)) return sample ? leadAsk({ words: text }) : leadRows(text, { box }); if (/\n/.test(text)) return leadRows(text, { box }); const timed = box1.slot?.from === undefined ? wishSlot(text) : null; await leadCapture(box, $("box-go"), timed ? timed.plain : boxTask(text), timed?.slot || box1.slot); if (!box.value.trim()) closeBox(); return; }
   if (to === "meeting") return leadMeeting("", { ...(text ? boxMeeting(text) : {}), ...(box1.slot && { date: box1.slot.date, from: box1.slot.from }) }, text ? box : null);
-  if (to === "week") { openWeek(); return boxEmpty(); }
+  if (to === "week") { openWeek(); return boxEmpty(); } if (to === "photo") { snapOpen(); return boxEmpty(); }
   if (to === "day") return boxDay();
   const why = text ? boxStays() : ""; if (why) return toast(why); if (text) { boxEmpty(); chat = null; $("web").checked = false; drawQuery(""); drawChat(); show("coach"); return send(text); } show("coach");
 }

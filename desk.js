@@ -8,11 +8,11 @@ const deskWide = () => tab === "today" && vPlace() === "wide" && vPlain(vNow()),
 /* Only moved if it stands elsewhere, so that nothing loses its focus. */
 function deskPlace() {
   const wide = deskWide(), put = (node, box, before = null) => { if (node.parentNode !== box) box.insertBefore(node, before); }, day = $("day-box"); $("today").classList.toggle("is-desk", wide); document.body.classList.toggle("at-desk", wide && !$("today-body").hidden);
-  for (const id of ["loose-box", "line-box", "line-foot"]) put($(id), wide ? $("desk-day") : id === "line-foot" ? $("day-form") : day, wide || id === "line-foot" ? null : $("rhythm-line")); put($("day-pick"), wide ? $("desk-head") : $("day-form"), wide ? $("desk-sum") : $("day-meet")); deskPick(wide); $("desk-day").hidden = $("week-box").hidden = !wide || $("today-body").hidden;
+  for (const id of ["loose-box", "line-box", "line-foot"]) put($(id), wide ? $("desk-day") : id === "line-foot" ? $("day-form") : day, wide || id === "line-foot" ? null : $("rhythm-line")); put($("day-meet"), wide ? $("desk-head") : $("day-form"), wide ? $("desk-sum") : $("day-whole")); put($("day-pick"), wide ? $("desk-head") : $("day-form"), $("day-meet")); deskPick(wide); $("desk-day").hidden = $("week-box").hidden = !wide || $("today-body").hidden;
 }
 
 /* The way to the backlog. On a phone its name is shorter, because three things share that line. */
-const deskPick = (wide = deskWide(), back = false) => { $("day-pick").lastChild.textContent = back ? t("Back to the backlog") : wide ? t("Add from backlog") : t("From backlog"); };
+const deskPick = (wide = deskWide(), back = false) => { $("day-pick").setAttribute("aria-label", back ? t("Back to the backlog") : t("Add from backlog")); $("day-pick").lastChild.textContent = back ? t("Back to the backlog") : wide ? t("Add from backlog") : innerWidth > 560 ? t("From backlog") : t("Backlog"); };
 
 /* ---- The backlog ---- */
 /* It has no day: nothing is due, planned or put off to a day. */

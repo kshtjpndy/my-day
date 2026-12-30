@@ -219,5 +219,5 @@ function calHabits(body) {
 }
 /* For Claude, when it plans a day: when they are busy, never with what. */
 function calTimes(date) { const list = (calOuter()?.[date] || []).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]); return list.length ? `\nTheir calendar is taken on ${date} at ${list.slice(0, 20).map(([a, b]) => `${Lead.clockText(a)}-${Lead.clockText(Math.min(1439, b))}`).join(", ")}. Plan nothing at these times.\n` : ""; }
-/* Where the meetings come from: the calendar if it can be connected, else typed in by hand. */
-const calMeet = (date) => (cal1.mcp && !visitor && !lead.demo && !calOn() ? calSet() : leadDaySheet(date));
+/* Whether the calendar could be connected here and isn't yet. */
+const calMay = () => Boolean(cal1.mcp && !visitor && !lead.demo && !calOn());
