@@ -45,7 +45,7 @@ function privState(s) {
 
 /* ---- Seeing it ---- */
 function privTurn() {
-  const now = privHidden(); priv1.was = now; if (now) { const box = $("lead-sheet"); if (box.open && !lead.sheet?.dirty && !box.querySelector("input[type=file]")) { lead.after = null; leadClose(true); } if (!$("box-text")?.value) closeBox(); }
+  const now = privHidden(); priv1.was = now; if (now) { const box = $("lead-sheet"); if (box.open && !lead.sheet?.dirty && !box.querySelector("input[type=file], .stays")) { lead.after = null; leadClose(true); } if (!$("box-text")?.value) closeBox(); }
   if (loaded) { drawToday(); drawLead(); if (tab === "room" && !now) drawRoom(true); }
 }
 function privShow() { priv1.until = Date.now() + PRIV_SHOWN; privTurn(); }

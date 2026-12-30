@@ -2295,7 +2295,7 @@ const WORDS = [
  "Open it on your phone and choose to add all events. After you change your day, take the old ones out of the calendar first.",
  "Open it, and mark the first thing you would change.",
  "Open now",
- "Open the app on the other device: Life, About this app, Phone and computer.",
+ "Open the app on the other device: Life, More, About this app, Phone and computer.",
  "Open the new icon. Your notes come in there.",
  "Open the official record",
  "Open the page where it is done, and fill in the first field.",
