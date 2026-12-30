@@ -232,7 +232,7 @@ function show(name) {
   for (const view of VIEWS) {
     $(view).hidden = view !== name;
   }
-  const home = name === "work" ? "today" : ["room", "life"].includes(name) ? "growth" : name !== "coach" ? name : deckChat() ? "slides" : "growth"; for (const place of TABS) if (place === home) $(`nav-${place}`).setAttribute("aria-current", name === place || name === "life" ? "page" : "true"); else $(`nav-${place}`).removeAttribute("aria-current");
+  const mine = oneTab() ? "today" : "growth", home = name === "work" ? "today" : ["room", "life", "growth"].includes(name) ? mine : name !== "coach" ? name : deckChat() ? "slides" : mine; for (const place of TABS) if (place === home) $(`nav-${place}`).setAttribute("aria-current", name === place || (name === "life" && !oneTab()) ? "page" : "true"); else $(`nav-${place}`).removeAttribute("aria-current");
   if (name === "coach" && talk.soon) enterTalk();
   if (name === "growth") said = ""; if (["today", "life", "growth"].includes(name) && loaded) drawToday(); if (name !== "today") document.body.classList.remove("new");
   drawFront(); drawLead(); if (name === "room") drawRoom(true); if (loaded) drawMakingBar();

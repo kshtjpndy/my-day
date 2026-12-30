@@ -119,6 +119,7 @@ function drawPlanDay() {
   const base = planBase(), date = planDate(), day0 = dayHolds(date, base), offer = readyNow(base, date, day0), day1 = offer ? readyShown(offer.day1, offer) : day0, { main, rows } = day0, today = date === base.today, next = planNext(base, date).filter((x) => x.key !== main?.key && !rows.some((y) => y.key === x.key)), line = planLine(day1, base.today), keep = (b, id) => { b.id = id; b.dataset.keep = id; return b; };
   $("date").textContent = nice(date, { weekday: "long", day: "numeric", month: "long" }); $("day-back").hidden = today;
   deskPlace(); const view = vNow(), flat = vTop(view), week = wkNow(base); ryLine(base, view); lifeChips(base, day0); drawAskDay(base);
+  partFrame(partsOn()); if (partsOn()) { for (const id of ["line", "loose", "done-list"]) $(id).replaceChildren(); $("view-box").replaceChildren(); drawParts({ base, day0, day1, offer }); drawBacklog(base); drawAskOne(base); drawCalendar(base); $("today").classList.toggle("is-offer", Boolean(offer)); drawFront(); drawDayGo(base, day0); return partMore(); } // the day in parts (parts.js)
   /* The one thing, or the name of a view that has it elsewhere. */
   leadKeep($("main-box"), () => {
     if (week) return wkHead(week); if (flat) return vHead(view, base); if (offer) return readyHead(offer);

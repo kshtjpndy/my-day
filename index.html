@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="weekly.css">
 <link rel="stylesheet" href="snap.css">
 <link rel="stylesheet" href="private.css">
+<link rel="stylesheet" href="parts.css">
 <link rel="stylesheet" href="phone.css">
 </head>
 <body>
@@ -91,6 +92,7 @@
     </form>
     <div id="first-read" class="sky" hidden><div class="sun"></div><div class="ask-box"><h1>What I see</h1><p>This is my first view, from what you told me. Correct me any time.</p><div id="read-body" class="card"></div>
       <div class="row"><button id="read-done" class="main">Show me my day</button><button id="read-aloud">Read it to me</button></div></div></div>
+    <section id="parts" aria-labelledby="pt-day" hidden><div id="pt-top"><h1 id="pt-day"></h1><button type="button" id="pt-all" class="link">Show all</button><details id="pt-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="pt-hours">See the hours</button><button type="button" id="pt-pick">Add from backlog</button><button type="button" id="pt-meet">Add meetings</button><button type="button" id="pt-go" hidden></button><button type="button" id="pt-whole">Habits and times of my day</button><button type="button" id="pt-times">Other hours today</button><button type="button" id="pt-ways">What this page shows</button></div></details></div><div id="pt-parts"></div></section>
     <section id="desk-day" aria-labelledby="desk-date" hidden><div id="desk-head"><h2 id="desk-date"></h2><span id="desk-turn"></span><span id="desk-sum"></span></div></section>
     <header id="hero" hidden>
       <div id="date-row"><p id="date"></p><span id="date-sum"></span><button type="button" id="day-back" class="link" hidden>Back to today</button></div>
@@ -113,7 +115,7 @@
           <section id="line-box"><h2 id="line-name" class="sr">Hours</h2><div id="line-rules" aria-hidden="true"></div><ol id="line"></ol><div id="line-at" aria-hidden="true" hidden></div><div id="line-ghost" aria-hidden="true" hidden></div></section>
           <div id="line-foot" hidden></div>
           <ul id="rhythm-line" class="todos" aria-label="Habits" hidden></ul></details>
-        <div id="day-form" class="row"><button type="button" id="day-go" class="link">Plan my day</button><button type="button" id="day-pick" class="link" aria-label="Add from backlog"><svg aria-hidden="true"><use href="#i-add"/></svg>Add from backlog</button><button type="button" id="day-meet" class="link" aria-label="Add meetings" hidden><svg aria-hidden="true"><use href="#i-add"/></svg>Meetings</button><button type="button" id="day-whole" class="link" hidden>My whole day</button></div>
+        <div id="day-form" class="row"><button type="button" id="day-go" class="link">Plan my day</button><button type="button" id="day-pick" class="link" aria-label="Add from backlog"><svg aria-hidden="true"><use href="#i-add"/></svg>Add from backlog</button><button type="button" id="day-meet" class="link" aria-label="Add meetings" hidden><svg aria-hidden="true"><use href="#i-add"/></svg>Meetings</button><button type="button" id="day-whole" class="link" hidden>My whole day</button><button type="button" id="day-list" class="link" hidden>Day in parts</button></div>
         <details id="see-box" class="fold" data-fold="see" hidden><summary class="head"><h2>Needs a look</h2><span id="see-name"></span></summary><div id="see-list" class="lead-page"></div></details>
         <details id="days-box" class="fold" data-fold="plan" hidden><summary class="head"><h2>Your plan</h2><span id="days-sum"></span></summary><div id="days"></div></details>
         <details id="done-box" class="fold" data-fold="done" hidden><summary class="head"><h2>Done</h2><span id="done-name"></span></summary><ul id="done-list" class="todos"></ul></details>
@@ -192,7 +194,7 @@
 
   <div id="priv-cover" class="view" hidden></div>
   <div id="life" class="view" hidden><div class="in"><div id="life-box">
-    <div id="life-head"><h1>Life</h1><span id="life-sum"></span><details id="life-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="life-week">Look at my week</button><button type="button" id="life-whole">My whole day</button><button type="button" id="life-private">Private at work</button><button type="button" id="life-copy">Save a copy of my notes</button><button type="button" id="life-ai">Which AI answers</button><button type="button" id="life-app" hidden>About this app</button><button type="button" id="life-old">Growth as it was before</button></div></details></div>
+    <div id="life-head"><h1>Life</h1><span id="life-sum"></span><details id="life-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="life-week">Look at my week</button><button type="button" id="life-whole">My whole day</button><button type="button" id="life-private">Private at work</button><button type="button" id="life-copy">Save a copy of my notes</button><button type="button" id="life-ai">Which AI answers</button><button type="button" id="life-app" hidden>About this app</button><button type="button" id="life-apart">Life in its own tab</button><button type="button" id="life-old">Growth as it was before</button></div></details></div>
     <section id="life-ask" class="ask-card" hidden></section>
     <div id="life-list"><ul id="life-on"></ul><p id="life-rest-name">Resting. Start one at a time.</p><ul id="life-rest"></ul></div>
     <aside id="life-side" aria-label="The open area" hidden></aside>
@@ -402,6 +404,7 @@
 <script src="snap-read.js"></script>
 <script src="snap.js"></script>
 <script src="private.js"></script>
+<script src="parts.js"></script>
 <script src="anyai.js"></script>
 <script src="sync-core.js"></script><script src="sync.js"></script><script src="phone.js"></script>
 <script src="front.js"></script>

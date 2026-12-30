@@ -2,13 +2,13 @@
 /* The desk: the day as blocks of time, and beside it the one thing and the week. The backlog has a page of its own; from the day it is one tap away (hours.js).
    The backlog never disappears: it holds everything that has no day yet, what comes first on top, and it says so when it is empty. */
 const PLAN_DESK = { quarter: 15, wide: [38, 70], phone: [36, 62], least: 4, bar: 104 }, desk1 = { at: null, date: "", lo: 9, hi: 18, drag: null, spot: null, grab: 0, rows: new WeakMap() };
-const deskWide = () => tab === "today" && vPlace() === "wide" && vPlain(vNow()), deskHome = () => tab === "work" && lead.tab === "backlog";
+const deskWide = () => tab === "today" && vPlace() === "wide" && vPlain(vNow()) && !partsOn(), deskHome = () => tab === "work" && lead.tab === "backlog";
 
 /* ---- Where things stand ---- */
 /* Only moved if it stands elsewhere, so that nothing loses its focus. */
 function deskPlace() {
   const wide = deskWide(), put = (node, box, before = null) => { if (node.parentNode !== box) box.insertBefore(node, before); }, day = $("day-box"); $("today").classList.toggle("is-desk", wide); document.body.classList.toggle("at-desk", wide && !$("today-body").hidden);
-  for (const id of ["loose-box", "line-box", "line-foot"]) put($(id), wide ? $("desk-day") : id === "line-foot" ? $("day-form") : day, wide || id === "line-foot" ? null : $("rhythm-line")); put($("day-meet"), wide ? $("desk-head") : $("day-form"), wide ? $("desk-sum") : $("day-whole")); put($("day-pick"), wide ? $("desk-head") : $("day-form"), $("day-meet")); deskPick(wide); $("desk-day").hidden = $("week-box").hidden = !wide || $("today-body").hidden;
+  for (const id of ["loose-box", "line-box", "line-foot"]) put($(id), wide ? $("desk-day") : id === "line-foot" ? $("day-form") : day, wide || id === "line-foot" ? null : $("rhythm-line")); put($("day-meet"), wide ? $("desk-head") : $("day-form"), wide ? $("desk-sum") : $("day-whole")); put($("day-pick"), wide ? $("desk-head") : $("day-form"), $("day-meet")); put($("day-list"), $(wide ? "desk-head" : "date-row")); deskPick(wide); $("desk-day").hidden = $("week-box").hidden = !wide || $("today-body").hidden;
 }
 
 /* The way to the backlog. On a phone its name is shorter, because three things share that line. */
