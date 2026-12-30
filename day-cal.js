@@ -3,8 +3,8 @@
    when somebody closes it, and stays closed on that device (coach/views, shut). In the hours of work what is private is one line, as before (private.js).
    A block is moved by dragging, with a finger after holding it for a moment; with a mouse its edges make it longer or shorter, and drawing on free time adds something. A tap opens one
    card with priority, day, start, end and length (hourOpen in hours.js). What has no time stands beside the calendar on a computer, and on top of its part on a phone.
-   The hours share the height of the window. An hour in which short things follow each other gets more of it, so that each can be read; only if that isn't enough does the calendar scroll in itself. */
-const DAY_CAL = { wide: { least: 22, most: 66, block: 25 }, phone: { least: 40, most: 60, block: 44 }, peak: 150, usual: 46, hold: 330, gut: 50 };
+   The hours share the height of the window. Short things get more height than their minutes, so that each can be read and stands under the one before it; only if that isn't enough does the calendar scroll in itself. */
+const DAY_CAL = { wide: { least: 22, most: 66, block: 25 }, phone: { least: 40, most: 60, block: 44 }, usual: 46, hold: 330, gut: 50 };
 const DC_WAYS = [["", w("The whole day"), w("Morning, Work and Evening are open. A tap on a name closes one, and it stays closed until you open it")], ["now", w("What fits the time"), w("Work in the hours of work, before and after it what is personal")], ["work", w("Always work"), w("The other parts stay one line each")], ["own", w("Always personal"), w("Work stays one line")]];
 const DC_FLAG = "M6 21V4h11l-2.500 4 2.500 4H6", dc1 = { cals: new Map(), rows: new WeakMap(), hold: null, seen: "", moved: false, busy: false };
 const dcOn = () => pgOn() && partsOn() && !pgWeek(), dcWay = () => { const way = partWay(); return ["now", "work", "own"].includes(way) ? way : ""; }, dcShut = () => data.views?.shut?.[vPlace()] || [];
@@ -106,17 +106,22 @@ function dcNamed(n) { if (vPlace() !== "wide" || !n.row || !["task", "habit"].in
 /* ---- Hours and heights ---- */
 const dcY = (c, min) => { let y = 0; for (const g of c.segs) { if (min >= g.b) { y += g.high; continue; } return y + (Math.max(0, min - g.a) / (g.b - g.a)) * g.high; } return y; };
 const dcMin = (c, y) => { for (const g of c.segs) { if (y <= g.high) return g.a + (Math.max(0, y) / g.high) * (g.b - g.a); y -= g.high; } return c.hi; };
-/* What each hour needs at least, so that things that follow each other can both be read. */
+/* The time is cut at each hour and wherever something begins or ends. What is too short to be read gets more height for its own minutes, so that whatever begins when it ends stands below it, not beside it. */
 function dcNeeds(box, c, block) {
-  c.segs = []; for (let a = c.lo; a < c.hi;) { const b = Math.min(c.hi, (Math.floor(a / 60) + 1) * 60); c.segs.push({ a, b, need: 0, high: 0 }); a = b; } c.blocks = [...box.querySelectorAll(".dc-ev")].map((li) => { const [from, to] = dcSpan(dc1.rows.get(li)); return { li, from: Math.max(c.lo, from), to: Math.min(c.hi, Math.max(to, from + 1)) }; }).sort((p, q) => p.from - q.from);
-  c.blocks.forEach((x, i) => { const next = c.blocks.slice(i + 1).find((y) => y.from >= x.to), end = next ? next.from : c.hi, rate = Math.min(DAY_CAL.peak, ((block + 2) / Math.max(1, end - x.from)) * 60); for (const g of c.segs) if (g.b > x.from && g.a < end) g.need = Math.max(g.need, rate); });
+  c.block = block; c.blocks = [...box.querySelectorAll(".dc-ev")].map((li) => { const [from, to] = dcSpan(dc1.rows.get(li)); return { li, from: Math.max(c.lo, from), to: Math.min(c.hi, Math.max(to, from + 1)) }; }).sort((p, q) => p.from - q.from || p.to - q.to);
+  const cuts = new Set([c.lo, c.hi]); for (let h = Math.ceil(c.lo / 60) * 60; h < c.hi; h += 60) cuts.add(h); for (const x of c.blocks) for (const y of [x.from, x.to]) if (y > c.lo && y < c.hi) cuts.add(y); const all = [...cuts].sort((a, b) => a - b); c.segs = all.slice(1).map((b, i) => ({ a: all[i], b, high: 0 }));
 }
-const dcHigh = (c, rate) => c.segs.reduce((n, g) => n + ((g.b - g.a) / 60) * Math.max(rate, g.need), 0);
+/* The height of all of it, when an hour gets this much. */
+function dcHigh(c, rate) {
+  const sum = (from, to) => c.segs.reduce((n, g) => (g.a >= from && g.b <= to ? n + g.high : n), 0); for (const g of c.segs) g.high = ((g.b - g.a) / 60) * rate;
+  c.blocks.forEach((x, i) => { const next = c.blocks.slice(i + 1).find((y) => y.from >= x.to), less = c.block + 2 - sum(x.from, next ? next.from : c.hi); if (less > 0) for (const g of c.segs) if (g.a >= x.from && g.b <= x.to) g.high += (less * (g.b - g.a)) / (x.to - x.from); });
+  return c.segs.reduce((n, g) => n + g.high, 0);
+}
 /* room: the height that all parts share, or none for a page that may be as long as it likes. */
 function dcLay(room = 0) {
   const all = $("pt-parts"), wide = vPlace() === "wide", size = DAY_CAL[wide ? "wide" : "phone"], cals = [...dc1.cals].filter(([box]) => box.isConnected); all.style.height = ""; if (!cals.length) return; for (const [box, c] of cals) { box.style.height = "0px"; dcNeeds(box, c, size.block); }
   let rate = DAY_CAL.usual; if (room) { const secs = [...all.children], fixed = secs.reduce((n, x) => n + x.offsetHeight, 0) + 1, less = new Map(cals.map(([box]) => [box, wide ? Math.max(0, box.parentNode.firstChild.offsetHeight - 18) : 0])), total = (n) => fixed + cals.reduce((sum, [box, c]) => sum + Math.max(0, dcHigh(c, n) - less.get(box)), 0); let a = size.least, b = size.most; if (total(b) <= room) a = b; else if (total(a) < room) for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (total(m) <= room) a = m; else b = m; } rate = a; }
-  for (const [box, c] of cals) { for (const g of c.segs) g.high = ((g.b - g.a) / 60) * Math.max(rate, g.need); box.style.height = `${dcHigh(c, rate)}px`; dcRules(box, c); dcPlace(c, size.block); }
+  for (const [box, c] of cals) { box.style.height = `${dcHigh(c, rate)}px`; dcRules(box, c); dcPlace(c, size.block); }
 }
 function dcRules(box, c) {
   const rules = box.firstChild, out = []; let last = -99; for (const g of c.segs) { if (g.a % 60) continue; const y = dcY(c, g.a), x = el("span", "", y - last >= 15 ? hourText(g.a) : ""); if (x.textContent) last = y; x.style.top = `${y}px`; out.push(x); } if (c.hi % 60 === 0) { const x = el("span", "", box.parentNode.nextElementSibling?.querySelector(".dc-cal") ? "" : hourText(c.hi)); x.style.top = `${dcY(c, c.hi)}px`; out.push(x); } rules.replaceChildren(...out); dcNow(box, c);
