@@ -4,6 +4,7 @@
 const weekOf = (date = day()) => { const [y, m, d] = date.split("-").map(Number), at = new Date(y, m - 1, d, 12); at.setDate(at.getDate() - ((at.getDay() + 6) % 7)); return day(at); }; // its Monday
 /* From Friday noon until Sunday, once a week, and only if there is something to look back at. */
 function weekDue() {
+  if (!lead.demo && !wc1.off && lifeNew()) return wcDue(); /* the check of the whole week, outside the hours of work (weekly.js) */
   const now = new Date(), d = now.getDay(), about = data.about; if (!loaded || lead.demo || !((d === 5 && now.getHours() >= 12) || d === 6 || d === 0) || about.week === weekOf() || about.noWeek === day() || about.intake === day()) return false;
   return weekDone().length > 0 || weekOpen().length > 0 || slipped().length > 0;
 }
@@ -70,6 +71,7 @@ function drawSlipLine() { const n = slipped().length, box = $("slip-line"); box.
 let weekDraft = {}, weekRun = {}; const weekFresh = () => { weekDraft = {}; weekRun = {}; };
 const weekTurn = () => { if (weekRun.week === weekOf()) return; if (weekRun.proof) weekDraft = {}; weekRun = { week: weekOf(), last: weekRun.proof }; };
 function openWeek() {
+  if (wcOn()) return wcOpen();
   lead.after = null; weekTurn(); if (!loaded) return toast(t("Your notes are still loading. Try again in a moment.")); const from = weekOf(), next = nextWorkday(), done = weekDone(), open = weekOpen(), span = { day: "numeric", month: "short" };
   let form = null; const firsts = () => { const tasks = workReady() ? Lead.ranked(leadState(), leadCtx()).slice(0, 30).map((x) => [`item:${x.item.id}`, x.item.title]) : [], steps = lead.demo ? [] : openSteps().slice(0, 20).map((x) => [`step:${x.id}`, x.text]); return [["", t("I'll see then")], ...tasks, ...steps]; };
   /* What was ticked or let go above can't be chosen any more. */

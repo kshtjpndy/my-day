@@ -70,7 +70,7 @@ async function connect(here = ALONE) {
   listen("coach", db.collection("coach"), (docs) => {
     const get = (id) => { const doc = docs.find((d) => d.id === id); if (!doc) return null; const { id: _, ...body } = doc; return body; };
     data.hasAbout = Boolean(get("about")); data.hasSkills = Boolean(get("skills"));
-    data.about = get("about") || {}; data.skills = get("skills") || {}; data.resume = get("resume"); data.words = get("words"); data.look = get("look"); data.views = vFresh("views", get("views")); data.pad = vFresh("pad", get("pad")); data.calendar = vFresh("calendar", get("calendar")); data.life = vFresh("life", get("life")); data.areas = vFresh("areas", get("areas")); data.private = vFresh("private", get("private")); aiUse(); vSize();
+    data.about = get("about") || {}; data.skills = get("skills") || {}; data.resume = get("resume"); data.words = get("words"); data.look = get("look"); data.views = vFresh("views", get("views")); data.pad = vFresh("pad", get("pad")); data.calendar = vFresh("calendar", get("calendar")); data.life = vFresh("life", get("life")); data.areas = vFresh("areas", get("areas")); data.private = vFresh("private", get("private")); data.weeks = vFresh("weeks", get("weeks")); aiUse(); vSize();
     for (const key of SETUP) if (!$(`set-${key}`).value && document.activeElement !== $(`set-${key}`)) $(`set-${key}`).value = data.about[key] || "";
     if (!$("setup").contains(document.activeElement)) $("set-web").checked = data.about.web === "yes";
     useWords();

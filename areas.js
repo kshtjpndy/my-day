@@ -37,8 +37,8 @@ function areaPick(one, again) {
 
 /* ---- This week ---- */
 /* What each area has this week: done, and open with a day in it. */
-function areaWeek(base) {
-  const { s, today } = base, monday = Lead.monday(today), end = Lead.plus(monday, 6), inside = (d) => isDay(d) && d >= monday && d <= end, ahead = (d) => isDay(d) && d >= today && d <= end, out = Object.fromEntries(LIFE.map((x) => [x.id, []])), add = (x) => out[areaRow(x)]?.push(x), pins = Object.entries(s.pins).filter(([d]) => ahead(d));
+function areaWeek(base, monday = Lead.monday(base.today)) {
+  const { s, today } = base, end = Lead.plus(monday, 6), inside = (d) => isDay(d) && d >= monday && d <= end, ahead = (d) => isDay(d) && d >= today && d <= end, out = Object.fromEntries(LIFE.map((x) => [x.id, []])), add = (x) => out[areaRow(x)]?.push(x), pins = Object.entries(s.pins).filter(([d]) => ahead(d));
   if (base.ready) for (const x of Object.values(s.items)) {
     if (!Lead.live(x) || !Lead.isMine(x) || Lead.isGroup(s, x.id)) continue; const row = { kind: "item", key: `item:${x.id}`, id: x.id, title: x.title, one: x }; if (x.state === "done") { if (inside(x.doneDay)) add({ ...row, done: true, date: x.doneDay }); continue; } if (!Lead.isOpen(x)) continue;
     const due = Lead.dueOf(s, x), days = [...(x.sessions || []).filter((y) => !y.done && ahead(y.date)).map((y) => y.date), ...pins.filter(([, ids]) => ids.includes(x.id)).map(([d]) => d), ahead(s.snooze[x.id]) && s.snooze[x.id], due && due <= end && (due < today ? today : due)].filter(Boolean).sort(); if (days.length) add({ ...row, date: days[0] });

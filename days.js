@@ -10,6 +10,7 @@ const longDay = { weekday: "long", day: "numeric", month: "long" };
 /* What the day asks for: a plan on workday mornings, a close in the evening. "Not now" rests it until the next day. */
 function dayMove() {
   const hour = new Date().getHours(), week = new Date().getDay(), d = dayOf();
+  if (weekDue() && wcOn()) return wcAsk();
   if (weekDue()) return { title: t("Look back at your week"), text: t("What got done, what slipped, and what comes first next week. About five minutes."), button: t("Review my week"), run: () => openWeek(), second: [t("Not now"), () => keepAbout({ noWeek: day() }).then(drawToday)] };
   const close = readyClosing(); if (close) return close;
   if (d) {

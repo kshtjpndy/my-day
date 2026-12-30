@@ -176,6 +176,8 @@ const { isNote, isSlide, COLLECTIONS } = (() => {
     life: shape({ on: maybe(byId(flag, 5)), want: maybe(byId(text(120), 5)), habit: maybe(byId(text(60), 5)), kept: maybe(byId(isHabit, 5)), since: maybe(byId(isDay, 5)), mood: maybe(byId(oneOf("good", "okay", "hard"), 4000)), no: maybe(isDay), old: maybe(flag), copied: maybe(isDay), later: maybe(isDay), ai: maybe(oneOf("claude", "chatgpt", "copilot")) }),
     // The area of life a task was given by hand (areas.js); "none" is plain work.
     areas: shape({ of: maybe(byId(oneOf("health", "mind", "learning", "career", "money", "none"), 5000)) }),
+    // The weekly check (weekly.js): for each week, under its Monday, what went well, what got in the way, how far each area came, and what was chosen for the days after it.
+    weeks: shape({ w: maybe(byId(shape({ at: number, went: maybe(text(900)), hard: maybe(list(text(20), 0, 7)), of: maybe(byId(whole(0, 3), 5)), next: maybe(list(shape({ id: text(120), title: text(300) }), 0, 3)) }), 1000)) }),
     // Whether only work is shown in the hours of work (private.js).
     private: shape({ off: maybe(flag) }),
     // The person's own calendar (calendar.js): whether it is in use, the busy times of the next weeks without any words, and the entries this page put into it.
