@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My day">
 <meta name="theme-color" content="#f7f9fa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e151b" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="all.css?v=f0eb06950b58">
+<link rel="stylesheet" href="all.css?v=c871a11f99f0">
 </head>
 <body class="is-early">
 <svg hidden aria-hidden="true"><defs>
@@ -77,7 +77,7 @@
     </form>
     <div id="first-read" class="sky" hidden><div class="sun"></div><div class="ask-box"><h1>What I see</h1><p>This is my first view, from what you told me. Correct me any time.</p><div id="read-body" class="card"></div>
       <div class="row"><button id="read-done" class="main">Show me my day</button><button id="read-aloud">Read it to me</button></div></div></div>
-    <section id="parts" aria-labelledby="pt-day" hidden><div id="pt-top"><h1 id="pt-day"></h1><span id="pg-turn" hidden></span><button type="button" id="pt-all" class="link">Show all</button><button type="button" id="pt-now" class="link" hidden>Today</button><button type="button" id="pt-week" class="link" hidden>Week</button><details id="pt-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="pt-ask" hidden></button><button type="button" id="pt-open" hidden>Show all</button><button type="button" id="pt-plan" hidden>Plan my week</button><button type="button" id="pt-look" hidden>Look at my week</button><button type="button" id="pt-habits" hidden>My habits this week</button><button type="button" id="pt-hours">See the hours</button><button type="button" id="pt-pick">Add from backlog</button><button type="button" id="pt-list" hidden>Backlog</button><button type="button" id="pt-meet">Add meetings</button><button type="button" id="pt-go" hidden></button><button type="button" id="pt-close" hidden>Close the day</button><button type="button" id="pt-whole">Habits and times of my day</button><button type="button" id="pt-times">Other hours today</button><button type="button" id="pt-ways">What this page shows</button><button type="button" id="pt-set" hidden>Settings</button></div></details></div><div id="pg-strip" role="group" aria-label="Choose a day" hidden></div><div id="pt-parts"></div></section>
+    <section id="parts" aria-labelledby="pt-day" hidden><div id="pt-top"><h1 id="pt-day"></h1><span id="pg-turn" hidden></span><button type="button" id="pt-all" class="link">Show all</button><button type="button" id="pt-now" class="link" hidden>Today</button><button type="button" id="pt-week" class="link" hidden>Week</button><details id="pt-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="pt-ask" hidden></button><button type="button" id="pt-open" hidden>Show all</button><button type="button" id="pt-plan" hidden>Plan my week</button><button type="button" id="pt-look" hidden>Look at my week</button><button type="button" id="pt-habits" hidden>My habits this week</button><button type="button" id="pt-hours">See the hours</button><button type="button" id="pt-pick">Add from backlog</button><button type="button" id="pt-list" hidden>Backlog</button><button type="button" id="pt-meet">Add meetings</button><button type="button" id="pt-go" hidden></button><button type="button" id="pt-share">Ask ChatGPT</button><button type="button" id="pt-close" hidden>Close the day</button><button type="button" id="pt-whole">Habits and times of my day</button><button type="button" id="pt-times">Other hours today</button><button type="button" id="pt-ways">What this page shows</button><button type="button" id="pt-set" hidden>Settings</button></div></details></div><div id="pg-strip" role="group" aria-label="Choose a day" hidden></div><div id="dc-bar" hidden></div><div id="pt-parts"></div></section>
     <section id="desk-day" aria-labelledby="desk-date" hidden><div id="desk-head"><h2 id="desk-date"></h2><span id="desk-turn"></span><span id="desk-sum"></span></div></section>
     <header id="hero" hidden>
       <div id="date-row"><p id="date"></p><span id="date-sum"></span><button type="button" id="day-back" class="link" hidden>Back to today</button></div>
@@ -118,7 +118,7 @@
       <div id="back-chosen" hidden></div><p id="back-part" hidden></p><p id="back-none" role="status" hidden></p>
       <div id="back-list"><div id="list-box"></div><button type="button" id="list-away" class="link" hidden></button><aside id="list-side" aria-label="The task" hidden></aside></div>
     </section></div>
-    <div id="work-value" hidden></div>
+    <div id="work-value" hidden></div><div id="work-first" hidden></div>
     <div id="work-projects" hidden></div>
     <div id="work-tabs" role="group" aria-label="What to show"></div>
     <div id="work-filters"><input id="work-find" type="search" aria-label="Search tasks" placeholder="Search tasks"><details id="work-more" class="pop"><summary id="work-picked">Filters</summary><div class="work-picks"><label>Show<select id="work-show"></select></label><label>When<select id="work-when"></select></label><label>Project<select id="work-project"></select></label><label>Who<select id="work-owner"></select></label></div></details>
@@ -286,6 +286,6 @@
 <dialog id="lead-sheet" aria-labelledby="lead-title"><div id="lead-top"><button id="lead-back" hidden>Back</button><h2 id="lead-title" tabindex="-1"></h2><button id="lead-close">Close</button></div>
   <div id="lead-leave" role="alert" hidden><p>What you typed isn't saved yet.</p><div class="row"><button id="lead-stay" class="main">Keep writing</button><button id="lead-go">Close without saving</button></div></div><div id="lead-body"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-<script src="all.js?v=3a9f16625306"></script>
+<script src="all.js?v=1c782bea8dd2"></script>
 </body>
 </html>
