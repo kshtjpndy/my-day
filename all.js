@@ -2157,8 +2157,6 @@ const WORDS = [
  "No task or decision was found in these lines.",
  "No task was found in these words.",
  "No time",
- "No time is left for {n} others. They stay on the day without one.",
- "No time is left for {title}. It stays on the day without one.",
  "No time is planned for it before it is due",
  "No two slides say the same.",
  "No voice of anybody else confirms it yet",
@@ -5029,6 +5027,7 @@ const WORDS = [
  "{n} open steps, milestones, evidence and handovers. They stay where they are as well.",
  "{n} other tasks wait for it",
  "{n} others",
+ "{n} others stay where they are, beside it.",
  "{n} overdue",
  "{n} points are still open.",
  "{n} questions answered",
@@ -5131,6 +5130,7 @@ const WORDS = [
  "{title} moves to {time}.",
  "{title} needs a beginning and an end.",
  "{title} on {day} morning",
+ "{title} stays where it is, beside it.",
  "{title}, until {time}",
  "{title}: {place}",
  "{title}: {span}, on each of its days",
@@ -5143,11 +5143,11 @@ const WORDS = [
  "{what} stands there already, {span}.",
  "{what} this week",
  "{what} until {when}.",
- "{what}: 15 minutes earlier",
- "{what}: 15 minutes later",
  "{what}: your calendar still has the old time.",
  "{what}: {a} of 7 at the first try, {b} of 7 at the second",
  "{what}: {here} in your day, {there} in your calendar.",
+ "{what}: {n} minutes earlier",
+ "{what}: {n} minutes later",
  "{what}: {there} there, {here} in your day.",
  "{what}: {title}",
  "{when}. Made-up leaders ask and cut in, so the real talk feels easier.",
@@ -5237,7 +5237,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "02933625eb";
+const BUILD = "9f8aa46745";
 ;
 /* schema.js */
 "use strict";
@@ -18724,7 +18724,7 @@ let vWasPlace = ""; addEventListener("resize", () => { const now = vPlace(); if 
 "use strict";
 /* The desk: the day as blocks of time, and beside it the one thing and the week. The backlog has a page of its own; from the day it is one tap away (hours.js).
    The backlog never disappears: it holds everything that has no day yet, what comes first on top, and it says so when it is empty. */
-const PLAN_DESK = { quarter: 15, wide: [38, 70], phone: [36, 62], least: 4, bar: 104 }, desk1 = { at: null, date: "", lo: 9, hi: 18, drag: null, spot: null, grab: 0, rows: new WeakMap() };
+const PLAN_DESK = { wide: [38, 70], phone: [36, 62], least: 4, bar: 104 }, desk1 = { at: null, date: "", lo: 9, hi: 18, drag: null, spot: null, grab: 0, rows: new WeakMap() };
 const deskWide = () => tab === "today" && vPlace() === "wide" && vPlain(vNow()) && !partsOn(), deskHome = () => tab === "work" && lead.tab === "backlog";
 
 /* ---- Where things stand ---- */
@@ -18746,7 +18746,7 @@ function deskList(base) {
   const next = all.next.filter(bare), place = new Map(base.rank.map((x, i) => [x.item.id, i])), wait = [...all.fresh, ...all.later].filter(bare).sort((a, b) => (place.get(a.id) ?? 1e6) - (place.get(b.id) ?? 1e6)), seen = new Set([...next, ...wait].map((x) => x.key)), own = (x) => !seen.has(x.key) && seen.add(x.key), due = (x) => (x.kind === "item" ? Lead.dueOf(base.s, x.one) || base.s.snooze[x.id] : x.one?.due) || "";
   const dated = [...day1.rows.map((x) => ({ ...x, date: today })), ...planNext(base, today), ...[...all.next, ...all.fresh, ...all.later].map((x) => ({ ...x, date: due(x) }))].filter((x) => vCan(x) && own(x)).sort((a, b) => a.date.localeCompare(b.date)); return (base.desk = { next, wait, dated, away: [...all.waits, ...all.others] });
 }
-const deskMins = (x) => (x.kind === "item" ? x.one.left || x.one.effort : vMins(x)) || null, deskNeed = (x) => (x.kind === "item" ? Lead.need(leadState(), x.one).mins : deskMins(x)) || 30;
+const deskMins = (x) => (x.kind === "item" ? x.one.left || x.one.effort : vMins(x)) || null, deskNeed = (x) => { if (x.kind !== "item") return deskMins(x) || 30; const n = Lead.need(leadState(), x.one); return (n.sure ? n.mins : Math.min(n.mins, quickLong(x.title) <= 5 ? 5 : n.mins)) || 30; };
 /* A task with subtasks is one line. It stands for the one that comes next, also when it goes into the day. A task whose subtasks are all done waits to be closed. */
 /* dated: only those with a day; a subtask whose task stands above already keeps a line of its own there. */
 function deskGroups(s, next, wait, dated = null) {
@@ -18763,7 +18763,7 @@ $("back-text").oninput = () => { $("back-go").hidden = !$("back-text").value.tri
 function deskGaps(date, base = planBase(), but = null) { const day1 = dayHolds(date, base), list = but ? day1.list.filter((x) => (but.session ? x.session !== but.session : x.key !== but.key)) : day1.list; return planLine({ ...day1, list }, base.today).filter((x) => x.free); }
 /* The free place next to a time: whole if that is possible, or as much of it as fits. */
 function deskSpot(gaps, from, mins) {
-  const near = (a, b) => Math.abs(a.from - from) - Math.abs(b.from - from), start = (x) => { const a = Math.ceil(x.from / 15) * 15; return a < x.from + x.free ? a : Math.ceil(x.from / 5) * 5; }, whole = gaps.map((x) => { const a = start(x), z = x.from + x.free - mins; return z < a ? null : { from: Math.min(Math.max(Math.round(from / 15) * 15, a), Math.floor(z / 5) * 5), mins }; }).filter(Boolean).sort(near)[0]; if (whole) return whole;
+  const near = (a, b) => Math.abs(a.from - from) - Math.abs(b.from - from), start = (x) => Math.ceil(x.from / 5) * 5, whole = gaps.map((x) => { const a = start(x), z = x.from + x.free - mins; return z < a ? null : { from: Math.min(Math.max(Math.round(from / 5) * 5, a), Math.floor(z / 5) * 5), mins }; }).filter(Boolean).sort(near)[0]; if (whole) return whole;
   return gaps.map((x) => ({ from: start(x), mins: Math.floor((x.from + x.free - start(x)) / 5) * 5 })).filter((x) => x.mins >= 15).sort(near)[0] || null;
 }
 /* A time for something. A task gets a session, a step a place in the plan of that day, and an entry of that plan its time. */
@@ -18870,8 +18870,10 @@ function deskWhen(x, today) { if (!today || x?.from === undefined) return x?.fro
 /* A time with its start and its end. With a mouse it is drawn onto the free hours, and a block is made longer or shorter at its edges; everywhere else, and for
    exact minutes, there is one small form with From and To. What waits in the backlog is one tap away, from the day and from that form.
    What somebody chooses by hand stands where they put it: if a meeting is there already, that is said, and they decide. */
-const HOURS1 = { step: 15, usual: 30, near: 3, long: [15, 30, 45, 60, 90, 120] }, HOUR_HAND = "chosen by hand", hour1 = { drew: false, size: null };
-const hourSnap = (min) => Math.round(min / HOURS1.step) * HOURS1.step, hourText = (min) => Lead.clockText(min % 1440), hourSpan = (from, mins) => t("{time} to {end}", { time: hourText(from), end: hourText(from + mins) });
+const HOURS1 = { step: 5, tap: 15, usual: 30, short: 15, near: 3, long: [2, 5, 10, 15, 30, 45, 60, 90, 120] }, HOUR_HAND = "chosen by hand", hour1 = { drew: false, size: null };
+const hourSnap = (min) => Math.round(min / HOURS1.step) * HOURS1.step, hourNear = (min) => Math.round(min / HOURS1.tap) * HOURS1.tap, hourText = (min) => Lead.clockText(min % 1440), hourSpan = (from, mins) => t("{time} to {end}", { time: hourText(from), end: hourText(from + mins) });
+/* How long something takes that stands in the day. A habit without a length is a short one. */
+const hourLong = (x) => x?.mins || (x?.kind === "habit" ? Math.min(HOURS1.short, quickLong(x.title)) : HOURS1.usual);
 /* What a field says as minutes, or null: 13:15, 1315, 13.15, 1:15 pm, or 9. whole: only what is typed to its end. An end at midnight is the end of that day. */
 function hourOf(box, end = false, whole = false) {
   const m = /^\s*(\d{1,2})(?:\s*[:.h]?\s*(\d{2}))?\s*(?:([ap])\.?\s*m?\.?)?\s*$/i.exec(box.value); if (!m || (whole && !m[2] && !m[3])) return null; let h = Number(m[1]); const n = Number(m[2] || 0), half = m[3]?.toLowerCase(); if (n > 59 || h > 24 || (half && (h > 12 || !h))) return null; if (half) h = (h % 12) + (half === "p" ? 12 : 0); const out = h * 60 + n; return out > 1440 || (out === 1440 && !end) ? null : end && !out ? 1440 : out;
@@ -18899,7 +18901,7 @@ async function hourMove(x, date, from, mins, node = null) {
    card: the line it was opened from; then everything about it can be changed here (one-card.js). change: only its time, from its own page. loose: it has no time yet. back: the sheet before. */
 function hourOpen({ date = planDate(), from, mins, x = null, title = "", life = false, change = false, card = null, back, each = "", meet = false, loose = false, noday = false } = {}) {
   if (!workReady()) return openBox({ date }); const full = Boolean(card || !x), was = full ? ocNow(x, life) : null, now = { date, day0: date, title, life: full ? was.life : life, x, set: Boolean(mins), mins: mins || (x ? Math.min(480, deskNeed(x)) : HOURS1.usual), each: x && full ? was.each : each, meet, none: loose, noday, wasNoday: noday, name: x && full ? was.name : title, still: false, scope: x?.kind === "habit" && vPad().times?.[date]?.[x.id] === undefined ? "every" : "once" }, gaps = deskGaps(date, planBase(), x), days = new Map();
-  if (from === undefined) { const spot = planSpot(gaps, now.mins); from = spot ?? gaps.map((y) => Math.ceil(y.from / 5) * 5)[0] ?? dayHolds(date).hours.from; } now.from = from; const gap = gaps.find((y) => y.from <= from + 4 && y.from + y.free > from); if (!mins && gap) now.mins = Math.max(5, Math.min(now.mins, gap.from + gap.free - from));
+  if (from === undefined) { const spot = planSpot(gaps, now.mins); from = spot ?? gaps.map((y) => Math.ceil(y.from / 5) * 5)[0] ?? dayHolds(date).hours.from; } now.from = from; const gap = gaps.find((y) => y.from <= from + 4 && y.from + y.free > from); if (!mins && gap) now.mins = Math.max(Math.min(5, now.mins), Math.min(now.mins, gap.from + gap.free - from));
   const day = date === leadToday() ? t("today") : nice(date, { weekday: "long", day: "numeric", month: "long" }), ways = { back, again: () => leadClose(true) };
   leadOpen(card ? ocKind(x) : change ? t("Change the time") : t("Add to {day}", { day }), (body) => {
     const form = el("form", "lead-form hour-form"), what = el("div", "hour-what"), near = el("ul", "hour-near"), times = el("div", "hour-times"), long = el("div", "hour-long"), say = el("p", "hour-say"), wrong = el("p", "lead-wrong"), foot = el("div", "row lead-foot"), go = el("button", "main", ""), words = el("input"), still = el("label", "check oc-still"); form.noValidate = true; say.setAttribute("role", "status"); wrong.setAttribute("role", "alert"); wrong.hidden = true; go.type = "submit"; long.setAttribute("role", "group"); long.setAttribute("aria-label", t("How long?"));
@@ -18910,15 +18912,15 @@ function hourOpen({ date = planDate(), from, mins, x = null, title = "", life = 
     if (card) what.append(ocCan(x).name ? words : el("b", "", x.title), ...dcTop(card)); else if (x) { what.append(el("b", "", x.title)); if (!change) what.append(leadButton(t("Choose another one"), pick, "link")); } else { const line = el("div", "hour-line"), from1 = leadButton("", pick, "link"); from1.id = "hour-pick"; from1.append(planIcon("i-add"), t("Add from backlog")); line.append(words, ...micFor(words, "hour-mic", { look: "round quiet", icon: "i-mic" })); what.append(line, near, from1); }
     const drawNear = () => { const text = bare(words.value.trim()), list = x || text.length < 2 ? [] : hourList(planBase()).filter((y) => bare(y.title).includes(text)).slice(0, HOURS1.near); near.hidden = !list.length; near.replaceChildren(...list.map((y) => { const li = el("li"), b = li.appendChild(leadButton("", () => { const was = state(); lead.sheet.dirty = false; hourOpen({ ...was, title: "", x: y, back }); })); b.append(el("span", "", planTitle(y.title, 90)), el("small", "", t("in your backlog"))); return li; })); };
     /* From and To. Another start keeps the length; another end changes it. */
-    const clock = (id, label, end) => { const box = el("div", "hour-clock"), l = box.appendChild(el("label", "", label)), row = box.appendChild(el("div")), input = el("input"), by = (n) => { const b = leadButton(n < 0 ? "−" : "+", () => step(n, end), "hour-by"); b.setAttribute("aria-label", n < 0 ? t("{what}: 15 minutes earlier", { what: label }) : t("{what}: 15 minutes later", { what: label })); return b; }; l.htmlFor = input.id = id; /* with a mouse the time is typed, in the form the hours have; a phone has its own wheel */ input.type = V_MOUSE.matches ? "text" : "time"; input.autocomplete = "off"; input.onfocus = () => { if (input.type === "text") input.select(); }; input.onkeydown = (event) => { const n = { ArrowUp: 1, ArrowDown: -1 }[event.key]; if (!n || input.type !== "text") return; event.preventDefault(); step(n * HOURS1.step, end); }; row.append(by(-HOURS1.step), input, by(HOURS1.step)); times.append(box); return input; }, a = clock("hour-from", t("From"), false), z = clock("hour-to", t("To"), true);
-    const at = () => { now.none = false; now.noday = false; }, step = (n, end) => { at(); const to = (m) => (n > 0 ? Math.floor(m / HOURS1.step) + 1 : Math.ceil(m / HOURS1.step) - 1) * HOURS1.step; if (end) { now.mins = Math.min(1440 - now.from, Math.max(5, to(now.from + now.mins) - now.from)); now.set = true; } else now.from = Math.min(1440 - now.mins, Math.max(0, to(now.from))); draw(); };
+    const clock = (id, label, end) => { const box = el("div", "hour-clock"), l = box.appendChild(el("label", "", label)), row = box.appendChild(el("div")), input = el("input"), by = (n) => { const b = leadButton(n < 0 ? "−" : "+", () => step(n, end), "hour-by"); b.setAttribute("aria-label", n < 0 ? t("{what}: {n} minutes earlier", { what: label, n: HOURS1.step }) : t("{what}: {n} minutes later", { what: label, n: HOURS1.step })); return b; }; l.htmlFor = input.id = id; /* with a mouse the time is typed, in the form the hours have; a phone has its own wheel */ input.type = V_MOUSE.matches ? "text" : "time"; input.autocomplete = "off"; input.onfocus = () => { if (input.type === "text") input.select(); }; input.onkeydown = (event) => { const n = { ArrowUp: 1, ArrowDown: -1 }[event.key]; if (!n || input.type !== "text") return; event.preventDefault(); step(n * HOURS1.step, end); }; row.append(by(-HOURS1.step), input, by(HOURS1.step)); times.append(box); return input; }, a = clock("hour-from", t("From"), false), z = clock("hour-to", t("To"), true);
+    const at = () => { now.none = false; now.noday = false; }, step = (n, end) => { at(); const to = (m) => (n > 0 ? Math.floor(m / HOURS1.step) + 1 : Math.ceil(m / HOURS1.step) - 1) * HOURS1.step; if (end) { now.mins = Math.min(1440 - now.from, Math.max(Math.min(5, now.mins), to(now.from + now.mins) - now.from)); now.set = true; } else now.from = Math.min(1440 - now.mins, Math.max(0, to(now.from))); draw(); };
     if (card && ocCan(x).none) long.appendChild(leadButton(t("No time"), () => { now.none = true; draw(); })).dataset.mins = "none"; HOURS1.long.forEach((n) => { const b = long.appendChild(leadButton(leadLong(n), () => { at(); now.mins = n; now.set = true; draw(); })); b.dataset.mins = n; });
     /* What makes room, unless the box says that everything else stays. */
-    let see = { from: now.from, moves: [], out: [] }, fields = () => {}; const room = () => { const none = { from: now.from, moves: [], out: [] }; if (!full || now.none) return none; const is = [leadState(), vPad(), data.days], had = days.get(now.date); /* the day may have changed under the card: an Undo, or the other device */ if (!had || had.is.some((y, i) => y !== is[i])) days.set(now.date, { is, day: mkDay(now.date, x) }); return mkSee(x, now.date, now.from, now.mins, { day: days.get(now.date).day }); };
-    const says = () => { const could = room(), some = could.moves.length + could.out.length > 0; see = now.still ? { from: now.from, moves: [], out: [] } : could; still.hidden = !some; const here = now.none ? { text: now.noday ? t("Without a day. It waits in the backlog.") : t("It stands on this day without a time.") } : hourSays({ ...now, x, life: now.life || (!full && Boolean(x) && (x.one?.life || partLife(x))), skip: new Set([...see.moves.map((y) => y.r), ...see.out].map((r) => mkId(r.x))) }), over = !now.none && now.from + now.mins > 1440, tells = mkSays(see); if (card && !now.none && here.clash && now.date === date && now.from === x.from && now.mins === (x.mins || HOURS1.usual)) { here.clash = false; here.text = ""; } /* it stands there already, and nobody has touched that */ say.textContent = [now.none ? "" : leadLong(now.mins), over ? t("It has to end on the same day.") : [tells, tells && !here.clash && !here.no ? "" : here.text].filter(Boolean).join(" ")].filter(Boolean).join(". ").replace(/\.\. /, ". "); say.classList.toggle("is-clash", Boolean(over || here.clash || here.no)); go.textContent = here.clash ? (change || card ? t("Change it anyway") : t("Add it anyway")) : change || card ? t("Save") : t("Add"); go.disabled = Boolean(over || here.no); long.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(now.none ? b.dataset.mins === "none" : Number(b.dataset.mins) === now.mins))); times.classList.toggle("is-none", now.none); }, draw = (but) => { if (but !== a) a.value = hourText(now.from); if (but !== z) z.value = hourText(now.from + now.mins); wrong.hidden = true; [a, z].forEach((y) => y.removeAttribute("aria-invalid")); fields(); says(); };
+    let see = { from: now.from, moves: [], stay: [] }, fields = () => {}; const room = () => { const none = { from: now.from, moves: [], stay: [] }; if (!full || now.none) return none; const is = [leadState(), vPad(), data.days], had = days.get(now.date); /* the day may have changed under the card: an Undo, or the other device */ if (!had || had.is.some((y, i) => y !== is[i])) days.set(now.date, { is, day: mkDay(now.date, x) }); return mkSee(x, now.date, now.from, now.mins, { day: days.get(now.date).day }); };
+    const says = () => { const could = room(), some = could.moves.length > 0; see = now.still ? { from: now.from, moves: [], stay: [] } : could; still.hidden = !some; const here = now.none ? { text: now.noday ? t("Without a day. It waits in the backlog.") : t("It stands on this day without a time.") } : hourSays({ ...now, x, life: now.life || (!full && Boolean(x) && (x.one?.life || partLife(x))), skip: new Set(see.moves.map((y) => mkId(y.r.x))) }), over = !now.none && now.from + now.mins > 1440, tells = mkSays(see); if (card && !now.none && here.clash && now.date === date && now.from === x.from && now.mins === hourLong(x)) { here.clash = false; here.text = ""; } /* it stands there already, and nobody has touched that */ say.textContent = [now.none ? "" : leadLong(now.mins), over ? t("It has to end on the same day.") : [tells, tells && !here.clash && !here.no ? "" : here.text].filter(Boolean).join(" ")].filter(Boolean).join(". ").replace(/\.\. /, ". "); say.classList.toggle("is-clash", Boolean(over || here.clash || here.no)); go.textContent = here.clash ? (change || card ? t("Change it anyway") : t("Add it anyway")) : change || card ? t("Save") : t("Add"); go.disabled = Boolean(over || here.no); long.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(now.none ? b.dataset.mins === "none" : Number(b.dataset.mins) === now.mins))); times.classList.toggle("is-none", now.none); }, draw = (but) => { if (but !== a) a.value = hourText(now.from); if (but !== z) z.value = hourText(now.from + now.mins); wrong.hidden = true; [a, z].forEach((y) => y.removeAttribute("aria-invalid")); fields(); says(); };
     const begin = (whole) => { const n = hourOf(a, false, whole); if (n === null || (n === now.from && now.none && !whole)) return; at(); now.from = n; draw(whole ? a : null); }, ends = (whole) => { const n = hourOf(z, true, whole); if (n === null || n <= now.from || (now.none && !whole)) return; at(); now.mins = n - now.from; now.set = true; draw(whole ? z : null); }; a.oninput = () => begin(true); z.oninput = () => ends(true); a.onchange = () => begin(false); z.onchange = () => ends(false);
     /* A length in the words counts until the end is chosen. */
-    words.oninput = () => { lead.sheet.dirty = Boolean(words.value.trim()); now.name = words.value; wrong.hidden = true; drawNear(); if (card) return void fields(); if (!now.asked) now.life = life || quickOwn(words.value.trim()); fields(); says(); if (now.set || !words.value.trim()) return; const n = LeadText.one(boxTask(words.value), leadState(), leadCtx()).item?.effort; now.mins = Math.min(1440 - now.from, n || HOURS1.usual); draw(); };
+    words.oninput = () => { lead.sheet.dirty = Boolean(words.value.trim()); now.name = words.value; wrong.hidden = true; drawNear(); if (card) return void fields(); if (!now.asked) now.life = life || quickOwn(words.value.trim()); fields(); says(); if (now.set || !words.value.trim()) return; const n = LeadText.one(boxTask(words.value), leadState(), leadCtx()).item?.effort; now.mins = Math.min(1440 - now.from, n || quickLong(words.value)); draw(); };
     form.append(what, times, long); what.hidden = !what.childElementCount;
     if (full) { form.append(say, still); const c = still.appendChild(el("input")); c.type = "checkbox"; c.onchange = () => { now.still = c.checked; says(); }; still.append(t("Leave the others where they are")); fields = ocFields(form, now, x, () => draw()); }
     else { if (change && x.session) { const box = el("div", "lead-field"), l = box.appendChild(el("label", "", t("Day"))), when = box.appendChild(el("input")); l.htmlFor = when.id = "hour-day"; when.type = "date"; when.min = leadToday(); when.value = date; when.oninput = () => { if (isDay(when.value)) { now.date = when.value; draw(); } }; form.append(box); } form.append(say); }
@@ -18960,19 +18962,19 @@ $("day-pick").onclick = () => hourPick();
 function hourMark(min) { const box = $("line-at"); box.hidden = min === null; if (min === null) return; box.style.top = `${deskY(min)}px`; box.textContent = hourText(min); }
 /* Follows the pointer until it is let go. Escape leaves everything as it was. */
 function hourFollow(move, end) {
-  const stop = (keep) => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", off); removeEventListener("keydown", key, true); document.body.classList.remove("is-sizing"); hourGhost(null); end(keep); }, up = () => stop(true), off = () => stop(false), key = (event) => { if (event.key !== "Escape") return; event.preventDefault(); event.stopPropagation(); stop(false); /* the mouse is still down: letting go of it is no tap on what is below */ const quiet = (e) => { e.preventDefault(); e.stopPropagation(); }; addEventListener("click", quiet, true); addEventListener("pointerup", () => setTimeout(() => removeEventListener("click", quiet, true), 0), { once: true }); };
+  const stop = (keep) => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", off); removeEventListener("keydown", key, true); document.body.classList.remove("is-sizing"); fitAfter(); hourGhost(null); end(keep); }, up = () => stop(true), off = () => stop(false), key = (event) => { if (event.key !== "Escape") return; event.preventDefault(); event.stopPropagation(); stop(false); /* the mouse is still down: letting go of it is no tap on what is below */ const quiet = (e) => { e.preventDefault(); e.stopPropagation(); }; addEventListener("click", quiet, true); addEventListener("pointerup", () => setTimeout(() => removeEventListener("click", quiet, true), 0), { once: true }); };
   document.body.classList.add("is-sizing"); addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", off); addEventListener("keydown", key, true);
 }
 function hourGhost(from, mins, title = "") { const box = $("line-ghost"); box.hidden = from === null; if (from === null) return; box.style.top = `${deskY(from)}px`; box.style.height = `${Math.max(20, (mins / 60) * desk1.px - 3)}px`; box.replaceChildren(el("b", "", title ? planTitle(title, 60) : hourSpan(from, mins)), el("small", "", title ? hourSpan(from, mins) : leadLong(mins))); }
 const hourIn = (min, x) => Math.max(Math.ceil(x.from / 5) * 5, Math.min(min, x.to));
 { const line = $("line"), free = (event) => { const b = V_MOUSE.matches && event.pointerType !== "touch" && event.target.closest?.(".free"); return b ? desk1.rows.get(b.closest("li")) : null; };
-  line.addEventListener("pointermove", (event) => { const x = !document.body.matches(".is-sizing,.is-moving") && free(event); hourMark(x ? hourIn(hourSnap(deskMin(event.clientY)), { ...x, to: x.to - 5 }) : null); }); line.addEventListener("pointerleave", () => hourMark(null));
+  line.addEventListener("pointermove", (event) => { const x = !document.body.matches(".is-sizing,.is-moving") && free(event); hourMark(x ? hourIn(hourNear(deskMin(event.clientY)), { ...x, to: x.to - 5 }) : null); }); line.addEventListener("pointerleave", () => hourMark(null));
   line.addEventListener("pointerdown", (event) => {
     hour1.drew = false; const x = free(event); if (!x || event.button) return; const y = event.clientY, date = planDate(), start = hourIn(hourSnap(deskMin(y)), { ...x, to: x.to - 5 }); let spot = null;
     hourFollow((e) => { if (!spot && Math.abs(e.clientY - y) < 6) return; hourMark(null); const to = hourIn(hourSnap(deskMin(e.clientY)), x); spot = to >= start ? { from: start, to: hourIn(Math.max(to, start + HOURS1.step), x) } : { from: to, to: start }; hourGhost(spot.from, spot.to - spot.from); }, (keep) => { if (!spot) return; hour1.drew = true; if (keep) hourOpen({ date, from: spot.from, mins: spot.to - spot.from }); });
   }); }
-/* A tap on free time. at: where it was, or null for the keyboard. */
-function hourTap(event, x) { if (event.detail && hour1.drew) { hour1.drew = false; return; } hourOpen({ date: planDate(), from: hourIn(event.detail ? hourSnap(deskMin(event.clientY)) : x.from, { ...x, to: x.to - 5 }) }); }
+/* A tap on free time takes the quarter of an hour that is shown beside the pointer; what is drawn goes by five minutes. */
+function hourTap(event, x) { if (event.detail && hour1.drew) { hour1.drew = false; return; } hourOpen({ date: planDate(), from: hourIn(event.detail ? hourNear(deskMin(event.clientY)) : x.from, { ...x, to: x.to - 5 }) }); }
 
 /* ---- Longer or shorter ---- */
 /* The edges of a block. It reaches as far as the thing before and the thing after it. */
@@ -19109,8 +19111,8 @@ $("back-many").onclick = () => openDump(dump1.words, false);
    and in the evening it closes the day and drafts the next one. Claude isn't asked for any of this, so it costs nothing. */
 const READY = { fill: 0.75, most: 6, long: 120, block: 90, rest: 15, slot: 30, least: 30, lunch: [780, 765, 795, 750, 810, 825, 840] };
 /* on: the day an offer is open for. mode: plan, or fix for the rest of today. out: what was taken out of it. wish, size: a time or length the person chose in it. to: another day for what doesn't fit. */
-const ready1 = { on: "", mode: "", out: new Set(), wish: {}, size: {}, to: {}, no: "", plan: null, draft: null, past: new WeakMap() };
-const readyClear = () => Object.assign(ready1, { on: "", mode: "", out: new Set(), wish: {}, size: {}, to: {}, plan: null });
+const ready1 = { on: "", mode: "", out: new Set(), wish: {}, size: {}, to: {}, no: "", plan: null, draft: null, held: null, hand: false, past: new WeakMap() };
+const readyClear = () => Object.assign(ready1, { on: "", mode: "", out: new Set(), wish: {}, size: {}, to: {}, plan: null, held: null, hand: false });
 
 /* ---- How long things really take ---- */
 /* What was started and finished on one day says how long it took (lead-core.js). The kind of work is the first verb of its title. */
@@ -19166,7 +19168,7 @@ function readyPlan(base, date, fix = false) {
   const free = (from, mins) => gaps.some(([a, b]) => from >= a && from + mins <= b), put = (x, from, mins) => { plan.rows.push({ ...x, from, mins, offer: true }); gaps = readyCut(gaps, from, from + Math.max(READY.slot, mins + (mins >= 60 ? rest1 : 0))); left -= mins; }, rest1 = base.own ? realRest() : READY.rest, wants = pool.filter((x) => !ready1.out.has(x.key)), sent = (x) => ready1.to[x.key] && ready1.to[x.key] !== "today";
   const wished = wants.filter((x) => ready1.wish[x.key] !== undefined); for (const x of wished) { const spot = deskSpot(readyLine(gaps), ready1.wish[x.key], x.mins); if (spot) put(x, spot.from, spot.mins); }
   const noon = readyLunch(hours, gaps, habits); if (noon !== undefined) { plan.lunch = noon; gaps = readyCut(gaps, noon, noon + 30); }
-  const rest = wants.filter((x) => !plan.rows.some((y) => y.key === x.key) && !sent(x)), spot = (mins, tight = true) => readySpot(base, gaps, mins, tight);
+  const open0 = gaps.map((x) => [...x]), rest = wants.filter((x) => !plan.rows.some((y) => y.key === x.key) && !sent(x)), spot = (mins, tight = true) => readySpot(base, gaps, mins, tight);
   if (fix) {
     /* First what matters most, as much as there is room for. What still can stay where it is stays; only if the rest finds no place, all of it is put in a new order. */
     const urgent = (x) => (x.due && x.due <= date ? 0 : 1), order = [...rest].sort((a, b) => urgent(a) - urgent(b) || a.at - b.at), take = []; let sum = 0; for (const x of order) if (sum + x.mins <= left) { take.push(x); sum += x.mins; } const now = date === base.today ? planClock() : -1, was = { gaps, left, rows: [...plan.rows] };
@@ -19181,9 +19183,17 @@ function readyPlan(base, date, fix = false) {
       let open = size; for (let i = 0; i < 3 && open >= READY.least; i++) { const big = readyLine(gaps).map((y) => { const a = Math.ceil(y.from / 15) * 15; return [a, y.from + y.free - a]; }).sort((a, b) => b[1] - a[1])[0], n = big ? Math.floor(Math.min(open, big[1], left) / 15) * 15 : 0; if (n < READY.least) break; put({ ...x, of: x.mins, piece: i }, big[0], n); planned += n; open -= n; }
     }
   }
+  readyStill(plan, open0, wished.length);
   /* What belongs to this day and has no place in it. */
   const taken = []; for (const x of wants) { const has = plan.rows.filter((y) => y.key === x.key).reduce((n, y) => n + y.mins, 0), miss = (x.mins > READY.long && !(x.due && x.due <= date) && has ? has : x.mins) - has; if (!(x.set || (x.chosen && !ready1.draft)) || miss < 5) continue; const one = { ...x, miss, part: has > 0 }; plan.left.push({ ...one, to: readyOther(base, one, date, taken) }); }
   plan.rows.sort((a, b) => a.from - b.from); plan.rows.forEach((x) => { x.say = readyWhy(x, date); }); return plan;
+}
+/* What was offered at a time stays at that time once the person has moved, added or taken out something by hand (hand). Only what has lost its place gets the nearest one that is free. gaps: what was free before the first of them. */
+function readyStill(plan, gaps, first) {
+  const held = ready1.hand && ready1.held?.date === plan.date && ready1.held.fix === plan.fix && !ready1.draft ? ready1.held.at : null; if (!held) return; const rows = plan.rows.slice(first), whole = rows.filter((x) => x.piece === undefined); if (!whole.some((x) => held.has(x.key) && held.get(x.key) !== x.from)) return;
+  let free = gaps; const at = new Map(), take = (x, from) => { at.set(x, from); free = readyCut(free, from, from + x.mins); }, fits = (from, mins) => free.some(([a, b]) => from >= a && from + mins <= b); for (const x of rows) if (x.piece !== undefined) free = readyCut(free, x.from, x.from + x.mins);
+  for (const x of whole) if (held.has(x.key) && fits(held.get(x.key), x.mins)) take(x, held.get(x.key)); for (const x of whole) { if (at.has(x)) continue; const spot = !held.has(x.key) && fits(x.from, x.mins) ? x : deskSpot(readyLine(free), held.get(x.key) ?? x.from, x.mins); if (!spot || spot.mins !== x.mins) return; take(x, spot.from); }
+  for (const [x, from] of at) x.from = from;
 }
 /* The next days on which something can still be done, before it is due. */
 const readyDays = (x, date) => { const out = []; let d = date; while (out.length < 6) { d = nextWorkday(d); if (x.due && x.due >= date && d > x.due) break; out.push(d); } return out; };
@@ -19199,7 +19209,7 @@ function readyOther(base, x, date, taken) {
 function readyAuto(base, day1) { const now = planClock(), { hours } = day1; return base.own && data.about.noDay !== base.today && !hours.off && now >= 240 && now < hours.to - 60 && !day1.list.some((x) => x.from !== undefined) && !day1.plan && !day1.closed.length; }
 function readyNow(base, date, day1) {
   ready1.plan = null; if (!base.ready || !vPlain(vNow())) return null; if (ready1.on && ready1.on < base.today) readyClear(); const open = ready1.on === date, auto = !open && !ready1.on && date === base.today && dc1.hand !== date && readyAuto(base, day1) && !realNeeds(base); if (!open && !auto) return null;
-  const plan = readyPlan(base, date, open && ready1.mode === "fix"); if (auto && plan.rows.length < 2) return null; if (!plan.rows.length && !plan.left.length && !ready1.out.size) { readyClear(); return null; } if (auto) Object.assign(ready1, { on: date, mode: "plan" }); return (ready1.plan = plan);
+  const plan = readyPlan(base, date, open && ready1.mode === "fix"); if (auto && plan.rows.length < 2) return null; if (!plan.rows.length && !plan.left.length && !ready1.out.size) { readyClear(); return null; } if (auto) Object.assign(ready1, { on: date, mode: "plan" }); ready1.held = { date, fix: plan.fix, at: new Map(plan.rows.filter((x) => x.piece === undefined).map((x) => [x.key, x.from])) }; return (ready1.plan = plan);
 }
 /* Asked for with a tap. Without anything to plan the coach is asked, as before. */
 function readyOpen(mode, date = planDate()) {
@@ -19235,8 +19245,8 @@ function readyBlock(li, box, x) {
   li.classList.add("is-offer"); const small1 = vPlace() === "phone" && innerWidth < 700, name = box.querySelector(".plan-name"), small = box.querySelector("small"), tick = box.querySelector(".tick"); name.onclick = () => readySheet(x.key); name.setAttribute("aria-label", t("Proposed: {title}", { title: x.title })); box.classList.remove("top", "is-main"); small.textContent = small1 ? (ready1.mode === "fix" ? leadLong(x.mins) : x.say) : `${readyLong(x)}${x.of ? ` ${t("of {time}", { time: leadLong(x.of) })}` : ""} · ${x.say}`; small.title = small.textContent; if (ready1.mode !== "fix" || !x.late) tick?.remove(); if (small1 && ready1.mode === "fix" && x.late) return;
   const cut = vMini("M8 8l8 8M16 8l-8 8", t("Not on this day: {title}", { title: x.title }), () => readyOut(x.key), `o${x.key}${x.piece || ""}`); cut.classList.add("ready-out"); box.append(cut);
 }
-const readyWish = (x, from) => { ready1.wish[x.key] = from; drawPlanDay(); };
-const readyOut = (key, on = true) => { ready1.out[on ? "add" : "delete"](key); delete ready1.wish[key]; drawPlanDay(); };
+const readyWish = (x, from) => { ready1.hand = true; ready1.wish[x.key] = from; drawPlanDay(); };
+const readyOut = (key, on = true) => { ready1.hand = true; ready1.out[on ? "add" : "delete"](key); delete ready1.wish[key]; drawPlanDay(); };
 
 /* ---- What a tap does ---- */
 async function readyNot() { const { fix, date } = ready1.plan || {}, own = !lead.demo; if (fix) ready1.no = readyMissed(dayHolds(date)).map((x) => x.session || x.key).join(); readyClear(); if (!fix && own && date === leadToday()) await keepAbout({ noDay: day() }); drawToday(); ($("main-start") || $("main-add"))?.focus({ preventScroll: true }); }
@@ -20882,32 +20892,34 @@ $("day-week").onclick = () => planTab("week");
 ;
 /* make-room.js */
 "use strict";
-/* The calendar makes room. What is moved, added or made longer stands where the person puts it, and what was there slides to the nearest free time, up or down; what that meets slides on.
-   Meetings stay where they are, and so does what is over, done, or belongs to somebody else. Nothing slides into the past, and work doesn't slide into the evening: what finds no place any more
-   keeps its day but loses its time, and that is said. A habit that has to slide does so on that one day only (pad.times). Everything of one move is one change with one Undo.
+/* The calendar makes room. What is moved, added or made longer stands where the person puts it. What was there gives way by as much as is needed and no more: it moves just before or just after it,
+   and pushes on what it meets, so everything keeps its order and nothing ever leaps to another part of the day. Meetings stay where they are, and so does what is over, done, or belongs to somebody
+   else. Nothing slides into the past, and work doesn't slide into the evening. Where that leaves no room, and where something short is put into the middle of something long, nothing moves: the two
+   stand side by side. A habit that has to give way does so on that one day only (pad.times). Everything of one move is one change with one Undo.
    With Shift, or with the box on the card, the others stay as they are; partSheet turns it off for good. */
-const SPACE1 = { grid: 5, old: 30 }, space1 = { plan: null, shift: false };
+const SPACE1 = { grid: 5, old: 30, slack: 10, near: 15 }, space1 = { plan: null, shift: false };
 const mkOn = () => !data.views?.still;
 
 /* ---- The rule ---- */
-/* rows: { key, from, mins, still, lo, hi } with their limits, and wide: [lo, hi] if they may go further when there is nothing nearer. one: what takes its place now; was: where it stood before.
-   Back come moves [{ key, from }] and out [key]. Nothing here knows the page, so the same day always gives the same answer. */
+/* rows: { key, from, mins, still, lo, hi } with their limits. one: what takes its place now; was: where it stood before. Back come moves [{ key, from }], and stay [key]: in the way, but left where it is.
+   What is in the way itself moves by the length of the new thing at most, and a little (slack); what it pushes on moves by no more than that. The same day always gives the same answer. */
 function mkPlan(rows, one) {
-  const end = (x) => x.from + x.mins, hits = (a, b) => a.from < end(b) && end(a) > b.from, up5 = (n) => Math.ceil(n / SPACE1.grid) * SPACE1.grid, down5 = (n) => Math.floor(n / SPACE1.grid) * SPACE1.grid, free = rows.filter((x) => !x.still).sort((a, b) => a.from - b.from || a.mins - b.mins), taken = [...rows.filter((x) => x.still), one], new1 = new Set([one]), moves = [], out = [];
-  const later = (x, all, hi) => { let from = x.from; for (let i = 0; i < 200; i++) { const hit = all.filter((y) => hits({ from, mins: x.mins }, y)); if (!hit.length) return from + x.mins <= hi ? from : null; from = up5(Math.max(...hit.map(end))); } return null; };
-  const sooner = (x, all, lo) => { let from = x.from; for (let i = 0; i < 200; i++) { const hit = all.filter((y) => hits({ from, mins: x.mins }, y)); if (!hit.length) return from >= lo ? from : null; from = down5(Math.min(...hit.map((y) => y.from)) - x.mins); } return null; };
-  free.forEach((x, i) => {
-    if (!taken.some((y) => new1.has(y) && hits(x, y))) return void taken.push(x); /* what stood side by side before stays like that */
-    const place = (lo, hi) => { const down = later({ ...x, from: Math.max(x.from, lo) }, taken, hi), up = sooner({ ...x, from: Math.min(x.from, hi - x.mins) }, [...taken, ...free.slice(i + 1)], lo); if (up === null || down === null) return up ?? down; const a = x.from - up, b = down - x.from; return a < b || (a === b && (one.was < x.from || x.from + x.mins / 2 < one.from + one.mins / 2)) ? up : down; };
-    const from = place(x.lo, x.hi) ?? (x.wide ? place(...x.wide) : null); if (from === null) return void out.push(x.key); const y = { ...x, from }; taken.push(y); new1.add(y); if (from !== x.from) moves.push({ key: x.key, from });
-  });
-  return { moves, out };
+  const end = (x) => x.from + x.mins, hits = (a, b) => a.from < end(b) && end(a) > b.from, after = (n) => Math.ceil(n / SPACE1.grid) * SPACE1.grid, before = (n) => Math.floor(n / SPACE1.grid) * SPACE1.grid, stay = []; let now = new Map(rows.map((x) => [x, x.from]));
+  const push = (x, from, down, plan) => {
+    if (from < x.lo || from + x.mins > x.hi) return false; const me = { from, mins: x.mins }; if (hits(me, one)) return false; plan.set(x, from);
+    for (const y of rows) { if (y === x || hits(x, y) || !hits(me, { from: plan.get(y), mins: y.mins })) continue; /* what stood side by side before may stay like that */ if (y.still || !push(y, down ? after(from + x.mins) : before(from - y.mins), down, plan)) return false; } return true;
+  };
+  for (const x of rows.filter((y) => !y.still && hits(y, one)).sort((a, b) => a.from - b.from || a.mins - b.mins)) {
+    if (!hits({ from: now.get(x), mins: x.mins }, one)) continue; const ways = [[true, after(end(one))], [false, before(one.from - x.mins)]], far = ([, to]) => Math.abs(to - x.from);
+    if (one.from > x.from ? far(ways[1]) < far(ways[0]) : one.from === x.from && one.was < x.from) ways.reverse(); /* put before something, it goes on after that; carried down past something, that takes the place above */
+    if (!ways.some((way) => { const plan = new Map(now); if (far(way) > one.mins + SPACE1.slack || !push(x, way[1], way[0], plan)) return false; now = plan; return true; })) stay.push(x.key);
+  }
+  return { moves: rows.filter((x) => now.get(x) !== x.from).map((x) => ({ key: x.key, from: now.get(x) })), stay };
 }
-/* Something dropped on a meeting stands before or after it, whichever is nearer. A meeting itself, and what finds nothing, stands where it was put. */
+/* Something dropped over the edge of a meeting stands right before or after it, if that is close by. Further inside it stands where it was put. */
 function mkLand(rows, one, lo, hi) {
-  const walls = rows.filter((x) => x.wall), hits = (from) => walls.filter((y) => from < y.from + y.mins && from + one.mins > y.from); if (!hits(one.from).length) return one.from; let down = one.from, up = one.from;
-  for (let i = 0, h; i < 60 && (h = hits(down)).length; i++) down = Math.max(...h.map((y) => y.from + y.mins)); for (let i = 0, h; i < 60 && (h = hits(up)).length; i++) up = Math.min(...h.map((y) => y.from)) - one.mins;
-  const can = [down, up].filter((n) => n >= lo && n + one.mins <= hi && !hits(n).length); return can.length ? can.sort((a, b) => Math.abs(a - one.from) - Math.abs(b - one.from))[0] : one.from;
+  const walls = rows.filter((x) => x.wall), hits = (from) => walls.some((y) => from < y.from + y.mins && from + one.mins > y.from); if (!hits(one.from)) return one.from;
+  return walls.flatMap((y) => [y.from - one.mins, y.from + y.mins]).filter((n) => n >= lo && n + one.mins <= hi && !hits(n) && Math.abs(n - one.from) <= Math.min(SPACE1.near, one.mins / 2)).sort((a, b) => Math.abs(a - one.from) - Math.abs(b - one.from))[0] ?? one.from;
 }
 
 /* ---- The day it is about ---- */
@@ -20917,19 +20929,19 @@ function mkDay(date, x = null) {
   const base = planBase(), { rows, times } = pgAll(base, date, null), now = date === base.today ? Math.ceil(planClock() / SPACE1.grid) * SPACE1.grid : 0, bed = Math.min(1440, times.bed), same = x && mkId(x), all = [];
   for (const r of rows) {
     if (r.from === null || r.x.offer || r.x.idea || r.x.kind === "past" || mkId(r.x) === same) continue; const y = r.x, mins = dcSpan(r)[1] - r.from, meet = y.kind === "meet", still = meet || !dcCan(r, date) || Boolean(y.one?.sessions?.find((s) => s.id === y.session)?.fixed), own = partLife(y), end = r.from + mins, early = r.from < times.from, evening = end > times.to;
-    const [lo, hi] = times.off || (own && !early) ? [times.up, bed] : early ? [Math.min(times.up, r.from), times.from] : evening ? [times.from, bed] : [times.from, times.to]; all.push({ key: mkId(y), r, from: r.from, mins, still, wall: meet && !r.over, lo: Math.max(lo, now), hi: Math.max(hi, Math.min(end, bed)), ...(own && { wide: [Math.max(now, Math.min(times.up, r.from)), bed] }) });
+    const [lo, hi] = times.off || own ? [Math.min(times.up, r.from), bed] : early ? [Math.min(times.up, r.from), times.from] : evening ? [times.from, bed] : [times.from, times.to]; all.push({ key: mkId(y), r, from: r.from, mins, still, wall: meet && !r.over, lo: Math.max(lo, now), hi: Math.max(hi, Math.min(end, 1440)) });
   }
   return { rows: all, lo: now, hi: 1440 };
 }
-/* What would happen: { from, moves: [{ r, from }], out: [r] }. land: next to a meeting instead of on top of it. */
+/* What would happen: { from, moves: [{ r, from }], stay: [r] }. land: next to a meeting, if its edge is close by. */
 function mkSee(x, date, from, mins, { land = false, day = mkDay(date, x) } = {}) {
-  if (!mkOn() || !pgOn() || space1.shift || date < leadToday()) return { from, moves: [], out: [] }; const at = land && x?.kind !== "meet" ? mkLand(day.rows, { from, mins }, day.lo, day.hi) : from, of = new Map(day.rows.map((y) => [y.key, y.r])), got = mkPlan(day.rows, { from: at, mins, was: x?.from });
-  return { from: at, moves: got.moves.map((y) => ({ r: of.get(y.key), from: y.from })), out: got.out.map((key) => of.get(key)) };
+  if (!mkOn() || !pgOn() || space1.shift || date < leadToday()) return { from, moves: [], stay: [] }; const at = land && x?.kind !== "meet" ? mkLand(day.rows, { from, mins }, day.lo, day.hi) : from, of = new Map(day.rows.map((y) => [y.key, y.r])), got = mkPlan(day.rows, { from: at, mins, was: x?.from });
+  return { from: at, moves: got.moves.map((y) => ({ r: of.get(y.key), from: y.from })), stay: got.stay.map((key) => of.get(key)) };
 }
-/* In words, or "". */
-function mkSays({ moves, out }) {
+/* In words, or "". all: also what stays beside it. */
+function mkSays({ moves, stay }, all = false) {
   const name = (r) => planTitle(r.x.title, 40), said = []; if (moves.length === 1) said.push(t("{title} moves to {time}.", { title: name(moves[0].r), time: hourText(moves[0].from) })); else if (moves.length > 1) said.push(t("{list} make room.", { list: moves.length > 3 ? t("{n} others", { n: moves.length }) : new Intl.ListFormat(words.code).format(moves.map((y) => `${name(y.r)} (${hourText(y.from)})`)) }));
-  if (out.length) said.push(out.length === 1 ? t("No time is left for {title}. It stays on the day without one.", { title: name(out[0]) }) : t("No time is left for {n} others. They stay on the day without one.", { n: out.length })); return said.join(" ");
+  if (all && stay.length) said.push(stay.length === 1 ? t("{title} stays where it is, beside it.", { title: name(stay[0]) }) : t("{n} others stay where they are, beside it.", { n: stay.length })); return said.join(" ");
 }
 
 /* ---- One change of many kinds ---- */
@@ -20944,7 +20956,7 @@ const packMine = (b, id) => Object.assign(b.expect, leadMine(id));
 /* A time for one thing. false: it can't be done here. once: a habit only on that day. */
 function packMove(b, x, date, from, mins, once = false) {
   if (x.kind === "habit" && from === x.from && !once) { packHabit(b, x.id, (h) => ({ ...h, mins: Math.min(240, mins) })); return true; }
-  if (x.kind === "habit") { const clock = hourText(from); if (once) { packTime(b, date, x.id, clock); return true; } packHabit(b, x.id, (h) => ({ ...h, at: clock, part: ryPart(ryTimes(planBase()), from), ...((h.mins || mins !== HOURS1.usual) && { mins: Math.min(240, mins) }) })); packTime(b, date, x.id, null); return true; }
+  if (x.kind === "habit") { const clock = hourText(from); if (once) { packTime(b, date, x.id, clock); return true; } packHabit(b, x.id, (h) => ({ ...h, at: clock, part: ryPart(ryTimes(planBase()), from), ...((h.mins || mins !== hourLong(x)) && { mins: Math.min(240, mins) }) })); packTime(b, date, x.id, null); return true; }
   if (x.kind === "meet" && x.id) { b.ops.push({ op: "editMeeting", id: x.id, set: { date, from, mins } }); b.expect[`meetings/${x.id}`] = leadRaw().meetings[x.id]?.rev || 0; return true; }
   if (x.kind === "meet") { const all = b.busy?.[date] || leadRaw().days[date]?.busy || [], at = all.findIndex((y) => y.from === x.from && y.to === x.from + x.mins); if (at < 0) return false; packBusy(b, date, all.map((y, i) => (i === at ? { ...y, from, to: from + mins } : y))); return true; }
   if (x.kind === "day") return x.plan.id === date && packDay(b, x, (y) => ({ ...y, time: hourText(from), minutes: mins })); if (x.kind !== "item") return false;
@@ -20959,10 +20971,10 @@ function packLoose(b, x, date) {
   const pins = (s.pins[date] || []).filter((id) => Lead.isOpen(s.items[id])), mine = b.ops.filter((o) => o.op === "pin" && o.day === date && o.on !== false).length, full = pins.length + mine >= 3 && !pins.includes(one.id) && Lead.dueOf(s, one) !== date; packMine(b, one.id); b.ops.push({ op: "dropSession", id: one.id, session: x.session }, ...whenOps(s, one, date).filter((o) => o.op !== "dropSession" && !(full && o.op === "pin" && o.on !== false))); return full ? "full" : true;
 }
 /* What makes room goes along with the change it makes room for. The last one first, so that nobody meets on the way. */
-function packRoom(b, date, { moves, out }) { for (const r of out) packLoose(b, r.x, date); for (const { r, from } of [...moves].sort((p, q) => q.from - p.from)) packMove(b, r.x, date, from, dcSpan(r)[1] - r.from, true); }
+function packRoom(b, date, { moves }) { for (const { r, from } of [...moves].sort((p, q) => q.from - p.from)) packMove(b, r.x, date, from, dcSpan(r)[1] - r.from, true); }
 /* Saves all of it. If one part can't be saved, what was saved before it is taken back, and nothing has changed. more: what else is saved, each giving the way back. also: a second button on the message. */
 async function packGo(b, said, { node = null, more = [], also = null } = {}) {
-  if (node?.disabled) return null; if (node) node.disabled = true; const back = [], all = async () => { for (const f of back.reverse()) await f(); }, low = Lead.plus(leadToday(), -SPACE1.old);
+  if (node?.disabled) return null; if (node) node.disabled = true; ready1.hand = true; /* what is only offered stays where it is (ready.js) */ const back = [], all = async () => { for (const f of back.reverse()) await f(); }, low = Lead.plus(leadToday(), -SPACE1.old);
   try {
     let got = true; if (b.ops.length) { got = await leadDo(b.ops, { expect: b.expect, label: said, quiet: true }); const id = got.receipt?.id; if (id) back.push(() => leadStore().undo(id)); }
     const pad = {}, was = {}; if (b.habits) { pad.habits = b.habits; was.habits = vPad().habits || []; } if (b.frame) { pad.frame = b.frame; was.frame = vPad().frame || null; }
@@ -20975,13 +20987,18 @@ async function packGo(b, said, { node = null, more = [], also = null } = {}) {
 }
 
 /* ---- Shown before it is let go ---- */
-/* The blocks slide to where they would stand, with their new time. Nothing is drawn anew, so the finger never loses what it holds. */
-function mkShow(see) {
-  const box = $("pt-parts"); if (!box) return; const to = new Map(); for (const { r, from } of see?.moves || []) to.set(mkId(r.x), from); const out = new Set((see?.out || []).map((r) => mkId(r.x)));
+/* The blocks slide to where they would stand, with their new time, one under the other: what is short is drawn higher than its minutes. Nothing is drawn anew, so the finger never loses what it holds. */
+function mkShow(see, mins = 0) {
+  const box = $("pt-parts"); if (!box) return; const to = new Map(); for (const { r, from } of see?.moves || []) to.set(mkId(r.x), from); const all = [];
   for (const li of box.querySelectorAll(".dc-ev")) {
-    const r = dc1.rows.get(li), time = li.querySelector("time"); if (!r || !time || li.classList.contains("is-on")) continue; const id = mkId(r.x), from = to.get(id); li.classList.toggle("is-out", out.has(id)); if (from === undefined) { if (li.dataset.time) { li.style.translate = ""; time.replaceChildren(...JSON.parse(li.dataset.time).map((x, i) => (i ? el("span", "", x) : x))); delete li.dataset.time; } continue; }
-    if (!li.dataset.time) li.dataset.time = JSON.stringify([...time.childNodes].map((x) => x.textContent)); const y = mkY(from), at = mkY(r.from), mins = dcSpan(r)[1] - r.from; if (y !== null && at !== null) li.style.translate = `0 ${Math.round(y - at)}px`; time.replaceChildren(hourText(from), ...(r.x.mins ? [el("span", "", `–${hourText(from + mins)}`)] : []));
+    const r = dc1.rows.get(li), time = li.querySelector("time"); if (!r || !time || li.matches(".is-on,.is-drag")) continue; const from = to.get(mkId(r.x)) ?? r.from, long = dcSpan(r)[1] - r.from, at = li.parentNode.getBoundingClientRect().top + parseFloat(li.style.top), y = from === r.from ? at : at + ((mkY(from) ?? 0) - (mkY(r.from) ?? 0)); all.push({ li, r, from, end: from + long, at, y, high: li.offsetHeight + 2 });
+    if (from === r.from) { if (li.dataset.time) { time.replaceChildren(...JSON.parse(li.dataset.time).map((x, i) => (i ? el("span", "", x) : x))); delete li.dataset.time; } } else { if (!li.dataset.time) li.dataset.time = JSON.stringify([...time.childNodes].map((x) => x.textContent)); time.replaceChildren(hourText(from), ...(r.x.mins ? [el("span", "", `–${hourText(from + long)}`)] : [])); }
   }
+  if (to.size) {
+    const top = mkY(see.from) ?? 0, new1 = { from: see.from, end: see.from + mins, y: top, high: Math.max(24, (mkY(see.from + mins) ?? top) - top) }, down = [new1], up = [new1]; all.sort((a, b) => a.from - b.from || a.end - b.end);
+    for (const x of all) if (x.from >= new1.end) { x.y = Math.max(x.y, ...down.filter((y) => y.end <= x.from).map((y) => y.y + y.high)); down.push(x); } for (const x of all.reverse()) if (x.end <= new1.from) { x.y = Math.min(x.y, ...up.filter((y) => y.from >= x.end).map((y) => y.y - x.high)); up.push(x); }
+  }
+  for (const x of all) { const by = to.size ? Math.round(x.y - x.at) : 0; x.li.style.translate = by ? `0 ${by}px` : ""; }
 }
 /* Where a time stands on the page, in whichever part it lies. */
 function mkY(min) { let last = null; for (const [box, c] of dc1.cals) { if (!box.isConnected || !c.segs.length) continue; const top = box.getBoundingClientRect().top; if (min >= c.lo && min < c.hi) return top + dcY(c, min); last ??= min < c.lo ? top : null; if (min >= c.hi) last = top + dcY(c, c.hi); } return last; }
@@ -21071,7 +21088,7 @@ async function ocSave(now, x, see, node) {
     else { const row = LeadText.one(boxTask(name), leadState(), leadCtx()), item = row.asks.length ? { title: name } : row.item; b.ops.push({ op: "addItem", ...item, effort: item.effort || mins, ...(now.life && { life: true }), ...session }); }
   } else if (x.kind === "habit") {
     if (way !== "habit") { b.habits = packHabits(b).filter((h) => h.id !== x.id); b.ops.push(way === "series" ? series() : { op: "addItem", title: name, state: "backlog", effort: mins, ...(now.life && { life: true }), ...session }); if (way === "task" && !timed) b.ops[0].due = day; }
-    else { packHabit(b, x.id, ({ work: _, ...h }) => ({ ...h, name: planTitle(name, OC.name), days: other ? ocDays(now.each) : h.days, ...(!now.life && { work: true }) })); if (!timed) { if (once) packTime(b, old, x.id, ""); else { packHabit(b, x.id, ({ at, ...h }) => h); packTime(b, old, x.id, null); } } else if (from !== x.from || mins !== (x.mins || HOURS1.usual) || !stands) { packMove(b, { ...x, from: once ? null : x.from }, old, from, mins, once && !other); if (once && !other && mins !== (x.mins || HOURS1.usual)) packHabit(b, x.id, (h) => ({ ...h, mins: Math.min(240, mins) })); } }
+    else { packHabit(b, x.id, ({ work: _, ...h }) => ({ ...h, name: planTitle(name, OC.name), days: other ? ocDays(now.each) : h.days, ...(!now.life && { work: true }) })); if (!timed) { if (once) packTime(b, old, x.id, ""); else { packHabit(b, x.id, ({ at, ...h }) => h); packTime(b, old, x.id, null); } } else if (from !== x.from || mins !== hourLong(x) || !stands) { packMove(b, { ...x, from: once ? null : x.from }, old, from, mins, once && !other); if (once && !other && mins !== hourLong(x)) packHabit(b, x.id, (h) => ({ ...h, mins: Math.min(240, mins) })); } }
   } else if (x.kind === "meet" && x.id) {
     const set = { ...(name !== was.name && { title: name }), ...(from !== x.from && { from }), ...(mins !== x.mins && { mins }) }; b.expect[`meetings/${x.id}`] = leadRaw().meetings[x.id]?.rev || 0; if (Object.keys(set).length || day !== old) b.ops.push({ op: "editMeeting", id: x.id, set: { ...set, date: day } }); if (other) b.ops.push({ op: "repeatMeeting", id: x.id, each: now.each }); else if (was.each && !once && Object.keys(set).length) b.ops.push({ op: "editRound", id: x.id, set });
   } else if (x.kind === "meet") {
@@ -21104,7 +21121,7 @@ const ocNoDay = (s, one) => [...(one.sessions || []).filter((y) => !y.done).map(
    A block is moved by dragging, with a finger after holding it for a moment; with a mouse its edges make it longer or shorter, and drawing on free time adds something. A tap opens one
    card with priority, day, start, end and length (hourOpen in hours.js). What has no time stands beside the calendar on a computer, on top of the backlog (day-side.js), and on top of its part on a phone.
    The hours share the height of the window. Short things get more height than their minutes, so that each can be read and stands under the one before it; only if that isn't enough does the calendar scroll in itself. */
-const DAY_CAL = { wide: { least: 22, most: 66, block: 25 }, phone: { least: 40, most: 60, block: 44 }, usual: 46, hold: 330, gut: 50 };
+const DAY_CAL = { wide: { least: 22, most: 66, block: 25 }, phone: { least: 54, most: 66, block: 44 }, usual: 46, hold: 330, gut: 50 };
 const DC_WAYS = [["", w("The whole day"), w("Morning, Work and Evening are open. A tap on a name closes one, and it stays closed until you open it")], ["now", w("What fits the time"), w("Work in the hours of work, before and after it what is personal")], ["work", w("Always work"), w("The other parts stay one line each")], ["own", w("Always personal"), w("Work stays one line")]];
 const DC_FLAG = "M6 21V4h11l-2.500 4 2.500 4H6", dc1 = { cals: new Map(), rows: new WeakMap(), hold: null, seen: "", moved: false, busy: false };
 const dcOn = () => pgOn() && partsOn() && !pgWeek(), dcWay = () => { const way = partWay(); return ["now", "work", "own"].includes(way) ? way : ""; }, dcShut = () => data.views?.shut?.[vPlace()] || [];
@@ -21132,7 +21149,7 @@ async function dcMove(x, date, from, mins, node = null, { once = false, see = mk
   if (x.kind === "step" || (x.kind === "day" && x.plan.id !== date)) return deskPut(x, date, from, mins, node, true);
   const b = packNew(), title = planTitle(x.title, 60), span = hourSpan(see.from, mins), when = date === leadToday() ? "" : `${planBig(leadDay(date))}, `, wide = x.kind === "habit" && !once && see.from !== x.from; if (!packMove(b, x, date, see.from, mins, once)) return null; packRoom(b, date, see);
   const said = x.kind !== "habit" ? `${when}${span}: ${title}` : once ? (date === leadToday() ? t("Only today, {span}: {title}", { span, title }) : t("Only on {day}, {span}: {title}", { day: leadDay(date), span, title })) : wide ? t("{title}: {time}, on each of its days", { title, time: hourText(see.from) }) : t("{title}: {span}, on each of its days", { title, span });
-  return packGo(b, [said, mkSays(see)].filter(Boolean).join(". "), { node, also: x.kind === "habit" && once && { text: t("Every time"), run: () => dcMove(x, date, see.from, mins, null, { see: { from: see.from, moves: [], out: [] } }) } });
+  return packGo(b, [said, mkSays(see, true)].filter(Boolean).join(". "), { node, also: x.kind === "habit" && once && { text: t("Every time"), run: () => dcMove(x, date, see.from, mins, null, { see: { from: see.from, moves: [], stay: [] } }) } });
 }
 /* It stays on that day, but without a time. A habit: that day only, unless somebody says every time. */
 async function dcLoose(x, date, node = null) {
@@ -21143,7 +21160,7 @@ async function dcLoose(x, date, node = null) {
 /* ---- The card ---- */
 /* One tap on a block or a line: everything that can be changed about it, at once. noday: it waits in the backlog. */
 function dcOpen(r, date, noday = false) {
-  const { x } = r, change = x.from !== undefined, mins = x.mins || (x.kind === "item" ? Math.min(480, deskNeed(x)) : HOURS1.usual); let from = x.from; if (!change) from = dcFree(r.part, mins) ?? undefined;
+  const { x } = r, change = x.from !== undefined, mins = x.mins || (x.kind === "item" ? Math.min(480, deskNeed(x)) : hourLong(x)); let from = x.from; if (!change) from = dcFree(r.part, mins) ?? undefined;
   hourOpen({ date, from, mins, x, change, card: r, loose: !change, noday });
 }
 /* How important a task is, on its card. */
@@ -21153,7 +21170,7 @@ function dcTop(r) {
 }
 
 /* ---- Drawing ---- */
-const dcSpan = (r) => [r.from, Math.min(1440, r.from + (r.x.mins || (r.x.kind === "habit" ? 15 : 30)))];
+const dcSpan = (r) => [r.from, Math.min(1440, r.from + hourLong(r.x))];
 /* The free time of one part, from now on. */
 function dcFree(part, mins, but = null) {
   const c = dc1.at; if (!c || !c.span[part]) return null; const now = c.date === leadToday() ? planClock() : 0, [a, z] = c.span[part]; let at = Math.max(a, now); const out = [];
@@ -21234,7 +21251,7 @@ function dcFit(root, limit, small) {
 /* Where the pointer is: a time on the hours, a day above them, or the place for what has no time. */
 function dcAt(px, py, grab, mins) {
   const at = document.elementFromPoint(px, py), day = at?.closest?.(".pg-day"); if (day) return { day }; if (at?.closest?.("#dc-any")) return { loose: at.closest("#dc-any") }; if (at?.closest?.("#dc-side #backlog")) return { back: $("backlog") }; const cal = at?.closest?.(".dc-cal"), c = cal && dc1.cals.get(cal); if (!c) return null;
-  const from = Math.max(c.lo, Math.min(hourSnap(dcMin(c, py - cal.getBoundingClientRect().top - grab)), Math.min(1440 - mins, c.hi - 15))); return { cal, c, from };
+  const from = Math.max(c.lo, Math.min(hourSnap(dcMin(c, py - cal.getBoundingClientRect().top - grab)), Math.min(1440 - mins, c.hi - HOURS1.step))); return { cal, c, from };
 }
 /* The same thing at another time, which may lie in another part of the day. */
 function dcSpot(spot, from) { spot.from = from; const to = [...dc1.cals].find(([box, c]) => box.isConnected && from >= c.lo && from < c.hi); if (to) [spot.cal, spot.c] = to; }
@@ -21245,12 +21262,12 @@ function dcGhost(spot, mins, title = "") {
 function dcOver(spot) { document.querySelectorAll(".dc-over").forEach((x) => { if (![spot?.day, spot?.loose, spot?.back].includes(x)) x.classList.remove("dc-over"); }); (spot?.day || spot?.loose || spot?.back)?.classList.add("dc-over"); }
 /* A drag from start to end, the same for a mouse and a finger. */
 function dcTravel(li, r, c, py) {
-  const { x } = r, mins = x.mins || (x.kind === "item" ? Math.min(480, deskNeed(x)) : x.kind === "habit" ? 15 : HOURS1.usual), grab = r.from === null ? 0 : Math.max(0, Math.min(py - li.getBoundingClientRect().top, 40)), all = $("pt-parts"); let spot = null, last = null, roll = 0, day = null; li.classList.add("is-drag"); document.body.classList.add("dc-moving"); dc1.busy = true;
+  const { x } = r, mins = x.mins || (x.kind === "item" ? Math.min(480, deskNeed(x)) : hourLong(x)), grab = r.from === null ? 0 : Math.max(0, Math.min(py - li.getBoundingClientRect().top, 40)), all = $("pt-parts"); let spot = null, last = null, roll = 0, day = null; li.classList.add("is-drag"); document.body.classList.add("dc-moving"); dc1.busy = true;
   /* Near the upper or lower edge the list moves on by itself, as long as it is held there; not where the block was picked up. */
   const edge = () => { const r1 = all.getBoundingClientRect(); if (!last || !all.classList.contains("is-long") || Math.abs(last[1] - py) < 12) return 0; const [px, y] = last; if (px < r1.left || px > r1.right) return 0; return y < r1.top + 60 && y > r1.top - 12 && y < py ? -6 : y > r1.bottom - 36 && y > py ? 6 : 0; };
-  const look = ([px, y]) => { spot = dcAt(px, y, grab, mins); if (x.offer && !spot?.cal && !spot?.loose && !spot?.back) spot = null; if (spot?.back && sideHas(x)) spot = null; if (spot?.cal && !x.offer) { spot.see = mkSee(x, c.date, spot.from, mins, { land: true, day: (day ||= mkDay(c.date, x)) }); if (spot.see.from !== spot.from) dcSpot(spot, spot.see.from); } mkShow(spot?.see); dcOver(spot); dcGhost(spot, mins, x.title); }, on = () => { roll = 0; const by = edge(), was = all.scrollTop; if (!by) return; all.scrollTop += by; if (all.scrollTop !== was) { look(last); roll = requestAnimationFrame(on); } };
+  const look = ([px, y]) => { spot = dcAt(px, y, grab, mins); if (x.offer && !spot?.cal && !spot?.loose && !spot?.back) spot = null; if (spot?.back && sideHas(x)) spot = null; if (spot?.cal && !x.offer) { spot.see = mkSee(x, c.date, spot.from, mins, { land: true, day: (day ||= mkDay(c.date, x)) }); if (spot.see.from !== spot.from) dcSpot(spot, spot.see.from); } mkShow(spot?.see, mins); dcOver(spot); dcGhost(spot, mins, x.title); }, on = () => { roll = 0; const by = edge(), was = all.scrollTop; if (!by) return; all.scrollTop += by; if (all.scrollTop !== was) { look(last); roll = requestAnimationFrame(on); } };
   return { to(px, y, still = false) { last = [px, y]; space1.shift = still; look(last); roll ||= requestAnimationFrame(on); },
-    end(keep) { cancelAnimationFrame(roll); li.classList.remove("is-drag"); document.body.classList.remove("dc-moving"); dcGhost(null); dcOver(null); dc1.busy = false; dc1.moved = true; setTimeout(() => { dc1.moved = false; }, 0); space1.shift = false; if (keep && spot) Promise.resolve(dcDrop(x, c.date, spot, mins)).finally(() => mkShow(null)); else mkShow(null); } };
+    end(keep) { cancelAnimationFrame(roll); li.classList.remove("is-drag"); document.body.classList.remove("dc-moving"); fitAfter(); dcGhost(null); dcOver(null); dc1.busy = false; dc1.moved = true; setTimeout(() => { dc1.moved = false; }, 0); space1.shift = false; if (keep && spot) Promise.resolve(dcDrop(x, c.date, spot, mins)).finally(() => mkShow(null)); else mkShow(null); } };
 }
 function dcDrop(x, date, spot, mins) {
   if (!x.offer && !spot.cal && x.from !== undefined) dc1.hand = date; // taken out by hand: the day isn't laid out anew by itself right after that, only when somebody asks (ready.js)
@@ -21273,15 +21290,15 @@ function dcGrips(li, r, c) {
     const grip = li.appendChild(el("i", `dc-grip${end ? " is-end" : ""}`)); grip.setAttribute("aria-hidden", "true"); grip.title = end ? t("Drag to change the end") : t("Drag to change the start");
     grip.onpointerdown = (event) => {
       if (event.button) return; event.stopPropagation(); event.preventDefault(); const cal = li.closest(".dc-cal"), at = dc1.cals.get(cal), [a, z] = dcSpan(r), day = mkDay(c.date, x); let spot = null, see = null; dc1.busy = true;
-      hourFollow((e) => { const m = Math.max(at.lo, Math.min(at.hi, hourSnap(dcMin(at, e.clientY - cal.getBoundingClientRect().top)))); spot = end ? [a, Math.max(a + HOURS1.step, m)] : [Math.min(m, z - HOURS1.step), z]; if (spot[0] < 0) spot[0] = 0; space1.shift = e.shiftKey; see = mkSee(x, c.date, spot[0], spot[1] - spot[0], { day }); mkShow(see); li.classList.add("is-drag"); dcGhost({ cal, c: at, from: spot[0] }, spot[1] - spot[0], x.title); }, (keep) => { li.classList.remove("is-drag"); dcGhost(null); dc1.busy = false; dc1.moved = true; setTimeout(() => { dc1.moved = false; }, 0); space1.shift = false; if (keep && spot && (spot[0] !== a || spot[1] !== z)) dcMove(x, c.date, spot[0], spot[1] - spot[0], null, { see }).finally(() => mkShow(null)); else mkShow(null); });
+      hourFollow((e) => { const m = Math.max(at.lo, Math.min(at.hi, hourSnap(dcMin(at, e.clientY - cal.getBoundingClientRect().top)))); spot = end ? [a, Math.max(a + HOURS1.step, m)] : [Math.min(m, z - HOURS1.step), z]; if (spot[0] < 0) spot[0] = 0; space1.shift = e.shiftKey; see = mkSee(x, c.date, spot[0], spot[1] - spot[0], { day }); li.classList.add("is-drag"); mkShow(see, spot[1] - spot[0]); dcGhost({ cal, c: at, from: spot[0] }, spot[1] - spot[0], x.title); }, (keep) => { li.classList.remove("is-drag"); dcGhost(null); dc1.busy = false; dc1.moved = true; setTimeout(() => { dc1.moved = false; }, 0); space1.shift = false; if (keep && spot && (spot[0] !== a || spot[1] !== z)) dcMove(x, c.date, spot[0], spot[1] - spot[0], null, { see }).finally(() => mkShow(null)); else mkShow(null); });
     };
   }
 }
 /* Free time: a tap says when, and with a mouse start and end are drawn. */
 function dcFreeTaps(cal, id, c) {
   const own = id !== "day", min = (event) => dcMin(dc1.cals.get(cal), event.clientY - cal.getBoundingClientRect().top), open = (from, mins) => hourOpen({ date: c.date, from, mins, life: own }), free = (event) => !event.target.closest(".dc-ev"); let drew = false;
-  cal.addEventListener("pointerdown", (event) => { drew = false; if (event.pointerType === "touch" || event.button || !free(event)) return; const at = dc1.cals.get(cal), y = event.clientY, start = Math.min(at.hi - 15, Math.max(at.lo, Math.floor(min(event) / HOURS1.step) * HOURS1.step)); let spot = null; hourFollow((e) => { if (!spot && Math.abs(e.clientY - y) < 6) return; const to = Math.max(at.lo, Math.min(at.hi, hourSnap(min(e)))); spot = to >= start ? [start, Math.max(to, start + HOURS1.step)] : [to, start]; dcGhost({ cal, c: at, from: spot[0] }, spot[1] - spot[0]); }, (keep) => { dcGhost(null); if (!spot) return; drew = true; setTimeout(() => { drew = false; }, 0); if (keep) open(spot[0], spot[1] - spot[0]); }); });
-  cal.addEventListener("click", (event) => { if (drew || dc1.moved || !free(event)) return; const at = dc1.cals.get(cal); open(Math.min(at.hi - 15, Math.max(at.lo, Math.floor(min(event) / HOURS1.step) * HOURS1.step))); });
+  cal.addEventListener("pointerdown", (event) => { drew = false; if (event.pointerType === "touch" || event.button || !free(event)) return; const at = dc1.cals.get(cal), y = event.clientY, start = Math.min(at.hi - HOURS1.step, Math.max(at.lo, Math.floor(min(event) / HOURS1.step) * HOURS1.step)); let spot = null; hourFollow((e) => { if (!spot && Math.abs(e.clientY - y) < 6) return; const to = Math.max(at.lo, Math.min(at.hi, hourSnap(min(e)))); spot = to >= start ? [start, Math.max(to, start + HOURS1.step)] : [to, start]; dcGhost({ cal, c: at, from: spot[0] }, spot[1] - spot[0]); }, (keep) => { dcGhost(null); if (!spot) return; drew = true; setTimeout(() => { drew = false; }, 0); if (keep) open(spot[0], spot[1] - spot[0]); }); });
+  cal.addEventListener("click", (event) => { if (drew || dc1.moved || !free(event)) return; const at = dc1.cals.get(cal), m = min(event), from = Math.floor(m / HOURS1.tap) * HOURS1.tap, last = Math.max(0, ...c.rows.filter((r) => r.from !== null).map((r) => dcSpan(r)[1]).filter((n) => n > from && n <= m)); /* a quarter of an hour, or right after what ends in it */ open(Math.min(at.hi - HOURS1.step, Math.max(at.lo, from, Math.ceil(last / HOURS1.step) * HOURS1.step))); });
 }
 ;
 /* day-side.js */
@@ -21895,7 +21912,7 @@ const QUICK_EACH = `(?:every ?day|each day|daily|(?:every|each) (?:week ?day|wor
 /* What people do for themselves, and the usual hour of a meal. */
 const QUICK_THING = "(?:breakfast|brunch|lunch|dinner|supper|snack|tea|coffee|gym|yoga|work ?out|exercise|walk|run|jog|swim|swimming|nap|break|rest|meditation|prayers?|stretching|cycling|football|cricket|tennis|badminton)", QUICK_OWN = new RegExp(`^(?:(?:a|an|the|my|some|quick|short|long|early|late|morning|evening|afternoon|family)\\s+)*${QUICK_THING}(?=$|\\s+(?:with|at|in|and|time|before|after|together|on|alone|outside)\\b)`, "i");
 const QUICK_HOME = /\b(?:haircut|barber|salon|groceries|laundry|cook(?:ing)?|movie|cinema|temple|church|mosque|school run|plants|the dog|the cat|get up|wake up|go to bed|vitamins?)\b/i, QUICK_WORK = /\b(?:report|team|clients?|customers?|vendors?|suppliers?|status|figures|meeting|sync|stand-?up|invoices?|project|budget|manager|boss|stakeholders?|emails?|inbox|timesheet|office|slides|colleagues?)\b/i;
-const QUICK_USUAL = [[/\bbreakfast\b/i, 480], [/\bbrunch\b/i, 660], [/\blunch\b/i, 780], [/\b(?:dinner|supper)\b/i, 1200]], QUICK_LONG = [[/\b(?:gym|work ?out|yoga|swim(?:ming)?|dinner|football|cricket|tennis|badminton|movie|cinema)\b/i, 60], [/\b(?:coffee|tea|snack|break|meditation|prayers?|nap|stretching|plants|vitamins?)\b/i, 15]];
+const QUICK_USUAL = [[/\bbreakfast\b/i, 480], [/\bbrunch\b/i, 660], [/\blunch\b/i, 780], [/\b(?:dinner|supper)\b/i, 1200]], QUICK_LONG = [[/\b(?:drink (?:(?:a|one|two|some|more|my) )?(?:(?:glass|glasses|bottle) of )?(?:warm |hot )?water|glass(?:es)? of water|(?:take|have) (?:my |the |a )?(?:medicines?|medication|tablets?|pills?)|vitamins?|weigh myself|make the bed)\b/i, 5], [/\b(?:gym|work ?out|yoga|swim(?:ming)?|dinner|football|cricket|tennis|badminton|movie|cinema)\b/i, 60], [/\b(?:coffee|tea|snack|break|meditation|prayers?|nap|stretching|plants)\b/i, 15]], quickLong = (title) => QUICK_LONG.find(([x]) => x.test(title))?.[1] || HOURS1.usual;
 const QUICK_ASK = /^(?:(?:i (?:want|need|would like|have)|i'd like|let me|let's)(?: to)?\s+)?(?:book|block|reserve|keep|set aside|schedule|plan|put(?: in)?|add|make|get|find)\s+(?:me\s+)?/i;
 /* What comes back every day or week is mostly one's own ("read every evening"), unless the words are about work. */
 const QUICK_JOB = /^(?:call|ring|send|email|mail|write|finish|review|check|submit|share|follow up|update|draft|approve|prepare|publish|present|report|plan|compare|chase)\b/i, quickKeeps = (title, each) => quickOwn(title) || (Boolean(each) && each !== "month" && !QUICK_WORK.test(title) && !QUICK_JOB.test(title));
@@ -21921,7 +21938,7 @@ function quickRead(text) {
   const cut = [
     (s) => { const m = !out.each && s.match(new RegExp(`(?:^|[\\s,]+)(${QUICK_EACH})$`, "i")), front = m && s.slice(0, m.index); if (!m || !free(front, true)) return null; Object.assign(out, quickEach(m[1], today)); return front; },
     (s) => { const m = out.from === undefined && s.match(new RegExp(`[\\s,]+(from |at |@ ?)?(${QUICK_T})\\s?(?:-|–|—|to|until|till)\\s?(${QUICK_T})$`, "i")), front = m && s.slice(0, m.index); if (!m || !(m[1] || clear(m[2]) || clear(m[3]) || thing(front)) || !free(front, true)) return null; const got = quickSpan(m[2], m[3], half); if (!got) return null; Object.assign(out, got); return front; },
-    (s) => { const m = out.mins === undefined && s.match(new RegExp(`[\\s,]+(?:for )?(${QUICK_N})$`, "i")), front = m && s.slice(0, m.index), n = m && quickMins(m[1]); if (!m || !between(n, 5, 720) || !free(front, true)) return null; out.mins = n; return front; },
+    (s) => { const m = out.mins === undefined && s.match(new RegExp(`[\\s,]+(?:for )?(${QUICK_N})$`, "i")), front = m && s.slice(0, m.index), n = m && quickMins(m[1]); if (!m || !between(n, 1, 720) || !free(front, true)) return null; out.mins = n; return front; },
     (s) => { const m = out.from === undefined && s.match(new RegExp(`[\\s,]+(at |@ ?|from |around )?(${QUICK_T})$`, "i")), front = m && s.slice(0, m.index); if (!m || !(m[1] || clear(m[2]) || thing(front)) || !free(front, true) || /\b(?:by|until|till|due)$/i.test(front)) return null; const n = quickClock(m[2], half); if (n === null) return null; out.from = n; return front; },
     (s) => { const m = !out.part && s.match(/[\s,]+(?:(?:this|in the|at) )?(morning|afternoon|evening|night|tonight)$/i), front = m && s.slice(0, m.index); if (!m || !free(front, new RegExp(`(?:^|\\s)${WISH_DAY}$`, "i").test(front || ""))) return null; out.part = /night/i.test(m[1]) ? "evening" : m[1].toLowerCase(); if (/^tonight$/i.test(m[1])) out.date = today; return front; },
     (s) => { const m = !out.date && s.match(new RegExp(`[\\s,]+(?:(on|for|until|till|by|due|in) )?(${WISH_DAY})$`, "i")), front = m && s.slice(0, m.index), last = /^(?:by|until|till|due)$/i.test(m?.[1] || ""), day = m && !/week$|week,?$|later|some ?day|backlog/i.test(m[2]) ? Wish.day(m[2], today) : ""; if (!isDay(day) || day < today || !front || BOX_HOLDS.test(front) || (!last && (BOX_TOLD.test(plain(front)) || !(/\s/.test(front) || out.from !== undefined || out.part || thing(front) || /^(?:today|tomorrow)$/i.test(m[2]))))) return null; if (last && out.from !== undefined) return null; out.date = day; if (last) out.last = true; return front; },
@@ -21950,7 +21967,7 @@ function quickSpot({ date, at, part, mins, life = false }) {
 /* The words, what was tapped, and where the box was opened from, as one thing. */
 function quickNow(text) {
   const r = quickRead(text); if (!r) return null; const p = box1.picked, slot = box1.slot || {}, today = leadToday(), read = Boolean(r.title) && Object.keys(r).length > 1, title = r.title && (read || QUICK_OWN.test(r.title)) ? r.title : boxTask(text).replace(/ due .*$/, "") || text.trim(), q = { title, note: "" };
-  const plain0 = LeadText.one(read ? title : boxTask(text), leadState(), leadCtx()).item; q.life = p.life ?? (Boolean(slot.life) || quickKeeps(title, p.each ?? r.each)); q.each = p.each ?? r.each ?? ""; const known = p.mins ?? r.mins ?? plain0.effort; q.mins = known || Math.min(QUICK_LONG.find(([x]) => x.test(title))?.[1] || 30, slot.from !== undefined && slot.room ? slot.room : 720); q.last = Boolean(r.last) && p.date === undefined && !p.from;
+  const plain0 = LeadText.one(read ? title : boxTask(text), leadState(), leadCtx()).item; q.life = p.life ?? (Boolean(slot.life) || quickKeeps(title, p.each ?? r.each)); q.each = p.each ?? r.each ?? ""; const known = p.mins ?? r.mins ?? plain0.effort; q.mins = known || Math.min(quickLong(title), slot.from !== undefined && slot.room ? slot.room : 720); q.last = Boolean(r.last) && p.date === undefined && !p.from;
   let date = p.date ?? r.date ?? plain0.due ?? slot.date ?? "", at = p.from !== undefined ? p.from : r.from ?? (r.part ? undefined : slot.from), part = p.from !== undefined || at !== undefined ? "" : r.part || (["morning", "evening"].includes(slot.part) ? slot.part : ""); const now = planClock(), none = p.from === null || p.date === "";
   const usual = !none && at === undefined && !r.part && !q.last && !QUICK_WORK.test(title) && QUICK_OWN.test(title) && QUICK_USUAL.find(([x]) => x.test(title))?.[1]; if (usual) { const { hours } = dayHolds(date || today), up = planMinutes(ryFrame()?.up || "06:30"); at = usual === 480 && !hours.off ? Math.max(Math.min(480, hours.from - 30), up + 15) : usual; part = ""; q.note = t("The usual time. You can change it below."); }
   if (none && p.from === null) at = undefined; if (p.date === "" && p.from === undefined) { at = undefined; part = ""; } if (none) part = "";
@@ -21959,7 +21976,7 @@ function quickNow(text) {
   if (at !== undefined && !date) { date = at < now ? Lead.plus(today, 1) : today; if (at < now && !usual) q.note = t("{time} has passed today.", { time: hourText(at) }); } if (part && !date) date = today;
   /* a visit to the dentist can't simply be later: what stands there is said, and the person decides */
   if (at !== undefined || part) { const hand = p.from !== undefined || (slot.from !== undefined && at === slot.from), mins = q.mins, found = hand ? { from: at } : quickSpot({ date, at, part, mins, life: q.life }), spot = at !== undefined && at >= (date === today ? now : 0) && (found.full || (found.moved && (q.life || found.from - at > 60 || (r.from !== undefined && r.mins)))) ? { from: at } : found;  if (spot.from === undefined) q.note = t("No free time fits, so it stands there without one."); else {
-    q.from = spot.from; if (spot.moved) q.note = date === today && at < now ? t("{time} has passed today.", { time: hourText(at) }) : t("The first free time after the one you named."); const see = mkSee(null, date, q.from, mins), moves = see.moves.length + see.out.length, says = hourSays({ date, from: q.from, mins, life: q.life, ...(moves && { skip: new Set([...see.moves.map((y) => y.r), ...see.out].map((y) => mkId(y.x))) }) }); if (moves) { q.see = see; q.note = mkSays(see); } if (says.clash || says.no) { q.clash = true; q.note = says.text; q.no = says.no; } } if (q.from + mins > 1440) { q.clash = true; q.no = true; q.note = t("It has to end on the same day."); } }
+    q.from = spot.from; if (spot.moved) q.note = date === today && at < now ? t("{time} has passed today.", { time: hourText(at) }) : t("The first free time after the one you named."); const see = mkSee(null, date, q.from, mins), moves = see.moves.length, says = hourSays({ date, from: q.from, mins, life: q.life, ...(moves && { skip: new Set(see.moves.map((y) => mkId(y.r.x))) }) }); if (moves) { q.see = see; q.note = mkSays(see); } if (says.clash || says.no) { q.clash = true; q.note = says.text; q.no = says.no; } } if (q.from + mins > 1440) { q.clash = true; q.no = true; q.note = t("It has to end on the same day."); } }
   q.date = date; q.kind = "task"; q.long = Boolean(known); const size = known && !plain0.effort ? ` ${q.mins}m` : ""; q.plain = q.from !== undefined ? `${title}${size}` : date && (date > today || slot.due || r.date || p.date || plain0.due || part) ? `${title}${size} due ${date}` : `${title}${size}`; q.slot = q.from === undefined ? null : { date, from: q.from, mins: q.mins, room: q.mins, why: HOUR_HAND }; return q;
 }
 const QUICK_WORDS = { day: w("Every day"), work: w("Every working day"), month: w("Every month") };
@@ -21986,7 +22003,7 @@ async function quickRoom(q, box) {
   if (await packGo(b, [t(q.date === leadToday() ? "Planned, {span}: {title}" : "Planned for {day}, {span}: {title}", { day: leadDay(q.date), span: hourSpan(q.from, q.mins), title: planTitle(item.title, 60) }), mkSays(q.see), q.life && privHidden() ? t("It is private and shows after {time}.", { time: privOver() }) : ""].filter(Boolean).join(". "))) leadTook(box, sent);
 }
 /* After the yes, for one line that is something to do. true: this has taken care of it. */
-async function quickGo(text, box) { const q = quickNow(text); if (!q) return false; if (q.no) { toast(q.note); return true; } if (q.kind === "habit") await quickHabit(q, box); else if (q.kind === "series") await quickSeries(q, box); else if (q.see) await quickRoom(q, box); else await leadCapture(box, $("box-go"), q.plain, q.slot); return true; }
+async function quickGo(text, box) { const q = quickNow(text); if (!q) return false; if (q.no) { toast(q.note); return true; } if (q.kind === "habit") await quickHabit(q, box); else if (q.kind === "series") await quickSeries(q, box); else if (q.see) await quickRoom(q, box); else { if (q.slot) ready1.hand = true; await leadCapture(box, $("box-go"), q.plain, q.slot); } return true; }
 
 /* ---- What can be tapped ---- */
 const quickPick = (change) => { Object.assign(box1.picked, change); drawBox(); };
@@ -21999,7 +22016,7 @@ function quickFrame() {
 function drawQuick(q) {
   const box = quickFrame(); box.hidden = !q; if (!q) return; const today = leadToday(), next = Lead.plus(today, 1), due = q.kind === "task" && q.from === undefined && !/ due \S+$/.test(q.plain) ? "" : q.date, on = (id, is) => $(id).setAttribute("aria-pressed", String(is)), far = due && due !== today && due !== next;
   box.querySelector(".quick-days").hidden = Boolean(q.each); on("quick-today", due === today); on("quick-next", due === next); on("quick-none", !due); const other = box.querySelector(".quick-other"); other.classList.toggle("is-on", Boolean(far)); other.firstChild.textContent = far ? nice(due, { weekday: "short", day: "numeric" }) : t("Other"); $("quick-date").min = today; $("quick-date").value = due || "";
-  const steps = [...new Set([...Array.from({ length: 96 }, (_, i) => ((i + 20) % 96) * 15), ...(q.from === undefined ? [] : [q.from])])].sort((a, b) => ((a + 1140) % 1440) - ((b + 1140) % 1440)), good = [], day = due || today; for (let at = Math.max(q.life ? 1080 : 0, day === today ? planClock() : dayHolds(day).hours.from ?? 540), i = 0; i < 3; i++) { const s = quickSpot({ date: day, at: Math.ceil(at / 15) * 15, mins: q.mins, life: q.life }); if (s.from === undefined) break; good.push(s.from); at = s.from + Math.max(60, q.mins); }
+  const steps = [...new Set([...Array.from({ length: 288 }, (_, i) => ((i + 60) % 288) * HOURS1.step), ...(q.from === undefined ? [] : [q.from])])].sort((a, b) => ((a + 1140) % 1440) - ((b + 1140) % 1440)), good = [], day = due || today; for (let at = Math.max(q.life ? 1080 : 0, day === today ? planClock() : dayHolds(day).hours.from ?? 540), i = 0; i < 3; i++) { const s = quickSpot({ date: day, at: Math.ceil(at / 15) * 15, mins: q.mins, life: q.life }); if (s.from === undefined) break; good.push(s.from); at = s.from + Math.max(60, q.mins); }
   quickList($("quick-time"), [["", t("No time")], ...(q.each || !good.length ? [] : [["", t("Free"), good.map((n) => [n, hourText(n)])]]), ["", t("All times"), steps.map((n) => [n, hourText(n)])]], q.from ?? ""); $("quick-time").closest("label").hidden = false;
   quickList($("quick-long"), [...new Set([...HOURS1.long, 180, 240, q.mins])].sort((a, b) => a - b).map((n) => [n, leadLong(n)]), q.mins); $("quick-long").closest("label").hidden = q.from === undefined && !q.long && q.kind !== "habit";
   const week = `d${Lead.weekday(q.date || today)}`; quickList($("quick-each"), [...new Set(["", "day", "work", week, ...(q.life ? [] : ["month"]), q.each])].map((x) => [x, quickOften(x)]), q.each);
@@ -22093,6 +22110,7 @@ function fitTabs(root, sheets, at) {
 /* ---- Doing it ---- */
 /* Runs before anything is painted, whenever something on the page has changed. key: the button that has to keep the focus. */
 function fitWindow(key = "") {
+  if (document.body.matches(".dc-moving,.is-sizing")) { fit1.held = true; return; } // the hours keep still under the pointer while something is dragged
   const make = FIT_PAGES[tab], root = make && $(tab); if (!root || root.hidden || fit1.busy || (!fitOn() && !root.classList.contains("fit"))) return; const at = document.activeElement, typing = root.contains(at) && /^(TEXTAREA|INPUT|SELECT)$/.test(at.tagName) && at.type !== "checkbox" && at.id !== "back-text"; if (typing && root.classList.contains("fit")) return; // the words somebody writes stay where they are; it is measured again afterwards
   fit1.busy = true; try {
     const had = key || (root.contains(at) ? at.dataset.fit || "" : ""); root.querySelectorAll(".fit-out").forEach((x) => x.classList.remove("fit-out")); root.querySelectorAll(".fit-foot").forEach((x) => x.remove()); root.classList.remove("fit-over", "fit-one", "fit-tight", "fit-less"); root.classList.toggle("fit", fitOn()); fit1.sheets = null; root.classList.remove("is-room"); if (!fitOn()) { fitTabs(root, null); if (tab === "growth") drawRoomHead(root, ""); return; } root.scrollTop = 0; deskFill(root, 0, true); dcFit(root, 0, true);
@@ -22107,6 +22125,8 @@ function fitTo(node) {
   const root = $(tab); if (!node || !fitOn() || !FIT_PAGES[tab] || !root.contains(node)) return; fitWindow(); const units = fit1.sheets?.flat() || [], u = units.find((x) => (x.kid || [x.node]).some((y) => y.contains(node))) || units.find((x) => x.node.contains(node)); if (u) { fit1.at[tab] = u.key; fitWindow(); }
   for (let i = 0; i < 40 && !fitSeen(node); i++) { const x = fitLists(root).find((y) => y.list.contains(node)), foot = x && (x.list.closest("table") || x.list).nextElementSibling, b = foot?.matches(".fit-foot") && foot.lastElementChild; if (!b || b.disabled) break; b.click(); }
 }
+/* After a drag, what was put off meanwhile. */
+const fitAfter = () => { if (fit1.held) { fit1.held = false; fitSoon(); } };
 const fitSoon = () => { cancelAnimationFrame(fit1.late); fit1.late = requestAnimationFrame(() => fitWindow()); };
 fit1.eye = new MutationObserver(() => fitWindow()); for (const id of Object.keys(FIT_PAGES)) fit1.eye.observe($(id), { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "open"] });
 new ResizeObserver(fitSoon).observe(document.querySelector("main")); document.fonts?.ready.then(fitSoon); document.addEventListener("focusout", (event) => { if (/^(TEXTAREA|INPUT|SELECT)$/.test(event.target.tagName)) fitSoon(); });

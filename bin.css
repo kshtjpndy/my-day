@@ -1,5 +1,0 @@
-/* The way to deleted tasks beside "More lists", and their list. */
-#back-name{white-space:nowrap}#back-bin{white-space:nowrap;margin-block:-8px}#back-bin span:last-child{color:var(--soft);font-variant-numeric:tabular-nums;margin-inline-start:2px}:is(#work,#dc-side) #back-bin:not([hidden])~#back-lists{margin-inline-start:0}
-.bin-list{list-style:none;margin:0;padding:0}.bin-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:calc(9px*var(--pad)) 0}.bin-row>div{min-width:0;overflow-wrap:anywhere}.bin-row b{font-weight:500}.bin-row p{margin:2px 0 0;font-size:var(--fs-less)}.bin-back{flex:none;white-space:nowrap}
-.bin-foot{align-items:center}.bin-foot p{flex:0 0 100%;margin:0}
-@media(max-width:560px){#back-sum:has(~#back-bin:not([hidden])){display:none}:is(#work,#dc-side) #back-bin{margin-inline-start:auto}}

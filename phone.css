@@ -1,9 +1,0 @@
-/* The app on its own address (phone.js). On a phone's Home Screen the page reaches under the clock and the line at the bottom. */
-#phone-file{border:0;padding:calc(22px*var(--pad));border-radius:calc(20px*var(--pad));background:var(--sheet);color:var(--ink);width:min(420px,calc(100% - 32px))}#phone-file::backdrop{background:rgb(0 0 0/.45)}#phone-file h2{font-size:var(--fs-head);margin:0 0 6px}#phone-file-name{overflow-wrap:anywhere}
-.own-app{-webkit-touch-callout:none;overscroll-behavior:none}
-.own-app #where:is([data-what=copy],[data-what=sync]){display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}.own-app #where:is([data-what=copy],[data-what=sync])>*{margin-inline:0}.own-app #where:is([data-what=copy],[data-what=sync]) p{margin:0;flex:1 1 auto}.own-app #where:is([data-what=copy],[data-what=sync])[hidden]{display:none}
-/* An iPhone zooms into a field with smaller letters. */
-@media(max-width:899px){.own-app :is(input:not([type=checkbox]),textarea,select){font-size:max(16px,1em)}}
-.sync-step{display:grid;gap:calc(8px*var(--pad))}.sync-step h3{margin:0;font-size:var(--fs-head)}.sync-step :is(ol,p){margin:0}.sync-step+.lead-field{margin-top:calc(-4px*var(--pad))}.lead-form>.sync-step:not(:first-child){border-top:1px solid var(--line);padding-top:calc(14px*var(--pad))}
-.sync-state{font-weight:600}.sync-state:is([data-state=key],[data-state=rights],[data-state=gone],[data-state=odd],[data-state=asks],[data-state=newer],[data-state=old]){color:var(--alert)}.sync-lost{list-style:none;margin:0;padding:0;display:grid;gap:10px}.sync-lost p{margin:2px 0 0;overflow-wrap:anywhere}#sync-code{overflow-wrap:anywhere}
-.sync-go{display:inline-flex;align-items:center;min-height:calc(46px - var(--less));border-radius:calc(14px*var(--pad));background:var(--raise);color:inherit;padding:calc(8px*var(--pad)) calc(18px*var(--pad));font-weight:550;text-decoration:none}
