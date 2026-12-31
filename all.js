@@ -113,6 +113,7 @@ const WORDS = [
  "A project and the decision it needs",
  "A project for it is made: {name}",
  "A public case",
+ "A question can hold parts of your notes. For the questions under Ask ChatGPT you see the whole text first. Leave out what your employer keeps secret.",
  "A quiet minute, breathing or prayer",
  "A raise this year",
  "A realistic order for today, around your meetings",
@@ -308,6 +309,7 @@ const WORDS = [
  "Answer the request from another team",
  "Answer to that question",
  "Answers",
+ "Answers right in the app, with your ChatGPT plan.",
  "Answers right in the app, with your Claude plan.",
  "Answers, page {n}",
  "Any day. Your hours, what comes first, and your week",
@@ -348,12 +350,15 @@ const WORDS = [
  "Ask again: {title}",
  "Ask for the time",
  "Ask from here",
+ "Ask further, or say what should be different",
  "Ask me hard questions",
  "Ask me hard questions about this: {what}.",
  "Ask me questions so I find the answer",
  "Ask me the hard questions about this presentation.",
  "Ask my coach",
  "Ask my own question",
+ "Ask on",
+ "Ask once more",
  "Ask yourself before you show it",
  "Ask {name}",
  "Ask {name} about my week",
@@ -517,6 +522,7 @@ const WORDS = [
  "Calm, and people who matter",
  "Came back to you: {why}",
  "Came from the earlier app like this",
+ "Can answer right in the app, once you sign in below.",
  "Can do: {what}",
  "Can wait",
  "Can wait ({n})",
@@ -575,7 +581,8 @@ const WORDS = [
  "Charts and figures carry the talk",
  "Chat with your coach",
  "Chat works when you open this page in Claude while signed in.",
- "ChatGPT and Copilot can't be connected so that they answer by themselves: that needs a key which costs extra. So this app doesn't have one.",
+ "ChatGPT answers directly",
+ "ChatGPT's first choice",
  "Check a job advert",
  "Check and improve all slides",
  "Check before saving",
@@ -611,6 +618,7 @@ const WORDS = [
  "Choose a picture of a slide",
  "Choose a question in this app, copy it, and paste it into a new chat inside that project. Then bring the answer back.",
  "Choose a question. The part of your notes it needs is put beside it, you see it before you copy it, and the answer comes back as a list you tick.",
+ "Choose a question. You see the part of your notes that goes with it before it is sent, and the answer comes back as a list you tick.",
  "Choose a style",
  "Choose all",
  "Choose another day and the rest moves around it. No day gets more than fits, and due dates stay as they are.",
@@ -720,6 +728,7 @@ const WORDS = [
  "Connect your own calendar. A calendar of your employer belongs to them: ask before you connect it, or type the busy hours without titles.",
  "Connected.",
  "Connected. Read at {time}.",
+ "Continue with ChatGPT",
  "Contour",
  "Contour lines",
  "Convince",
@@ -1004,6 +1013,7 @@ const WORDS = [
  "Evidence from real work counts here. The app never says that you are ready; people do.",
  "Evidence from work",
  "Exact drawings of parts and connections",
+ "Exactly this text goes to OpenAI, and you can change it. It counts towards your ChatGPT plan. Take out what your employer keeps secret.",
  "Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.",
  "Exactly what Claude gets to read",
  "Example",
@@ -1162,6 +1172,7 @@ const WORDS = [
  "Gazette",
  "Get a decision",
  "Get everybody in line",
+ "Get it",
  "Get ready",
  "Get ready for a meeting",
  "Get ready for a talk",
@@ -1297,6 +1308,7 @@ const WORDS = [
  "Helpful",
  "Here is your day. Does it fit?",
  "Here is {day}. Does it fit?",
+ "Here you copy the question over. ChatGPT can answer directly only in My day on your own computer. Open My day in a browser there: Settings, Which AI answers.",
  "Hi {name},",
  "Hi,",
  "Hide",
@@ -1761,6 +1773,7 @@ const WORDS = [
  "Keep: {title}",
  "Keeps both tries exactly as you gave them.",
  "Keeps one thing and moves the rest",
+ "Kept for this computer",
  "Kept under Growth.",
  "Kept with the advert that starts: {start}",
  "Kept. It comes first {day}.",
@@ -1990,6 +2003,7 @@ const WORDS = [
  "Making up to three suggestions",
  "Making your plan",
  "Making your slides. This can take a minute or two",
+ "Manage usage",
  "Managing managers",
  "Managing people",
  "Map my skills",
@@ -2047,6 +2061,7 @@ const WORDS = [
  "Mistakes",
  "Mistakes or returns a month",
  "Mock interview",
+ "Model",
  "Monday to Friday",
  "Monday to Sunday",
  "Monday to Sunday. Full is done, a ring is today, a dot is a day without it.",
@@ -3115,8 +3130,10 @@ const WORDS = [
  "Shows what fits",
  "Shows what goes in, what comes out, one function at a time",
  "Side panel",
+ "Sign in once on OpenAI's own page. Then answers come straight into the app, with nothing to copy. My day never sees your password.",
  "Sign in to Claude there, with the account you use here.",
  "Sign in, or make a free account.",
+ "Sign out",
  "Signal",
  "Simple shapes",
  "Simpler",
@@ -3640,11 +3657,15 @@ const WORDS = [
  "The second answer couldn't be used either.",
  "The second way is the better one",
  "The set-up code",
+ "The sign-in is deleted here. Please also remove My day in ChatGPT, under Settings.",
  "The simple list always stays. What you change here becomes a view of your own.",
  "The situation",
  "The slide before is full, so its explanation has a page of its own.",
  "The slide maker in this app needs Claude. {name} gets one complete brief instead and makes the PowerPoint file itself. Whether it can do so depends on your plan there.",
  "The slides have changed in the meantime, so I didn't put these in. Please ask again.",
+ "The small program",
+ "The small program of My day isn't running, so questions are copied over for now. Start My day again on this computer.",
+ "The small program of My day isn't running. Start My day again on this computer.",
  "The source on this slide doesn't say this, another one does: {list}",
  "The status update",
  "The steps are in your list.",
@@ -3715,6 +3736,7 @@ const WORDS = [
  "There are too many words for the space, so some are very small or cut off",
  "There is a meeting at that time.",
  "There is a new one. It opens in a moment.",
+ "There is a newer small program. The app itself is up to date.",
  "There is a newer story below.",
  "There is no earlier state to go back to.",
  "There is no open task yet.",
@@ -4335,6 +4357,7 @@ const WORDS = [
  "What would you do again, or differently?",
  "What would you like to take on next?",
  "What you ask for",
+ "What you ask here goes to OpenAI at once and counts towards your ChatGPT plan. A smaller model uses less of it.",
  "What you can build on",
  "What you change moves the others to the free time around it.",
  "What you change moves the others to the free time around it. {time} stays free for lunch.",
@@ -4380,6 +4403,7 @@ const WORDS = [
  "When will you begin?",
  "When will you do it?",
  "When would you like to be there?",
+ "When you ask ChatGPT something in My day, the question goes to OpenAI at once and the answer comes back here. It counts towards your ChatGPT plan.",
  "When you measure and show it",
  "When you've used it, tell me what happened. That counts more than any score.",
  "When your work begins and ends",
@@ -4600,6 +4624,7 @@ const WORDS = [
  "You are on leave today.",
  "You are on leave.",
  "You are ready. Read your card once before you go in.",
+ "You are signed out of ChatGPT here.",
  "You can close this and use the app meanwhile, but leave this page open and the screen on.",
  "You can take the file anyway and finish it in PowerPoint.",
  "You can use the app meanwhile, but leave this page open.",
@@ -4639,6 +4664,7 @@ const WORDS = [
  "You wait for",
  "You want: {want}",
  "You write",
+ "You're using your ChatGPT plan",
  "You've done this one.",
  "You've reached your Claude usage limit. Try again when it resets.",
  "You, your team and your time",
@@ -5164,9 +5190,11 @@ const WORDS = [
  "{name} brings little and nothing presses. Hand it over or let it go.",
  "{name} has been hard lately. A smaller version or another moment may fit better.",
  "{name} has been moved {n} times",
+ "{name} is answering, {n} seconds",
  "{name} is as it was made.",
  "{name} is due soon but brings little. Keep it short.",
  "{name} is due {day}",
+ "{name} is reading your question",
  "{name} is stuck and due {day}",
  "{name} still has the app's starting colours, not its own.",
  "{name} waits for it",
@@ -5417,10 +5445,10 @@ const $ = (id) => document.getElementById(id);
 const w = (text) => text;
 const t = (text, values = {}) => aiSays(text).replace(/\{(\w+)\}/g, (all, key) => (Object.hasOwn(values, key) ? values[key] : all));
 /* When another AI answers, these name it instead of Claude. What is about Claude itself, such as signing in there, isn't in the list. */
-let nameInstead = "";
-const AI_NAMED = new Set(["Ask Claude", "Let Claude draft it", "Sorting happens on this device. Only the draft goes to Claude.", "Let Claude sort my notes", "Let Claude sort my words", "Let Claude suggest subtasks", "Let Claude suggest them", "Let Claude suggest", "Let Claude word it", "Plan my day with Claude", "With Claude: at most three priorities", "Claude suggests", "Claude suggests the changes. Nothing is saved before you say yes.", "Claude is reading", "Claude may see my open tasks, projects and goals for this", "Exactly what Claude gets to read", "My exact question to Claude", "Keep it without Claude", "Do it without Claude", "Right away, without Claude", "suggested by Claude", "Suggested by Claude, approved by you", "Claude's own idea, not in your words.", "They never go into a brief to share, and never to Claude.", "This is long. Claude can turn it into tasks, and you approve them.", "Claude's answer didn't keep to the rules, so I used none of it. Try other words, or do it without Claude.", "Claude's answer didn't keep to the rules, so I used none of it. Your words are still here. Try once more.", "Leave out names, customers and confidential figures. Claude reads these words and what the talk is about.", "Claude gets this chat and your: {parts}. {kept} Leave out customer data, colleagues' names and confidential figures.", "Claude gets only this draft for sharing. Nothing is saved.", "Claude's wording of your draft. Read it against what you know; every figure in it stands in your records.", "Claude changed facts in it, so I didn't take the text over.", "{time}, Claude is thinking"]);
+let nameInstead = "", nameDirect = false; /* nameDirect: it answers in the app, so nothing is copied over (direct.js) */
+const AI_NAMED = new Set(["Ask Claude", "Let Claude draft it", "Sorting happens on this device. Only the draft goes to Claude.", "Let Claude sort my notes", "Let Claude sort my words", "Let Claude suggest subtasks", "Let Claude suggest them", "Let Claude suggest", "Let Claude word it", "Plan my day with Claude", "With Claude: at most three priorities", "Claude suggests", "Claude suggests the changes. Nothing is saved before you say yes.", "Claude is reading", "Claude may see my open tasks, projects and goals for this", "Exactly what Claude gets to read", "My exact question to Claude", "Keep it without Claude", "Do it without Claude", "Right away, without Claude", "suggested by Claude", "Suggested by Claude, approved by you", "Claude's own idea, not in your words.", "They never go into a brief to share, and never to Claude.", "This is long. Claude can turn it into tasks, and you approve them.", "Claude's answer didn't keep to the rules, so I used none of it. Try other words, or do it without Claude.", "Claude's answer didn't keep to the rules, so I used none of it. Your words are still here. Try once more.", "Leave out names, customers and confidential figures. Claude reads these words and what the talk is about.", "Claude gets this chat and your: {parts}. {kept} Leave out customer data, colleagues' names and confidential figures.", "Claude gets only this draft for sharing. Nothing is saved.", "Claude's wording of your draft. Read it against what you know; every figure in it stands in your records.", "Claude changed facts in it, so I didn't take the text over.", "{time}, Claude is thinking", "You've reached your Claude usage limit. Try again when it resets.", "Please sign in to Claude again.", "Claude isn't available for this account right now.", "The connection to Claude broke off. Please try again."]);
 const AI_OTHER = { "Your coach is Claude. When you send a message, that chat and the notes named above it go to Claude through your own account. How long Claude keeps them depends on your account's settings. Your resume is sent when you add it, when your skill map is made or renewed, when you review it and when you check a job advert. Email addresses and phone numbers in it are removed first. A web search in a chat gets only the words you see, your target role and your country.": w("The answers come from Claude. This page sends nothing there by itself: you copy each question over, and you can see and change it first. It can hold parts of your notes. How long Claude keeps it depends on your account there. Email addresses and phone numbers in your resume are removed first."), "Claude reads it through your own account. Email addresses and phone numbers are left out. Remove anything confidential first.": w("Claude reads it once you have copied it over. Email addresses and phone numbers are left out. Remove anything confidential first."), "It counts towards your Claude plan like one chat message, sometimes two. Nothing is saved before you approve it.": w("You copy the question over and paste the answer back. Nothing is saved before you approve it."), "Claude reads these words to make tasks of them. It counts like one chat message. Leave out confidential details.": w("Claude makes tasks of these words: you copy them over and paste the answer back. Leave out confidential details."), "Give me a topic. I do the research and make a first draft with sources, in your organisation's look. Then you tell me what to change, and take it along as a PowerPoint file.": w("Give me a topic. Claude gets a complete brief from here and makes the PowerPoint file.") };
-const aiSays = (text) => { if (!nameInstead) return words.text[text] || text; const other = AI_OTHER[text]; return other || AI_NAMED.has(text) ? (words.text[other || text] || other || text).replaceAll("Claude", nameInstead) : words.text[text] || text; };
+const aiSays = (text) => { if (!nameInstead) return words.text[text] || text; const other = nameDirect && !text.startsWith("Give me a topic.") ? "" : AI_OTHER[text], named = AI_NAMED.has(text) || Object.hasOwn(AI_OTHER, text); return named ? (words.text[other || text] || other || text).replaceAll("Claude", nameInstead) : words.text[text] || text; };
 const isEnglish = (language) => !language || /^\s*en(glish|-|_|\s|$)/i.test(language);
 
 /* The words already in the page, remembered before anything is drawn. */
@@ -5486,7 +5514,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "6f7d9daf1a";
+const BUILD = "48571278bd";
 ;
 /* schema.js */
 "use strict";
@@ -6827,7 +6855,7 @@ async function job(label, work) {
 const languageRule = () => (data.about.language ? `Write every text value in ${string(data.about.language, 60)}.` : "Write every text value in the language the goal is written in.");
 
 /* A connection can break off, above all on a phone whose screen goes dark. Every other failure has a reason that a second try doesn't change. */
-const SETTLED = ["cancelled", "invalid_request", "prompt_too_large", "transform_error", "queue_overflow", "not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed", "images_unavailable", "tools_unavailable", "rate_limited", "session_expired", "image_rejected", "refused", "empty_completion", "invalid_json", "private", "changed"];
+const SETTLED = ["cancelled", "invalid_request", "prompt_too_large", "transform_error", "queue_overflow", "not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed", "images_unavailable", "tools_unavailable", "rate_limited", "session_expired", "image_rejected", "refused", "empty_completion", "invalid_json", "private", "changed", "helper"];
 const shaky = (error) => Boolean(error?.code) && !SETTLED.includes(error.code);
 const PAUSES = [2000, 8000]; // before the second and the third try; there is no fourth
 const whenOver = (signal, start) => new Promise((done, stop) => { const end = () => stop({ code: "cancelled" }); if (signal?.aborted) return end(); signal?.addEventListener("abort", end, { once: true }); start(() => { signal?.removeEventListener("abort", end); done(); }); });
@@ -7939,6 +7967,7 @@ const WHY = {
   private: w("I didn't search the web, because the words held a name, a code or a figure that looks private. Put it in general words, or leave the web out."),
   prompt_too_large: w("This chat has become too long. Start a new one: your notes are kept."),
 };
+WHY.helper = w("The small program of My day isn't running. Start My day again on this computer.");
 const why = (error) => error?.code === "rate_limited"
   ? (error.reason === "usage_limit" ? t("You've reached your Claude usage limit. Try again when it resets.") : t("Too many messages at once. Wait a minute and try again."))
   : WHY[error?.code] ? t(WHY[error.code]) : shaky(error) ? t("The connection to Claude broke off. Please try again.")
@@ -20976,9 +21005,9 @@ function wcRead(x) {
 function wcQuestion() {
   leadOpen(t("Ask {name} about my week", { name: aiName() }), (body) => {
     const box = el("textarea"), label = el("label", "check"), c = label.appendChild(el("input")), wrong = el("p", "lead-wrong"); wrong.hidden = true; wrong.setAttribute("role", "alert"); let touched = false; box.id = "wc-text"; box.rows = 12; box.value = wcText(false); box.setAttribute("aria-label", t("What is sent")); box.oninput = (event) => { event.stopPropagation(); touched = true; }; c.type = "checkbox"; c.onchange = () => { if (touched && !box.value.trim()) touched = false; if (touched) { c.checked = !c.checked; return toast(t("You have changed the text already. Add it there yourself.")); } box.value = wcText(c.checked); }; label.append(t("With my tasks of work"));
-    const go = leadButton(aiHand() ? t("Go on") : t("Ask {name}", { name: aiName() }), async () => {
-      const about = box.value.trim(); if (!about) return box.focus(); go.disabled = true; wrong.hidden = true; const sheet = lead.sheet, stop = new AbortController(); sheet.end = () => stop.abort(); if (!aiHand()) go.textContent = t("One moment…");
-      try { const got = await askJson(`${WC_RULE()}\n\n<my_week>\n${about.replaceAll("<", "‹")}\n</my_week>`, wcRead, { cache: false, signal: stop.signal }); if (lead.sheet !== sheet) return; sheet.end = null; wcAnswer(got); } catch (e) { if (lead.sheet !== sheet) return; sheet.end = null; go.disabled = false; go.textContent = aiHand() ? t("Go on") : t("Ask {name}", { name: aiName() }); if (e?.code !== "cancelled") { wrong.textContent = e?.code === "invalid_json" ? t("The answer couldn't be used. Try once more.") : why(e); wrong.hidden = false; } }
+    const go = leadButton(aiCopies() ? t("Go on") : t("Ask {name}", { name: aiName() }), async () => {
+      const about = box.value.trim(); if (!about) return box.focus(); go.disabled = true; wrong.hidden = true; const sheet = lead.sheet, stop = new AbortController(); sheet.end = () => stop.abort(); if (!aiCopies()) go.textContent = t("One moment…");
+      try { const got = await askJson(`${WC_RULE()}\n\n<my_week>\n${about.replaceAll("<", "‹")}\n</my_week>`, wcRead, { cache: false, signal: stop.signal }); if (lead.sheet !== sheet) return; sheet.end = null; wcAnswer(got); } catch (e) { if (lead.sheet !== sheet) return; sheet.end = null; go.disabled = false; go.textContent = aiCopies() ? t("Go on") : t("Ask {name}", { name: aiName() }); if (e?.code !== "cancelled") { wrong.textContent = e?.code === "invalid_json" ? t("The answer couldn't be used. Try once more.") : why(e); wrong.hidden = false; } }
     }, "main"); body.append(el("p", "soft", t("This is all that is sent. Change it, or take out what {name} should not see.", { name: aiName() })), box, label, wrong); wcFoot(body, go, leadButton(t("Close"), () => leadClose(true), "link"));
   });
 }
@@ -22195,15 +22224,15 @@ addEventListener("resize", () => { if (sideOn()) requestAnimationFrame(sideFit);
 ;
 /* anyai.js */
 "use strict";
-/* Another AI than Claude, with the plan the person has there: ChatGPT or Copilot. A page can't use such a plan by itself, and an automatic connection would need a key that costs extra.
+/* Another AI than Claude, with the plan the person has there: ChatGPT or Copilot. A page on the web can't use such a plan by itself; only My day on the person's own computer can (direct.js).
    So the question is handed over: copy it, open the other AI, and paste its answer back. The answer goes through the same checks as Claude's, and nothing is kept before the person says yes.
    Everything in the app asks through "sample"; here it gets a second one with the same form, so nothing else has to know. */
 const AIS = { claude: { name: "Claude" }, chatgpt: { name: "ChatGPT", url: "https://chatgpt.com/" }, copilot: { name: "Copilot", url: "https://copilot.microsoft.com/" } };
 const ai1 = { claude: null, search: false, eyes: 0, hands: false, line: Promise.resolve(), sent: new Map(), last: "", stop: null };
 const ALONE = !window.claude; // a copy of the app that runs without Claude (tools/single.js)
-const aiPick = () => (Object.hasOwn(AIS, data.life?.ai || "") ? data.life.ai : ALONE ? "chatgpt" : "claude"), aiHand = () => aiPick() !== "claude", aiName = () => AIS[aiPick()].name;
+const aiPick = () => (Object.hasOwn(AIS, data.life?.ai || "") && !(ALONE && data.life.ai === "claude") ? data.life.ai : ALONE ? "chatgpt" : "claude"), aiHand = () => aiPick() !== "claude", aiName = () => AIS[aiPick()].name;
 /* Puts the chosen one where every part of the app looks for it. */
-function aiUse() { const hand = aiHand(), was = sample; sample = hand ? handAsk : ai1.claude; search = hand ? false : ai1.search; eyes = hand ? 0 : ai1.eyes; handsOn = hand ? false : ai1.hands; $("web").closest("label").hidden = !search; $("allow-web").closest("label").hidden = hand; $("deck-old").hidden = $("deck-talk").hidden = hand; const named = hand ? aiName() : ""; if (named !== nameInstead) { nameInstead = named; for (const [text, put] of fixedWords) if (AI_NAMED.has(text) || Object.hasOwn(AI_OTHER, text)) put(t(text)); } if (was !== sample && hand && $("where").dataset.what === "chat") drawWhere(""); }
+function aiUse() { const hand = aiHand(), was = sample; sample = drOn() ? drAsk : hand ? handAsk : ai1.claude; search = hand ? false : ai1.search; eyes = hand ? 0 : ai1.eyes; handsOn = hand ? false : ai1.hands; $("web").closest("label").hidden = !search; $("allow-web").closest("label").hidden = hand; $("deck-old").hidden = $("deck-talk").hidden = hand; const named = hand ? aiName() : ""; if (named !== nameInstead || nameDirect !== drOn()) { nameInstead = named; nameDirect = drOn(); for (const [text, put] of fixedWords) if (AI_NAMED.has(text) || Object.hasOwn(AI_OTHER, text)) put(t(text)); } if (was !== sample && hand && $("where").dataset.what === "chat") drawWhere(""); }
 
 /* ---- The question as text ---- */
 const handText = (input) => (typeof input === "string" ? input : input.map((x) => `${x.role === "assistant" ? "Your answer" : "Me"}:\n${typeof x.content === "string" ? x.content : (x.content || []).map((y) => y.text || "").join("\n")}`).join("\n\n---\n\n"));
@@ -22241,9 +22270,9 @@ function aiSlides(topic, prompt = "") {
 /* ---- The choice ---- */
 function aiSheet() {
   leadOpen(t("Which AI answers"), (body) => {
-    const say = { claude: ALONE ? t("Not in this copy of the app. Open the page in Claude for that.") : ai1.claude ? t("Answers right in the app, with your Claude plan.") : t("Can't be reached from here at the moment."), chatgpt: t("With your own ChatGPT account, free or paid. You copy the question and paste the answer back."), copilot: t("With your own Copilot account, free or paid. You copy the question and paste the answer back.") }, box = el("div", "ai-picks"); box.setAttribute("role", "group"); box.setAttribute("aria-label", t("Which AI answers"));
-    for (const [id, x] of Object.entries(AIS)) { const b = leadButton("", async () => { if (id === aiPick()) return leadClose(true); const was = data.life?.ai || null, set = async (to) => { if (!(await vKeep({ ai: to }, "life"))) return false; aiUse(); drawToday(); return true; }; if (await set(id)) { leadClose(true); toast(t("From now on: {name}", { name: x.name }), () => set(was)); } }); b.disabled = id === "claude" && ALONE; b.setAttribute("aria-pressed", String(id === aiPick())); b.append(el("b", "", x.name), el("span", "soft", say[id])); box.append(b); }
-    body.append(box, el("p", "soft", t("ChatGPT and Copilot can't be connected so that they answer by themselves: that needs a key which costs extra. So this app doesn't have one.")), el("h3", "", t("Works without any AI")), el("p", "", t("Your tasks, the backlog, the plan for the day and the week, habits, the evening, reminders, value plans and copies of your notes.")));
+    const say = { claude: ALONE ? t("Not in this copy of the app. Open the page in Claude for that.") : ai1.claude ? t("Answers right in the app, with your Claude plan.") : t("Can't be reached from here at the moment."), chatgpt: drOn() ? t("Answers right in the app, with your ChatGPT plan.") : dr1.state ? t("Can answer right in the app, once you sign in below.") : t("With your own ChatGPT account, free or paid. You copy the question and paste the answer back."), copilot: t("With your own Copilot account, free or paid. You copy the question and paste the answer back.") }, box = el("div", "ai-picks"); box.setAttribute("role", "group"); box.setAttribute("aria-label", t("Which AI answers"));
+    for (const [id, x] of Object.entries(AIS)) { const b = leadButton("", async () => { if (id === aiPick()) return leadClose(true); const was = data.life?.ai || null, set = async (to) => { if (!(await vKeep({ ai: to }, "life"))) return false; aiUse(); drawToday(); return true; }; if (await set(id)) { if (id === "chatgpt" && drHere() && !drOn()) return aiSheet(); leadClose(true); toast(t("From now on: {name}", { name: x.name }), () => set(was)); } }); b.disabled = id === "claude" && ALONE; b.setAttribute("aria-pressed", String(id === aiPick())); b.append(el("b", "", x.name), el("span", "soft", say[id])); box.append(b); }
+    body.append(box, ...(drHere() ? (aiPick() === "chatgpt" ? [drCard()] : []) : OWN_APP && !phoneKind() ? [drHow()] : [el("p", "soft", t("Here you copy the question over. ChatGPT can answer directly only in My day on your own computer. Open My day in a browser there: Settings, Which AI answers."))]), el("h3", "", t("Works without any AI")), el("p", "", t("Your tasks, the backlog, the plan for the day and the week, habits, the evening, reminders, value plans and copies of your notes.")));
   });
 }
 /* Claude has said no for a reason that a second try doesn't change, such as a plan that is used up or has ended. Then the other way is offered, on the line at the top of the page. */
@@ -22281,7 +22310,7 @@ function shareOpen() {
     const picks = el("div", "row picks share-ai"), list = el("div", "share-list"), foot = el("div", "row"); picks.setAttribute("role", "group"); picks.setAttribute("aria-label", t("Which AI answers"));
     for (const [id, name] of SHARE_AIS) { const b = vKept(leadButton(name || t("Another one"), async () => { if (await shareKeep({ ai: id })) shareOpen(); }), `sa${id}`); b.setAttribute("aria-pressed", String(id === shareSet().ai)); picks.append(b); }
     for (const x of LeadShare.ASKS) { const b = list.appendChild(leadButton("", () => shareAsk(x.id), "share-row")); b.dataset.ask = x.id; b.append(el("b", "", t(x.name)), el("span", "soft", t(x.about))); }
-    foot.append(leadButton(t("Set it up once in {name}", { name: shareName() }), () => shareSetup()), leadButton(t("I have an answer already"), () => shareBack(), "link")); body.append(picks, el("p", "soft", t("Choose a question. The part of your notes it needs is put beside it, you see it before you copy it, and the answer comes back as a list you tick.")), list, foot);
+    const here = drHere() && shareSet().ai === "chatgpt", on = here && drOn(); if (here && !on && dr1.state) body.append(drCard()); if (!on) foot.append(leadButton(t("Set it up once in {name}", { name: shareName() }), () => shareSetup()), leadButton(t("I have an answer already"), () => shareBack(), "link")); body.append(picks, el("p", "soft", on ? t("Choose a question. You see the part of your notes that goes with it before it is sent, and the answer comes back as a list you tick.") : t("Choose a question. The part of your notes it needs is put beside it, you see it before you copy it, and the answer comes back as a list you tick.")), list, foot);
   }, { again: () => shareOpen() });
 }
 /* The next five working days, with what is taken and what is free. */
@@ -22297,12 +22326,12 @@ function shareThings(what) {
 function shareAsk(ask, id = "", words = "") {
   const x = LeadShare.ASKS.find((y) => y.id === ask), things = x.pick ? shareThings(x.pick) : []; if (x.pick && !things.length) return toast({ project: t("There is no project yet."), person: t("Nobody is in your people list yet."), task: t("There is no open task yet."), meeting: t("No meeting has a page yet. Tap one in your day and choose Get ready.") }[x.pick]); Object.assign(share1, { ask, id: things.some(([y]) => y === id) ? id : things[0]?.[0] || "", words });
   leadOpen(t(x.name), (body) => {
-    const text = el("textarea"), say = el("textarea"), go = el("div", "row"), part = (title, ...nodes) => { const sec = el("section", "share-part"); sec.append(el("h3", "", title), ...nodes); body.append(sec); return sec; }, fill = () => { text.value = LeadShare.question(shareStuff(ask, share1.id), { words: say.value, language: words.language || "", now: `${nice(leadToday(), { weekday: "long" })}, ${hourText(planClock())}` }); }, first = [];
+    const text = el("textarea"), say = el("textarea"), go = el("div", "row"), direct = drOn() && shareSet().ai === "chatgpt", part = (title, ...nodes) => { const sec = el("section", "share-part"); sec.append(el("h3", "", title), ...nodes); body.append(sec); return sec; }, fill = () => { text.value = LeadShare.question(shareStuff(ask, share1.id), { words: say.value, language: words.language || "", now: `${nice(leadToday(), { weekday: "long" })}, ${hourText(planClock())}` }); }, first = [];
     if (x.pick) { const label = el("label", "share-pick", { project: t("Which project?"), person: t("With whom?"), task: t("Which task?"), meeting: t("Which meeting?") }[x.pick]), pick = label.appendChild(el("select")); pick.id = "share-pick"; things.forEach(([y, name]) => { const o = pick.appendChild(el("option", "", planTitle(name, 70))); o.value = y; }); pick.value = share1.id; pick.onchange = (event) => { event.stopPropagation(); share1.id = pick.value; fill(); }; first.push(label); }
     say.id = "share-words"; say.rows = 2; say.maxLength = 2000; say.value = words; say.placeholder = x.id === "own" ? t("Your question") : t("Anything to add? For example what worries you"); say.setAttribute("aria-label", say.placeholder); say.oninput = (event) => { event.stopPropagation(); share1.words = say.value; fill(); }; first.push(say); part(x.id === "own" ? t("Your question") : t("Your question, ready to go"), ...(x.ask ? [el("p", "soft", t(x.about))] : []), ...first);
     const marks = el("div", "share-marks"), mark = (key, name, off = false) => { const label = marks.appendChild(el("label")), box = label.appendChild(el("input")); box.type = "checkbox"; box.checked = !off && shareSet()[key]; box.disabled = off; box.dataset.mark = key; box.onchange = async (event) => { event.stopPropagation(); await shareKeep({ [key]: box.checked }); fill(); }; label.append(name); }; mark("titles", t("The words of titles")); mark("names", t("Names of colleagues")); mark("own", t("Personal things"), privHidden());
-    text.id = "share-text"; text.rows = innerWidth < 600 ? 7 : 9; text.setAttribute("aria-label", t("What is copied")); text.oninput = (event) => event.stopPropagation(); fill(); go.append(shareGo(() => text.value, text), leadButton(t("Only copy"), () => shareCopy(text.value, text), "link")); part(t("What goes with it"), marks, text, el("p", "soft", t("Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.")), go);
-    part(t("Bring the answer back"), ...shareAnswer());
+    text.id = "share-text"; text.rows = innerWidth < 600 ? 7 : 9; text.setAttribute("aria-label", direct ? t("What is sent") : t("What is copied")); text.oninput = (event) => event.stopPropagation(); fill(); const run = leadButton(t("Ask {name}", { name: shareName() }), () => (text.value.trim() ? drRun(t(x.name), [{ role: "user", content: text.value }]) : text.focus()), "main"); run.id = "dr-ask"; go.append(direct ? run : shareGo(() => text.value, text), leadButton(t("Only copy"), () => shareCopy(text.value, text), "link")); part(t("What goes with it"), marks, text, el("p", "soft", direct ? t("Exactly this text goes to OpenAI, and you can change it. It counts towards your ChatGPT plan. Take out what your employer keeps secret.") : t("Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.")), go);
+    if (!direct) part(t("Bring the answer back"), ...shareAnswer());
   }, { again: () => shareAsk(ask, share1.id, share1.words) });
 }
 /* ---- The answer ---- */
@@ -22313,6 +22342,8 @@ function shareAnswer() {
 function shareBack() { leadOpen(t("Bring the answer back"), (body) => body.append(el("p", "soft", t("Copy the whole answer in {name}, with the block at its end.", { name: shareName() })), ...shareAnswer())); }
 const shareLine = (r) => ({ new: () => [r.under && t("step"), r.day && `${leadDay(r.day)}${r.from !== null ? ` ${hourText(r.from)}` : ""}`, r.mins && leadLong(r.mins), r.due && t("due {day}", { day: leadDay(r.due) })], time: () => [`${leadDay(r.day)} ${hourText(r.from)}`, r.mins && leadLong(r.mins)], day: () => [leadDay(r.day)], worth: () => [t(VAL_WORTH.find(([v]) => v === r.worth)[1])], due: () => [t("due {day}", { day: leadDay(r.due) })], length: () => [leadLong(r.mins)], give: () => [t("offer it to {name}", { name: r.name }), r.check && t("look at it {day}", { day: leadDay(r.check) })], drop: () => [t("let it go")] })[r.kind]().filter(Boolean).join(", ");
 const SHARE_PARTS = [["time", w("Gets a time")], ["day", w("Gets a day")], ["new", w("New tasks")], ["worth", w("What it brings")], ["due", w("Another due date")], ["length", w("How long it takes")], ["give", w("Hand over")], ["drop", w("Let go")]];
+/* Marks for bold words and headings mean nothing here. */
+const sharePlain = (text) => text.replace(/^#{1,6}\s+/gm, "").replace(/\*{2,3}/g, "").trim();
 /* Is something there already? Then it isn't ticked, and says so. */
 function shareClash(rows) {
   const base = planBase(), moved = new Set(rows.filter((r) => r.kind === "time").map((r) => r.id)), put = []; for (const r of rows) { if (!r.day || r.from === null || r.from === undefined) continue; const mins = r.mins || (r.id ? Math.min(480, Lead.need(base.s, base.s.items[r.id]).mins) : 30), day1 = dayHolds(r.day, base), hit = [...day1.meets, ...day1.list.filter((x) => x.kind === "item" && !moved.has(x.id)), ...put.filter((x) => x.day === r.day)].find((x) => x.from !== undefined && x.from < r.from + mins && x.from + (x.mins || 30) > r.from); r.clash = hit ? planTitle(hit.title, 50) : ""; if (hit) r.on = false; else put.push({ day: r.day, from: r.from, mins, title: r.title }); } return rows;
@@ -22321,9 +22352,9 @@ function shareRows(answer) {
   const got = LeadShare.read(answer, leadState(), leadToday()); if (got && privHidden()) got.rows = got.rows.filter((r) => { const hide = r.id && lookOwn({ kind: "item", one: leadState().items[r.id] }); if (hide) got.lost++; return !hide; }); if (!got || (!got.rows.length && !got.lost)) return false; const rows = shareClash(got.rows);
   leadOpen(t("What the answer would change"), (body) => {
     const save = leadButton("", async (b) => { const list = LeadShare.ops(rows, leadState(), { dayOps: (x, d) => whenOps(leadState(), x, d), why: HOUR_HAND }); if (!list.length) return; const n = rows.filter((r) => r.on).length; if (await leadTry(b, list, { said: n === 1 ? t("1 change is in your plan") : t("{n} changes are in your plan", { n }) })) { share1.answer = ""; leadClose(true); drawToday(); } }, "main"), count = () => { const n = rows.filter((r) => r.on).length; save.textContent = !n ? t("Nothing is ticked") : n === 1 ? t("Take over 1 change") : t("Take over {n} changes", { n }); save.disabled = !n; }, foot = el("div", "row lead-foot"); save.id = "share-save";
-    if (got.talk) { const talk = el("p", "share-talk", got.talk.replace(/[*#]{1,3}\s?/g, "")); body.append(talk); } if (!rows.length) body.append(el("p", "", t("Nothing in it would change your list.")));
+    if (got.talk) { const talk = el("p", "share-talk", sharePlain(got.talk)); body.append(talk); } if (!rows.length) body.append(el("p", "", t("Nothing in it would change your list.")));
     for (const [kind, name] of SHARE_PARTS) { const here = rows.filter((r) => r.kind === kind); if (!here.length) continue; const ul = el("ul", "share-rows"); for (const r of here) { const li = ul.appendChild(el("li")), label = li.appendChild(el("label")), box = label.appendChild(el("input")), text = label.appendChild(el("span")); box.type = "checkbox"; box.checked = r.on; box.disabled = r.past; box.onchange = (event) => { event.stopPropagation(); r.on = box.checked; count(); }; text.append(el("b", "", r.title), el("span", "", planBig(shareLine(r)))); const more = r.past ? t("This day is over.") : r.clash ? t("{title} is there at that time.", { title: r.clash }) : r.why; if (more) text.append(el("small", r.past || r.clash ? "is-late" : "", planBig(more))); } body.append(el("h3", "", t(name)), ul); }
-    if (got.lost) body.append(el("p", "soft", got.lost === 1 ? t("One line of it couldn't be read and is left out.") : t("{n} lines of it couldn't be read and are left out.", { n: got.lost }))); count(); foot.append(save, leadButton(t("Back"), () => (share1.ask ? shareAsk(share1.ask, share1.id, share1.words) : shareBack()), "link")); body.append(foot);
+    if (got.lost) body.append(el("p", "soft", got.lost === 1 ? t("One line of it couldn't be read and is left out.") : t("{n} lines of it couldn't be read and are left out.", { n: got.lost }))); count(); if (drTalks(answer)) body.append(drMore(drTitle())); foot.append(save, leadButton(t("Back"), () => (share1.ask ? shareAsk(share1.ask, share1.id, share1.words) : shareBack()), "link")); body.append(foot);
   }); return true;
 }
 
@@ -22679,13 +22710,19 @@ async function phoneSheet() {
 const ONLY_CLAUDE = new Set(["My calendar", "A reminder in my calendar", "What works here", "Open it in Safari or Chrome", "Check the job market"]);
 
 /* ---- Working without a connection, and new versions ---- */
-/* A new version is fetched quietly, and the next start has it; nothing changes in the middle of something. Asked for by hand, it opens at once. */
+/* A new version is fetched quietly. It opens by itself when nobody is in the middle of something: right after opening or coming back, in the background, or after five minutes without a touch. So a phone that never really closes the app has it too. Asked for by hand, it opens at once. */
+const renew1 = { seen: Date.now(), touch: 0, wake: Date.now(), every: 6e5, still: 3e5 };
+const typedNow = () => [...document.querySelectorAll("textarea,input")].some((x) => !["checkbox", "radio", "hidden", "file"].includes(x.type) && x.value.trim() && x.value !== x.defaultValue && x.getClientRects().length);
+const phoneBusy = () => !loaded || control || talk.on || longJob() || document.fullscreenElement || document.querySelector("dialog[open]") || typedNow();
+function phoneRenew() { if (!phone1.newer || phoneBusy() || !(document.hidden || renew1.touch < renew1.wake || Date.now() - renew1.touch > renew1.still)) return; if (sync1.run) return void setTimeout(phoneRenew, 2000); phoneLeave(); location.reload(); }
+const phoneLook = () => { if (Date.now() - renew1.seen < renew1.every) return; renew1.seen = Date.now(); phone1.reg?.update().catch(() => {}); };
 let turning = false; const phoneTurn = () => { turning = true; const next = phone1.reg?.waiting; if (next) return next.postMessage("go"); const coming = phone1.reg?.installing; coming?.addEventListener("statechange", () => { if (coming.state === "installed") coming.postMessage("go"); }); };
 async function phoneKeep() {
   if (!OWN_APP) return; try { await navigator.storage?.persist?.(); } catch { /* then the weekly copy has to do */ } if (!("serviceWorker" in navigator)) return;
-  const had = Boolean(navigator.serviceWorker.controller); navigator.serviceWorker.addEventListener("controllerchange", () => { if (turning) { turning = false; phoneLeave(); location.reload(); } else phone1.newer = had; });
+  const had = Boolean(navigator.serviceWorker.controller); navigator.serviceWorker.addEventListener("controllerchange", () => { if (turning) { turning = false; phoneLeave(); location.reload(); } else { phone1.newer = had; phoneRenew(); } });
   try { phone1.reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); } catch { return; }
-  let seen = Date.now(); document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - seen > 36e5) { seen = Date.now(); phone1.reg.update().catch(() => {}); } });
+  for (const kind of ["pointerdown", "keydown"]) addEventListener(kind, () => { renew1.touch = Date.now(); }, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { renew1.wake = Date.now(); phoneLook(); } phoneRenew(); }); setInterval(() => { if (!document.hidden) phoneLook(); phoneRenew(); }, 60000);
 }
 
 /* ---- Coming back from the other AI ---- */
@@ -22703,6 +22740,88 @@ if (OWN_APP) {
   document.body.classList.add("own-app"); $("life-app").hidden = false; $("life-app").onclick = () => phoneSheet(); document.addEventListener("visibilitychange", () => { if (document.hidden) phoneLeave(); }); addEventListener("pagehide", phoneLeave); phoneKeep();
 }
 if (ALONE) { $("voice-link").hidden = true; $("voice-help").firstElementChild.textContent = t("To speak, use the microphone key on your keyboard."); }
+;
+/* direct.js */
+"use strict";
+/* ChatGPT answering directly, without copying. It works only where My day runs on the person's own computer, opened by the small program connect/my-day.py: OpenAI lets a ChatGPT plan be used by apps that
+   run locally, not by a page on the web. The program keeps the sign-in and talks to OpenAI; this page only gives it a question and gets words back, and never sees a key.
+   Everywhere else, and when the program is closed, the way by copying stays (anyai.js, assist.js). Nothing that comes back changes a note before the person says yes. */
+const dr1 = { state: null, models: null, talk: [], back: false }, DR_USAGE = "https://chatgpt.com/settings/usage", DR_SEEN = "my-day:direct-seen", DR_MODEL = "my-day:direct-model", DR_PROGRAM = 1; /* the newest small program; the same number stands in connect/my-day.py */
+const drHere = () => OWN_APP && location.protocol === "http:" && location.hostname === "127.0.0.1", drOn = () => Boolean(dr1.state?.allowed) && aiPick() === "chatgpt", aiCopies = () => aiHand() && !drOn();
+const drKept = (key, value) => { try { if (value === undefined) return localStorage.getItem(key) || ""; value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch { /* then it is asked again */ } return ""; };
+
+/* ---- The small program ---- */
+async function drCall(what, body, signal) {
+  let got; try { got = await fetch(`/helper/${what}`, body === undefined ? { cache: "no-store" } : { method: "POST", headers: { "Content-Type": "application/json", "X-My-Day": "1" }, body: JSON.stringify(body), signal }); } catch { throw { code: signal?.aborted ? "cancelled" : "helper" }; } if (!got.ok) throw { code: "helper" }; return got;
+}
+/* Is it there, and is somebody signed in? If not, everything asks by copying again. */
+async function drLook() {
+  if (!drHere()) return; const was = drOn(); let got = null; try { got = await (await drCall("state")).json(); } catch { /* it isn't running */ } dr1.state = got?.app === "my-day" ? got : null; aiUse(); if (was !== drOn() && loaded) drawToday();
+}
+/* Its reasons in the words the rest of the app knows. */
+function drFault({ code = "", text = "" } = {}) {
+  const last = code.split(" ").at(-1); if (["signed_out", "subscription_sharing_invalid_user"].includes(last)) return { code: "session_expired" }; if (code.startsWith("429") || last === "subscription_sharing_usage_limit_exceeded") return { code: "rate_limited", reason: "usage_limit" };
+  if (last === "not_allowed" || code.startsWith("403")) return { code: "sampling_disabled" }; if (last === "context_length_exceeded" || code.startsWith("413")) return { code: "prompt_too_large" }; if (code.startsWith("400")) return { code: "invalid_request", message: last }; return { code: last || "broken_off", message: text };
+}
+async function drOne(what, body = {}) { const got = await (await drCall(what, body)).json(); if (got.wrong) throw drFault(got.wrong); return got; }
+/* One question. The words come in pieces; the answer counts only when the program says that it is whole. */
+async function drStream(talk, { signal, onText } = {}) {
+  let text = "", rest = "", end = null; const beat = onText && setInterval(() => onText({ text }), 4000);
+  try {
+    const got = await drCall("ask", { talk, model: drKept(DR_MODEL) }, signal), read = got.body.getReader(), words = new TextDecoder();
+    while (!end) { let part; try { part = await read.read(); } catch { throw { code: signal?.aborted ? "cancelled" : "broken_off", text }; } if (part.done) break; rest += words.decode(part.value, { stream: true }); const lines = rest.split("\n"); rest = lines.pop(); for (const line of lines) { const x = JSON.parse(line); if (x.wrong) throw { ...drFault(x.wrong), text }; if (x.end) end = x; if (x.text) { text += x.text; onText?.({ text }); } } }
+    if (!end) throw { code: "broken_off", text }; if (!text.trim()) throw { code: "empty_completion" }; return { text, truncated: Boolean(end.short) };
+  } catch (error) { if (!["cancelled", "rate_limited"].includes(error?.code)) drLook(); throw error?.code ? error : { code: "broken_off", text }; } finally { clearInterval(beat); }
+}
+/* The same form as Claude's, so that no other part of the app has to know. */
+const drTalk = (input) => (typeof input === "string" ? [{ role: "user", content: input }] : input.map((x) => ({ role: x.role === "assistant" ? "assistant" : "user", content: typeof x.content === "string" ? x.content : (x.content || []).map((y) => y.text || "").join("\n") })).filter((x) => x.content));
+const drAsk = (input, o = {}) => drStream(drTalk(input), o);
+drAsk.json = async (prompt, o = {}) => { const { text } = await drStream(drTalk(`${handText(prompt)}${HAND_JSON}`), o), value = handJson(text); if (!value) throw { code: "invalid_json" }; return value; };
+drAsk.limits = async () => ({});
+
+/* ---- Signing in and out ---- */
+async function drSignIn(button) { button.disabled = true; try { location.href = (await drOne("sign-in")).go; } catch (error) { button.disabled = false; toast(why(error)); } }
+async function drSignOut(button) { button.disabled = true; try { const { sure } = await drOne("sign-out"); dr1.models = null; drKept(DR_SEEN, ""); await drLook(); aiSheet(); toast(sure ? t("You are signed out of ChatGPT here.") : t("The sign-in is deleted here. Please also remove My day in ChatGPT, under Settings.")); } catch (error) { button.disabled = false; toast(why(error)); } }
+const drUsage = () => { const a = el("a", "button link", t("Manage usage")); a.href = DR_USAGE; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+/* How it stands, with the one thing to do. */
+function drCard() {
+  const box = el("section", "dr-card"), row = el("div", "row"), s = dr1.state; box.id = "dr-card"; if (!s) { box.append(el("h3", "", t("ChatGPT answers directly")), el("p", "", t("The small program of My day isn't running, so questions are copied over for now. Start My day again on this computer."))); return box; }
+  box.append(el("h3", "", s.allowed ? t("You're using your ChatGPT plan") : t("ChatGPT answers directly"))); if (s.wrong) { const p = el("p", "lead-wrong", t(s.wrong.text)); p.setAttribute("role", "alert"); box.append(p); }
+  if (!s.allowed) { const go = leadButton(t("Continue with ChatGPT"), () => drSignIn(go), "main"); go.id = "dr-in"; row.append(go); if (s.signed) { const out = leadButton(t("Sign out"), () => drSignOut(out), "link"); row.append(out); } box.append(el("p", "", t("Sign in once on OpenAI's own page. Then answers come straight into the app, with nothing to copy. My day never sees your password.")), row); return box; }
+  const label = el("label", "share-pick", t("Model")), pick = label.appendChild(el("select")), first = pick.appendChild(el("option", "", t("ChatGPT's first choice"))), fill = () => { for (const m of dr1.models || []) { const o = pick.appendChild(el("option", "", m.name)); o.value = m.id; } const kept = drKept(DR_MODEL); pick.value = (dr1.models || []).some((m) => m.id === kept) ? kept : ""; }; pick.id = "dr-model"; first.value = ""; pick.onchange = (event) => { event.stopPropagation(); drKept(DR_MODEL, pick.value); toast(t("Kept for this computer")); }; if (dr1.models) fill(); else drOne("models").then((x) => { dr1.models = x.models; if (pick.isConnected) fill(); }, () => {});
+  const out = leadButton(t("Sign out"), () => drSignOut(out), "link"); row.append(drUsage(), out); if (s.program < DR_PROGRAM) { const get = el("div", "row"); get.append(leadButton(t("Get it"), () => leadOpen(t("The small program"), (body) => body.append(drHow())))); box.append(el("p", "", t("There is a newer small program. The app itself is up to date.")), get); } box.append(el("p", "", t("What you ask here goes to OpenAI at once and counts towards your ChatGPT plan. A smaller model uses less of it.")), label, row); return box;
+}
+/* Said once, after the first sign-in. */
+function drHello() { leadOpen(t("You're using your ChatGPT plan"), (body) => { const row = el("div", "row"), ok = leadButton(t("Got it"), () => leadClose(true), "main"); row.append(ok, drUsage()); body.append(el("p", "", t("When you ask ChatGPT something in My day, the question goes to OpenAI at once and the answer comes back here. It counts towards your ChatGPT plan.")), el("p", "", t("A question can hold parts of your notes. For the questions under Ask ChatGPT you see the whole text first. Leave out what your employer keeps secret.")), row); }); drKept(DR_SEEN, "1"); }
+
+/* ---- Where it can be had ---- */
+const DR_START = "python3 /mnt/c/Users/*/Downloads/my-day.py --install";
+function drHow() {
+  const box = el("section", "dr-card"), list = el("ol", "share-steps"), step = (title, text, ...more) => { const li = list.appendChild(el("li")); li.append(el("b", "", title), el("p", "", text), ...more); }, get = el("a", "button", t("Download the program")), row = el("div", "row"), row2 = el("div", "row"), code = el("textarea"); get.href = "my-day.py"; get.download = "my-day.py"; row.append(get);
+  code.value = DR_START; code.readOnly = true; code.rows = 2; code.id = "dr-code"; code.setAttribute("aria-label", t("The line to paste")); row2.append(leadButton(t("Copy"), () => navigator.clipboard.writeText(DR_START).then(() => toast(t("Copied")), () => { code.focus(); code.select(); })));
+  step(t("Get the small program"), t("It opens My day on this computer and keeps your sign-in with ChatGPT here."), row); step(t("Open Ubuntu (WSL) and paste this line"), t("It puts My day on your desktop and opens it."), code, row2); step(t("Bring your notes"), t("Here: More, Settings, About this app, Look at it, Add another device, and copy the code. In the new window: I have a set-up code.")); step(t("Sign in"), t("In the new window: More, Settings, Which AI answers, Continue with ChatGPT.")); box.append(el("h3", "", t("ChatGPT can answer directly on your computer")), el("p", "", t("OpenAI allows this only for apps that run on your own computer. On the phone, questions are still copied.")), list); return box;
+}
+
+/* ---- One of the ready questions ---- */
+const drPlain = (text) => sharePlain(LeadShare.names(leadState()).show(text.replace(/```[\s\S]*$/, "")));
+function drRun(title, talk) {
+  const stop = new AbortController(), began = Date.now(), text = el("p", "share-talk"), note = el("p", "soft"), row = el("div", "row"), again = leadButton(t("Ask once more"), () => drRun(title, talk), "main"), halt = leadButton(t("Stop"), () => { stop.abort(); drBackTo(); }), clock = setInterval(() => { note.textContent = t("{name} is answering, {n} seconds", { name: shareName(), n: Math.round((Date.now() - began) / 1000) }); }, 1000); text.id = "dr-text"; note.id = "dr-note"; note.setAttribute("role", "status"); text.hidden = true; again.hidden = true; note.textContent = t("{name} is reading your question", { name: shareName() }); row.append(again, halt); leadOpen(title, (body) => body.append(text, note, row)); const sheet = lead.sheet; sheet.end = () => { clearInterval(clock); stop.abort(); };
+  return drStream(talk, { signal: stop.signal, onText: (x) => { const now = drPlain(x.text); if (now) { text.hidden = false; text.textContent = now; } } }).then((got) => { if (lead.sheet !== sheet) return; clearInterval(clock); sheet.end = null; dr1.talk = [...talk, { role: "assistant", content: got.text }]; if (!shareRows(got.text)) drSaid(title, got.text); }, (error) => { clearInterval(clock); if (lead.sheet !== sheet || error?.code === "cancelled") return; sheet.end = null; note.className = "lead-wrong"; note.setAttribute("role", "alert"); note.textContent = why(error); again.hidden = false; halt.textContent = t("Back"); if (error?.reason === "usage_limit") row.append(drUsage()); });
+}
+const drBackTo = () => (share1.ask ? shareAsk(share1.ask, share1.id, share1.words) : shareOpen());
+/* An answer without a list of changes. */
+function drSaid(title, answer) { leadOpen(title, (body) => { const row = el("div", "row"); row.append(leadButton(t("Done"), () => leadClose(true), "main"), leadButton(t("Make tasks of it"), () => { leadClose(true); openDump(drPlain(answer).slice(0, 8000), false); }), leadButton(t("Back"), drBackTo, "link")); body.append(el("p", "share-talk", drPlain(answer)), drMore(title), row); }); }
+/* Asking on: the whole talk goes along, since nothing of it is kept over there. */
+function drMore(title) {
+  const box = el("div", "dr-more"), text = el("textarea"), go = leadButton(t("Ask on"), () => { const say = text.value.trim(); if (!say) return text.focus(); const hide = shareSet().names ? (x) => x : LeadShare.names(leadState()).hide; drRun(title, [...dr1.talk, { role: "user", content: `${hide(say)}\n\n(If your suggestions change, give the whole block of changes again, in the same form.)` }]); }); text.id = "dr-words"; text.rows = 2; text.maxLength = 2000; text.placeholder = t("Ask further, or say what should be different"); text.setAttribute("aria-label", text.placeholder); text.oninput = (event) => event.stopPropagation(); go.id = "dr-go"; box.append(text, go); return box;
+}
+const drTitle = () => (share1.ask ? t(LeadShare.ASKS.find((x) => x.id === share1.ask).name) : t("Ask {name}", { name: shareName() })), drTalks = (answer) => drOn() && dr1.talk.at(-1)?.content === answer;
+
+/* ---- When the app opens ---- */
+if (drHere()) {
+  dr1.back = location.search === "?chatgpt"; if (dr1.back) history.replaceState(null, "", location.pathname); document.addEventListener("visibilitychange", () => { if (!document.hidden && !dr1.state) drLook(); });
+  (async () => { await drLook(); for (let n = 0; !loaded && n < 200; n++) await new Promise((go) => setTimeout(go, 50)); if (!loaded) return; if (dr1.back && !drOn()) return aiSheet(); if (drOn() && !$("lead-sheet").open && (dr1.back || (!drKept(DR_SEEN) && Object.keys(leadState()?.items || {}).length))) drHello(); })();
+}
 ;
 /* front.js */
 "use strict";
