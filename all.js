@@ -21,6 +21,7 @@ const WORDS = [
  "1 task",
  "1 task needs a decision",
  "1 thing done",
+ "1 thing is open between you",
  "1 thing slipped",
  "1 thing to save, whenever you like",
  "1 year",
@@ -140,6 +141,7 @@ const WORDS = [
  "A talk about work and next steps",
  "A talk of this length takes me about {a} to {b} minutes.",
  "A talk with one of my people",
+ "A tap on the circle says that it is here.",
  "A task belongs to somebody who isn't in the file: {name}",
  "A task comes back with its subtasks, and with its time if that is still free. It stays here for up to 30 days.",
  "A task for {area}",
@@ -163,7 +165,6 @@ const WORDS = [
  "Above is your slide as it is now. Below is what it would look like.",
  "Accent",
  "Accepted",
- "Action: Send the plan | me | friday\nDecision: We begin with the pilot",
  "Add",
  "Add a big moment",
  "Add a day, a length or a project",
@@ -200,6 +201,8 @@ const WORDS = [
  "Add it under Growth first",
  "Add many at once",
  "Add my figures from a file",
+ "Add somebody",
+ "Add somebody, such as R1",
  "Add something",
  "Add something for {day}",
  "Add something that repeats",
@@ -231,6 +234,7 @@ const WORDS = [
  "Again, with less help",
  "Against the role you want",
  "Agenda",
+ "Agenda to share",
  "Agenda, decisions and tasks",
  "Agree on the pilot",
  "Agree the rules for the pilot",
@@ -332,7 +336,10 @@ const WORDS = [
  "As it is now",
  "As it stands above",
  "As now: {name}",
+ "Ask",
  "Ask Claude",
+ "Ask about: {title}",
+ "Ask again",
  "Ask again about these",
  "Ask again on",
  "Ask again today",
@@ -352,6 +359,7 @@ const WORDS = [
  "Ask {name} about my week",
  "Asked again another day.",
  "Asked my manager",
+ "Asked. The next time is {day}.",
  "Asking for the microphone",
  "Assess again",
  "Assess my skill: {skill}.",
@@ -363,6 +371,7 @@ const WORDS = [
  "At most 200 lines fit at once. The last {n} are left out here; paste them afterwards.",
  "At most 30 lines fit at once.",
  "At most 40 meetings fit into a day.",
+ "At most 60 lines fit at once. The last {n} are left out here; add them afterwards.",
  "At most three priorities",
  "At most three priorities, each with a time and a cue",
  "At most {n} fit at once. Paste them in smaller pieces.",
@@ -528,6 +537,7 @@ const WORDS = [
  "Change how your day and week look",
  "Change it",
  "Change it anyway",
+ "Change it as you like and send it yourself. The app sends nothing.",
  "Change it for me",
  "Change it with one tap",
  "Change my answers",
@@ -629,6 +639,7 @@ const WORDS = [
  "Choose when it begins.",
  "Choose when you will do it",
  "Choose which calendars count",
+ "Choose who is there, and what is open between you stands here.",
  "Choose who takes it.",
  "Choose your story",
  "Choose: {title}",
@@ -736,6 +747,7 @@ const WORDS = [
  "Copy the whole talk again",
  "Copy this code and send it to yourself, for example by email.",
  "Copy this sentence into it and send it. It takes about ten minutes and uses more of your plan's limits than a change here.",
+ "Copy, and note that I asked",
  "Copying isn't allowed here. Hold the link with your finger and choose Copy.",
  "Copying isn't allowed here. Mark the text and copy it yourself.",
  "Copying isn't allowed here. Mark the text and copy it.",
@@ -1093,6 +1105,7 @@ const WORDS = [
  "For example: they invite me to present to their team",
  "For example: too long, make it six slides and add one about the costs",
  "For example: use the second case, make it lighter, or start with what I saw on Monday.",
+ "For example: we agree on a date",
  "For feedback on what you say, open this page in Chrome or Safari and let me listen.",
  "For me",
  "For people who read it alone",
@@ -1150,6 +1163,7 @@ const WORDS = [
  "Get a decision",
  "Get everybody in line",
  "Get ready",
+ "Get ready for a meeting",
  "Get ready for a talk",
  "Get ready for a talk about this",
  "Get ready for this talk",
@@ -1284,6 +1298,7 @@ const WORDS = [
  "Here is your day. Does it fit?",
  "Here is {day}. Does it fit?",
  "Hi {name},",
+ "Hi,",
  "Hide",
  "Hide again",
  "Hide done",
@@ -1311,6 +1326,7 @@ const WORDS = [
  "How good I think it is: {n} of 100",
  "How important is it?",
  "How important?",
+ "How is it going, and do you need anything from me?",
  "How is it going, and is anything in your way?",
  "How is it going?",
  "How it is",
@@ -1342,6 +1358,7 @@ const WORDS = [
  "How should I coach you?",
  "How solid is that?",
  "How solid the result is",
+ "How the lines are read",
  "How this is worked out: {sum}",
  "How this order is made",
  "How to open it in a browser",
@@ -1444,6 +1461,7 @@ const WORDS = [
  "I measured the space, the sums and the sources: {k} faults on {n} slides.",
  "I opened the finished file again and compared it with your slides: {n} slides, all {words} texts, {notes} with notes, {charts} charts with their data sheets, and every link. That isn't a test in PowerPoint itself, so look through it once there.",
  "I opened the finished file again, and it wasn't the same as your slides. So I didn't save it. Try another template file, or take the normal PowerPoint file.",
+ "I owe",
  "I plan the story again for them, from the same facts, and search only for what is missing. This presentation stays as it is.",
  "I plan the story again for them. This presentation stays as it is.",
  "I plan the story, the depth and the look for exactly this.",
@@ -1613,6 +1631,7 @@ const WORDS = [
  "It has to wait",
  "It holds your look, no slides, no notes and nothing about you. The logo is in the example file, if your look has one.",
  "It is",
+ "It is a decision",
  "It is a subtask now: {name}",
  "It is a task of its own now.",
  "It is critical",
@@ -2114,6 +2133,7 @@ const WORDS = [
  "Name of the end",
  "Name of the new project",
  "Name of the organisation, such as your employer",
+ "Name or a short sign",
  "Names of colleagues",
  "Names of meetings are kept in your notes. Leave out customers and anything confidential.",
  "Needed by",
@@ -2122,6 +2142,7 @@ const WORDS = [
  "Neither first nor last: {title}",
  "Network",
  "Never",
+ "Never in a text to share, and never to an AI",
  "New",
  "New ({n})",
  "New York",
@@ -2199,12 +2220,13 @@ const WORDS = [
  "No longer important: {title}",
  "No longer planned, but still in your calendar",
  "No measure is set, so no change can be shown",
+ "No meeting has a page yet. Tap one in your day and choose Get ready.",
+ "No meeting is ahead in the next seven days.",
  "No meeting is ahead. Nothing here is recorded or listened to; you type what matters.",
  "No microphone was found",
  "No milestone is recorded",
  "No more questions.",
  "No names of customers, no confidential figures.",
- "No names of customers, no confidential figures. The same lines again make nothing twice.",
  "No next step yet.",
  "No note to yourself is left on a slide.",
  "No notes",
@@ -2240,6 +2262,7 @@ const WORDS = [
  "Nobody in your team has this name: {name}",
  "Nobody is in your people list yet.",
  "Nobody is in your team list yet.",
+ "Nobody owes you anything. What others agree to in a meeting, or what you hand over, stands here with its day.",
  "Nobody yet",
  "None",
  "None of my pictures was good enough to show. Tell me what should be seen, or use a photo of your own.",
@@ -2283,9 +2306,11 @@ const WORDS = [
  "Not written down yet",
  "Not yet",
  "Note",
+ "Note it",
  "Note it as a task",
  "Note the offer",
  "Note the reason, so that you can find another way.",
+ "Note who owes what",
  "Noted without a time. {why}",
  "Noted.",
  "Noted: {title}",
@@ -2369,6 +2394,8 @@ const WORDS = [
  "Nothing presses here",
  "Nothing public that I can trust. I go on with what you told me.",
  "Nothing to fix: what is planned still fits.",
+ "Nothing to note",
+ "Nothing to note: {title}",
  "Nothing waits, and nobody else has anything.",
  "Nothing was deleted in the last 30 days. When you delete a task, it waits here, so that you can bring it back.",
  "Nothing was planned",
@@ -2438,6 +2465,7 @@ const WORDS = [
  "One line",
  "One line can have 300 characters. Split the long one.",
  "One line each",
+ "One line each, as you would say it. Nothing is sent to anybody.",
  "One line for each result",
  "One line for each thing. They wait in the backlog, so you can let go of them.",
  "One line for each: tasks, dates, what could go wrong, what has to be decided",
@@ -2455,6 +2483,7 @@ const WORDS = [
  "One open point is ticked too.",
  "One page",
  "One page to read",
+ "One person has to do it, or nobody will.",
  "One person's day",
  "One place down",
  "One place up",
@@ -2483,6 +2512,7 @@ const WORDS = [
  "One thought on a slide, and much empty space",
  "One to three results with their next steps",
  "Only a checklist",
+ "Only a note",
  "Only a proposal so far. Untick what you don't want, or change it.",
  "Only a title is needed. If you like: title | owner | due | project.",
  "Only change this slide",
@@ -2490,10 +2520,12 @@ const WORDS = [
  "Only entries that you put in from here are ever changed or taken out.",
  "Only five slides",
  "Only for me",
+ "Only for you",
  "Only for {day}",
  "Only in the PowerPoint file",
  "Only in the example.",
  "Only keep it",
+ "Only note it",
  "Only on {day}, {span}: {title}",
  "Only one thing today",
  "Only personal",
@@ -2529,6 +2561,7 @@ const WORDS = [
  "Open a source before you rely on it. I can be wrong.",
  "Open again",
  "Open again: {title}",
+ "Open between you",
  "Open from before",
  "Open in Google Calendar",
  "Open in Slides",
@@ -2588,6 +2621,7 @@ const WORDS = [
  "Other lists",
  "Other notes",
  "Other tasks wait for it: {list}. Change them first.",
+ "Others",
  "Out loud or by typing",
  "Out of",
  "Out of today",
@@ -2596,6 +2630,7 @@ const WORDS = [
  "Outline put right: {n} headlines.",
  "Outside our company",
  "Over",
+ "Over. What was agreed?",
  "Overdue",
  "Overdue or stuck",
  "Overdue since {day}",
@@ -2632,6 +2667,7 @@ const WORDS = [
  "Paused. Tap the light to go on",
  "Pay on AmbitionBox",
  "People",
+ "People and meetings",
  "People learn from it",
  "People read it alone",
  "People who use it",
@@ -2799,6 +2835,8 @@ const WORDS = [
  "Quick ones",
  "Quiet time",
  "Quote",
+ "R1 sends the figures by Friday\nI book the room tomorrow\nDecision: we begin with the pilot",
+ "R1 sends the figures by Friday\nI send R2 the plan tomorrow",
  "Raise, promotion or offer",
  "Rate them",
  "Rather full",
@@ -2817,6 +2855,7 @@ const WORDS = [
  "Reading your resume",
  "Reading {file}",
  "Reads your meetings from a picture",
+ "Ready",
  "Ready questions with your data, and the answer back as changes to tick",
  "Ready to use",
  "Real cases",
@@ -2842,6 +2881,7 @@ const WORDS = [
  "Remove the file",
  "Remove the last group",
  "Remove the number of {day}",
+ "Remove the point: {title}",
  "Remove: {name}",
  "Removed.",
  "Removed: {name}",
@@ -2915,6 +2955,7 @@ const WORDS = [
  "Save the skill with the button below. It is one .zip file. Leave it packed.",
  "Save this",
  "Save to your notes?",
+ "Save what was agreed",
  "Saved",
  "Saved as you approved it.",
  "Saved as {file}. Now add it to Claude as described above.",
@@ -2953,6 +2994,7 @@ const WORDS = [
  "Say what you want from it",
  "Say when they come back to you.",
  "Say which result you expect.",
+ "Say who does it.",
  "Say who gave the feedback, by role. Otherwise choose \"Done, my own account\".",
  "Say who or what confirms it.",
  "Say who told you.",
@@ -3316,6 +3358,7 @@ const WORDS = [
  "Talk to your coach",
  "Talk with me",
  "Talk with one person",
+ "Talked about: {title}",
  "Talking out loud",
  "Talking out loud needs Claude. {name} has a voice of its own in its app.",
  "Tap Add to Home screen or Install, and confirm.",
@@ -3416,6 +3459,7 @@ const WORDS = [
  "That would be a circle: one of these waits for the other already.",
  "That's all",
  "The Eisenhower matrix: do it, plan it, hand it over or let it go.",
+ "The aim, what to raise and what may come up",
  "The answer couldn't be used. Try again, or sort your words here without it.",
  "The answer couldn't be used. Try once more.",
  "The answer first",
@@ -3712,6 +3756,8 @@ const WORDS = [
  "They know where it stands and take the open decision",
  "They know where it stands and what comes next",
  "They never go into a brief to share, and never to Claude.",
+ "They owe me",
+ "They owe you",
  "They promised",
  "They promised something",
  "They said no",
@@ -3895,6 +3941,7 @@ const WORDS = [
  "Time is up. Take a short break.",
  "Time with my family, phone away",
  "Time zone",
+ "Time, repeat, delete",
  "Time: {n} minutes",
  "Timeline",
  "Timetable: {time}",
@@ -3993,6 +4040,7 @@ const WORDS = [
  "Understood",
  "Unit",
  "Until then the times of {when} count.",
+ "Until when: {title}",
  "Until, if it ends",
  "Unwell",
  "Up to 15 minutes",
@@ -4256,7 +4304,10 @@ const WORDS = [
  "What to call you",
  "What to cover",
  "What to show",
+ "What to talk about",
  "What was agreed",
+ "What was agreed, one line each",
+ "What was agreed?",
  "What was decided?",
  "What was done",
  "What was done, what slipped and why, what next",
@@ -4316,6 +4367,7 @@ const WORDS = [
  "When",
  "When I have had my coffee, I will open the file",
  "When do they come back to you?",
+ "When do you ask again?",
  "When do you check in?",
  "When do you think best?",
  "When do you want to show it?",
@@ -4375,6 +4427,7 @@ const WORDS = [
  "Which experience is still missing?",
  "Which facts or figures do you have?",
  "Which initiative or decision should I own next?",
+ "Which meeting?",
  "Which one do you mean?",
  "Which one should rest, so that {area} can begin? Its habit is remembered.",
  "Which problem it solves, and for whom",
@@ -4404,6 +4457,8 @@ const WORDS = [
  "Who decides on your next step, and do they know your goal?",
  "Who decides what, and when you check in",
  "Who decides, by role",
+ "Who does it: {title}",
+ "Who does it?",
  "Who does what, until when, and when do we look again?",
  "Who exactly will listen?",
  "Who gave the feedback, by role, not name",
@@ -4413,6 +4468,8 @@ const WORDS = [
  "Who it is about",
  "Who looks after it",
  "Who or what shows it, by role",
+ "Who owes what?",
+ "Who owes you what, what you owe, and the next meetings",
  "Who promised what",
  "Who promised what?",
  "Who said it",
@@ -4489,6 +4546,7 @@ const WORDS = [
  "Would whoever gave the number confirm it?",
  "Write a task in the box below. A title is enough; everything else can come later.",
  "Write anything. It is saved by itself and stays private.",
+ "Write at least one line.",
  "Write down a result",
  "Write down how it was settled.",
  "Write down in one line what will be there when it is done.",
@@ -4500,6 +4558,7 @@ const WORDS = [
  "Write down what was agreed",
  "Write down what was decided.",
  "Write in a few words what it is about. You get milestones, tasks and risks to look at, and from then on you see here how it stands.",
+ "Write it as you would say it, one line each: who, what, and until when.",
  "Write it for me",
  "Write it my way",
  "Write my prompt",
@@ -4563,6 +4622,9 @@ const WORDS = [
  "You haven't answered the invitation yet.",
  "You moved it in your calendar",
  "You named no milestone, so these are the usual ones. Change them or take them out.",
+ "You owe",
+ "You owe nobody anything. A line such as \"I send R1 the plan by Friday\" brings it here and into your tasks.",
+ "You owe them",
  "You say it with one tap: a lot, useful or a little. A project passes it on to its tasks, and a meeting to all of the same name. A flag, a goal and a critical risk count as well.",
  "You say the rest",
  "You see each line before it is saved.",
@@ -4727,11 +4789,14 @@ const WORDS = [
  "a meeting",
  "a milestone waits for it: {name}",
  "a month",
+ "a short look at what is open between us:",
  "a short one",
  "a short question about: {title}.",
+ "a short question about: {title}{day}.",
  "about {time}",
  "after {what}",
  "after: {what}",
+ "agreed for {day}",
  "agreed with your leader",
  "all day",
  "all subtasks are done",
@@ -4742,6 +4807,7 @@ const WORDS = [
  "as it is",
  "ask again",
  "ask again {day}",
+ "ask today",
  "assessed {date}",
  "back on {day}",
  "before: {list}",
@@ -4794,6 +4860,7 @@ const WORDS = [
  "figure on the slide, nothing else",
  "finished {day}",
  "first planned for {day}",
+ "for {name}",
  "for {name}, which matters",
  "for {who}",
  "free",
@@ -4841,8 +4908,10 @@ const WORDS = [
  "just now",
  "kept for your goals",
  "late",
+ "late since {day}",
  "latest advice",
  "leave",
+ "left over from {day}",
  "let go {when}",
  "let it go",
  "longer",
@@ -4875,6 +4944,7 @@ const WORDS = [
  "no",
  "no change",
  "no date",
+ "no day agreed",
  "no end date",
  "no priority or date is known",
  "no reason noted",
@@ -4882,6 +4952,7 @@ const WORDS = [
  "no room on {day}",
  "no source yet",
  "no time yet",
+ "no yes so far",
  "nobody knows how much time they have",
  "nobody: not in your words and not in what I found",
  "none",
@@ -4987,6 +5058,8 @@ const WORDS = [
  "the sources",
  "their time was noted long ago",
  "they asked twice",
+ "they said no",
+ "they say it's done, have a look",
  "this month's record",
  "this week's record",
  "time not known",
@@ -5004,6 +5077,7 @@ const WORDS = [
  "tomorrow",
  "too full",
  "training plan",
+ "until",
  "until {time}",
  "up to 2 h",
  "up to 30 min",
@@ -5081,6 +5155,7 @@ const WORDS = [
  "{list} make room.",
  "{list}. Keep it as it is.",
  "{m} min {s} s",
+ "{name} (new)",
  "{name} ({n} points open)",
  "{name} ({n} steps)",
  "{name} ({n})",
@@ -5134,6 +5209,7 @@ const WORDS = [
  "{n} hours",
  "{n} hours ago",
  "{n} in focus, {m} resting",
+ "{n} kept with the meeting.",
  "{n} kinds of task got another length, as you said",
  "{n} left",
  "{n} less",
@@ -5157,6 +5233,9 @@ const WORDS = [
  "{n} more to decide",
  "{n} more wait or are with others",
  "{n} more, {p}%",
+ "{n} noted for others.",
+ "{n} noted for you, {m} for others.",
+ "{n} noted for you.",
  "{n} notes are gone on this device. Nothing was changed on the other one.",
  "{n} of 1 task",
  "{n} of 5",
@@ -5241,12 +5320,14 @@ const WORDS = [
  "{n} tasks were planned for earlier and are still open.",
  "{n} tasks without a length",
  "{n} tasks: {time} each.",
+ "{n} things are open between you",
  "{n} things done",
  "{n} things slipped",
  "{n} things to save, whenever you like",
  "{n} things wait in the backlog.",
  "{n} times are in your calendar, each with a reminder.",
  "{n} times in the next days",
+ "{n} to ask today",
  "{n} to do",
  "{n} too much this week",
  "{n} were here already and stay as they are.",
@@ -5405,7 +5486,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "a0b0dcde21";
+const BUILD = "6f7d9daf1a";
 ;
 /* schema.js */
 "use strict";
@@ -15848,6 +15929,8 @@ const Lead = (() => {
   const ITEM = {
     title: (d, x) => texts(x, 300, "title", true), notes: (d, x) => texts(x, 8000, "notes"), next: (d, x) => texts(x, 500, "next"), project: (d, x) => linkIn(d, "projects", x, "project"), goal: (d, x) => linkIn(d, "goals", x, "goal"), milestone: (d, x) => texts(x, 80, "milestone"), prio: (d, x) => (x === null || x === undefined || x === "" ? null : [0, 1, 2, 3, 4].includes(Number(x)) ? Number(x) : fail("wrong", w("This choice doesn't exist."), {}, "prio")),
     effort: (d, x) => minutesIn(x), took: (d, x) => minutesIn(x, "took"), left: (d, x) => minutesIn(x, "left"), due: (d, x) => dayIn(x), dueKind: (d, x) => (["agreed", "wished", ""].includes(x || "") ? x || "" : fail("wrong", w("This choice doesn't exist."), {}, "dueKind")), risk: (d, x) => (x === "material" ? "material" : ""), urgent: (d, x) => Boolean(x), urgentWhy: (d, x) => texts(x, 300, "urgentWhy"), deps: (d, x) => [...new Set((Array.isArray(x) ? x : []).map((id) => linkIn(d, "items", id, "deps")).filter(Boolean))].slice(0, 40), wait: (d, x) => texts(x, 500, "wait"), follow: (d, x) => dayIn(x, "follow"), skill: (d, x) => texts(x, 200, "skill"), life: (d, x) => Boolean(x), kind: (d, x) => (["", "task", "meeting", "routine", "request"].includes(x || "") ? x || "" : fail("wrong", w("This choice doesn't exist."), {}, "kind")), result: (d, x) => texts(x, 2000, "result"),
+    /* Whom it is promised to. */
+    to: (d, x) => linkIn(d, "people", x, "to"),
     /* What it brings, as somebody judged it: 1 a little, 2 useful, 3 a lot. Nobody has said: null. */
     worth: (d, x) => (x === null || x === undefined || x === "" ? null : [1, 2, 3].includes(Number(x)) ? Number(x) : fail("wrong", w("This choice doesn't exist."), {}, "worth")),
   };
@@ -15884,7 +15967,7 @@ const Lead = (() => {
   function onRound(state, each, x) { const day = String(weekday(x)); if (each === "day" || each === "month") return true; if (each === "work") return working(state, x); if (each[0] === "d") return each.slice(1).includes(day); if (each[0] === "n") return each[2] === day && (each[1] === "5" ? plus(x, 7).slice(0, 7) !== x.slice(0, 7) : nthOf(x) === Number(each[1])); return each[1] === day && oddWeek(x) === (each[0] === "o"); }
   const roundFirst = (state, each, x) => { if (!EACH.test(each || "")) return x; for (let i = 0; i < 70; i++) if (onRound(state, each, plus(x, i))) return plus(x, i); return x; };
   /* What somebody wrote into, or took tasks from, is never deleted on the way. */
-  function roundDrop(d, x) { if (x.notes || x.private || Object.values(d.state.items).some((y) => live(y) && y.from?.kind === "meeting" && y.from.id === x.id)) d.edit("meetings", x.id, { round: "", each: "" }); else d.put("meetings", x.id, null); }
+  function roundDrop(d, x) { if (x.notes || x.private || x.points?.length || Object.values(d.state.items).some((y) => live(y) && y.from?.kind === "meeting" && y.from.id === x.id)) d.edit("meetings", x.id, { round: "", each: "" }); else d.put("meetings", x.id, null); }
   /* Once there are many, what is long over, with nothing written into it, makes room. A month keeps them, because its date goes by the first one. */
   function roundOld(d, round) { if (Object.keys(d.state.meetings).length > ROUND.many) for (const x of roundOf(d.state, round).slice(0, -1)) if (x.each && x.each !== "month" && x.date < plus(d.today, -ROUND.past)) { const kept = x.notes || x.private || Object.values(d.state.items).some((y) => live(y) && y.from?.id === x.id); if (!kept) d.put("meetings", x.id, null); } }
   /* What the next ones look like: as most of the last five do, so that one that was moved by itself is no pattern. */
@@ -15908,7 +15991,9 @@ const Lead = (() => {
   const RISK = { title: (d, x) => texts(x, 300, "title", true), type: (d, x) => pick(x, { risk: 1, issue: 1, decision: 1 }, "type"), grave: (d, x) => Boolean(x), about: (d, x) => texts(x, 3000, "about"), options: (d, x) => texts(x, 3000, "options"), advice: (d, x) => texts(x, 2000, "advice"), act: (d, x) => texts(x, 2000, "act"), decided: (d, x) => texts(x, 2000, "decided"), who: (d, x) => texts(x, 120, "who"), due: (d, x) => dayIn(x), project: (d, x) => linkIn(d, "projects", x, "project"), item: (d, x) => linkIn(d, "items", x, "item"), owner: (d, x) => ownerIn(d, x), source: (d, x) => texts(x, 300, "source") };
   const EVIDENCE = { what: (d, x) => texts(x, 3000, "what", true), date: (d, x) => dayIn(x, "date"), ability: (d, x) => (x ? pick(x, ABILITIES, "ability") : ""), state: (d, x) => pick(x, PROOF, "state"), basis: (d, x) => pick(x, BASIS, "basis"), part: (d, x) => pick(x, { me: 1, team: 1, both: 1 }, "part"), result: (d, x) => texts(x, 2000, "result"), source: (d, x) => texts(x, 300, "source"), feedback: (d, x) => texts(x, 2000, "feedback"), project: (d, x) => linkIn(d, "projects", x, "project"), goal: (d, x) => linkIn(d, "goals", x, "goal"), item: (d, x) => linkIn(d, "items", x, "item"), person: (d, x) => (x ? ownerIn(d, x) : ""), share: (d, x) => Boolean(x) };
   const proofOk = (x) => { if (x.state === "confirmed" && !x.source) fail("source", w("Say who or what confirms it."), {}, "source"); return x; };
-  const MEETING = { title: (d, x) => texts(x, 200, "title", true), date: (d, x) => dayIn(x, "date") || fail("empty", w("Choose a day."), {}, "date"), from: (d, x) => (x === "" || x === null || x === undefined ? null : clockMin(x)), mins: (d, x) => minutesIn(x, "mins"), purpose: (d, x) => texts(x, 1000, "purpose"), people: (d, x) => [...new Set((Array.isArray(x) ? x : []).map((id) => linkIn(d, "people", id, "people")).filter(Boolean))], project: (d, x) => linkIn(d, "projects", x, "project"), notes: (d, x) => texts(x, 20000, "notes"), private: (d, x) => texts(x, 6000, "private"), goalFor: (d, x) => texts(x, 500, "goalFor"), life: (d, x) => Boolean(x), done: (d, x) => Boolean(x) };
+  const MEETING = { title: (d, x) => texts(x, 200, "title", true), date: (d, x) => dayIn(x, "date") || fail("empty", w("Choose a day."), {}, "date"), from: (d, x) => (x === "" || x === null || x === undefined ? null : clockMin(x)), mins: (d, x) => minutesIn(x, "mins"), purpose: (d, x) => texts(x, 1000, "purpose"), people: (d, x) => [...new Set((Array.isArray(x) ? x : []).map((id) => linkIn(d, "people", id, "people")).filter(Boolean))], project: (d, x) => linkIn(d, "projects", x, "project"), notes: (d, x) => texts(x, 20000, "notes"), private: (d, x) => texts(x, 6000, "private"), goalFor: (d, x) => texts(x, 500, "goalFor"), life: (d, x) => Boolean(x), done: (d, x) => Boolean(x),
+    /* told: the person said who is there, so nobody is taken over from the meeting before. points: what to talk about. */
+    told: (d, x) => Boolean(x), points: (d, x) => (Array.isArray(x) ? x : []).slice(0, 40).map((y) => ({ text: texts(y.text, 300, "points", true), ...(y.done && { done: true }) })) };
   const make = (d, kind, table, given, base, tag) => { const id = d.mint(tag); d.put(kind, id, { ...base, at: d.ctx.now, ...patchOf(d, table, given) }); return id; };
   const treeOf = (state, id) => { const x = state.items[id]; return { title: x.title, notes: x.notes || "", effort: x.effort ?? null, prio: x.prio ?? null, list: (x.list || []).map(({ text, free }) => ({ text, ...(free && { free }) })) }; };
 
@@ -15925,7 +16010,7 @@ const Lead = (() => {
     remove(d, { kind = "items", id, parts = false }) {
       if (!["items", "projects", "people", "goals", "risks", "meetings", "evidence", "series", "templates", "briefs"].includes(kind)) fail("wrong", w("This can't be deleted.")); d.get(kind, id); const used = (list, say) => { if (list.length) fail("used", say, { list: list.map((y) => y.title || y.name || y.what).slice(0, 5).join(", ") }); };
       if (kind === "items") { const kids = kidsOf(d.state, id); if (kids.length && !parts) used(kids, w("It has subtasks: {list}. Delete them too, or move them first.")); const all = [id, ...kids.map((y) => y.id)]; used(all.flatMap((x) => index(d.state).usedBy[x] || []).filter((y) => !all.includes(y.id)), w("Other tasks wait for it: {list}. Change them first.")); used([...Object.values(d.state.risks), ...Object.values(d.state.evidence)].filter((y) => live(y) && all.includes(y.item)), w("Something is linked to it: {list}. Remove the link first.")); all.reverse().forEach((x) => { d.put("items", x, null); if (d.state.snooze[x]) d.put("snooze", x, null); }); for (const [day, list] of Object.entries(d.state.pins)) if (list.some((x) => all.includes(x))) d.put("pins", day, list.filter((x) => !all.includes(x))); return id; }
-      if (kind === "projects") used([...Object.values(d.state.items), ...Object.values(d.state.risks), ...Object.values(d.state.evidence), ...Object.values(d.state.meetings), ...Object.values(d.state.series)].filter((y) => live(y) && y.project === id), w("Something belongs to it: {list}. Move or delete that first.")); if (kind === "people") used([...Object.values(d.state.items).filter((y) => live(y) && y.owner === id), ...Object.values(d.state.risks).filter((y) => y.owner === id), ...Object.values(d.state.evidence).filter((y) => y.person === id), ...Object.values(d.state.projects).filter((y) => y.owner === id), ...Object.values(d.state.meetings).filter((y) => (y.people || []).includes(id))], w("Something belongs to them: {list}. Give it to somebody else first."));
+      if (kind === "projects") used([...Object.values(d.state.items), ...Object.values(d.state.risks), ...Object.values(d.state.evidence), ...Object.values(d.state.meetings), ...Object.values(d.state.series)].filter((y) => live(y) && y.project === id), w("Something belongs to it: {list}. Move or delete that first.")); if (kind === "people") used([...Object.values(d.state.items).filter((y) => live(y) && y.owner === id), ...Object.values(d.state.risks).filter((y) => y.owner === id), ...Object.values(d.state.evidence).filter((y) => y.person === id), ...Object.values(d.state.projects).filter((y) => y.owner === id), ...Object.values(d.state.meetings).filter((y) => (y.people || []).includes(id))], w("Something belongs to them: {list}. Give it to somebody else first.")); if (kind === "people") Object.values(d.state.items).filter((y) => y?.to === id).forEach((y) => d.edit("items", y.id, { to: "" }));
       if (kind === "goals") used([...Object.values(d.state.items), ...Object.values(d.state.projects), ...Object.values(d.state.evidence), ...Object.values(d.state.series)].filter((y) => live(y) && y.goal === id).concat(Object.values(d.state.goals).filter((y) => y.parent === id)), w("Something serves it: {list}. Change that first.")); if (kind === "meetings") used(Object.values(d.state.items).filter((y) => live(y) && y.from?.kind === "meeting" && y.from.id === id), w("Tasks came from it: {list}. They would lose their source.")); if (kind === "series") used(Object.values(d.state.items).filter((y) => y.series === id), w("There are tasks from it: {list}. Stop it instead.")); d.put(kind, id, null); return id;
     },
     /* A checklist on any task. */
@@ -15998,8 +16083,15 @@ const Lead = (() => {
     editRound(d, { id, set }) { const m = d.get("meetings", id), { date: _, done: __, ...patch } = patchOf(d, MEETING, set); roundOf(d.state, m.round).filter((x) => x.date >= m.date).forEach((x) => d.edit("meetings", x.id, patch)); return id; },
     /* This one and those after it go. What was noted before stays. */
     endRound(d, { id }) { const m = d.get("meetings", id); roundOf(d.state, m.round).filter((x) => x.date >= m.date).forEach((x) => roundDrop(d, x)); roundOf(d.state, m.round).forEach((x) => d.edit("meetings", x.id, { each: "" })); return id; },
+    /* Somebody said yes to it face to face: that is an agreement and not only an offer. Somebody new gets a line in the list of people. mine: whom I promised it to. */
+    promise(d, { name, toName, said = "", ...x }, extra) {
+      const known = (text) => Object.values(d.state.people).find((p) => live(p) && words(p.name) === words(text))?.id || OPS.addPerson(d, { name: text }); if (name) x.owner = known(name); if (toName) x.to = known(toName); const id = addItem(d, { ...x, state: x.state || "inbox" }, extra), one = d.get("items", id);
+      if (!isMine(one)) d.edit("items", id, { give: { ...one.give, status: "accepted", by: d.state.people[one.owner].name, source: texts(said, 200, "said"), history: [{ at: d.ctx.now, who: one.owner, what: "accepted", by: d.actor }] } }); return id;
+    },
+    /* I asked about these. The next day to ask is noted with each. */
+    asked(d, { ids = [], next }) { const day = dayIn(next, "next") || fail("empty", w("Choose a day."), {}, "next"); if (day <= d.today) fail("wrong", w("Choose a later day."), {}, "next"); ids.slice(0, 100).forEach((id) => { const x = d.get("items", id); if (!isOpen(x)) return; if (isMine(x)) d.edit("items", id, { follow: day, asks: (x.asks || 0) + 1 }); else OPS.checkIn(d, { id, next: day }); }); return ids.length; },
     /* The actions of a meeting become tasks that remember where they come from. The same line again makes nothing new. */
-    fromMeeting(d, { id, actions = [], decisions = [] }) { const m = d.get("meetings", id); let made = 0, known = 0; if (actions.length > 200 || decisions.length > 60) fail("full", w("That is too much at once. At most {n} lines fit; take the rest in a second step."), { n: actions.length > 200 ? 200 : 60 }); actions.forEach((a) => { const key = a.key || hash(words(a.title)); if (Object.values(d.state.items).some((y) => live(y) && y.from?.kind === "meeting" && y.from.id === id && y.from.key === key)) return void known++; const { key: _, line, ...rest } = a; addItem(d, { project: m.project, ...rest, state: "inbox" }, { extra: { from: { kind: "meeting", id, key, ...(line && { line: texts(line, 400, "line") }) } } }); made++; }); decisions.forEach(({ decided, ...x }) => { const title = texts(x.title, 300, "title", true); if (Object.values(d.state.risks).some((y) => live(y) && y.meeting === id && words(y.title) === words(title))) return void known++; const r = OPS.addRisk(d, { type: "decision", project: m.project, ...x, title }); d.edit("risks", r, { meeting: id, ...(decided && { state: "closed", decided: texts(decided, 2000, "decided"), closedDay: m.date }) }); made++; }); if (known) d.said.push([w("{n} were here already and stay as they are."), { n: known }]); return made; },
+    fromMeeting(d, { id, actions = [], decisions = [], notes = [] }) { const m = d.get("meetings", id); let made = 0, known = 0; if (actions.length > 200 || decisions.length > 60) fail("full", w("That is too much at once. At most {n} lines fit; take the rest in a second step."), { n: actions.length > 200 ? 200 : 60 }); actions.forEach((a) => { const key = a.key || hash(words(a.title)); if (Object.values(d.state.items).some((y) => live(y) && y.from?.kind === "meeting" && y.from.id === id && y.from.key === key)) return void known++; const { key: _, line, ...rest } = a, more = { extra: { from: { kind: "meeting", id, key, ...(line && { line: texts(line, 400, "line") }) } } }, all = { project: m.project, ...(m.life && { life: true }), ...rest }; if (rest.agreed) { delete all.agreed; const got = d.get("items", OPS.promise(d, { ...all, said: m.title }, more)), who = isMine(got) ? got.to : got.owner, now = d.get("meetings", id).people || []; if (who && !now.includes(who)) d.edit("meetings", id, { people: [...now, who] }); } else addItem(d, { ...all, state: "inbox" }, more); made++; }); if (notes.length) { const was = m.notes ? m.notes.split("\n") : [], fresh = notes.map((x) => String(x).trim()).filter((x) => x && !was.includes(x)); if (fresh.length) d.edit("meetings", id, { notes: texts([...was, ...fresh].join("\n"), 20000, "notes") }); } decisions.forEach(({ decided, ...x }) => { const title = texts(x.title, 300, "title", true); if (Object.values(d.state.risks).some((y) => live(y) && y.meeting === id && words(y.title) === words(title))) return void known++; const r = OPS.addRisk(d, { type: "decision", project: m.project, ...x, title }); d.edit("risks", r, { meeting: id, ...(decided && { state: "closed", decided: texts(decided, 2000, "decided"), closedDay: m.date }) }); made++; }); if (known) d.said.push([w("{n} were here already and stay as they are."), { n: known }]); return made; },
     addSeries(d, { title, every, anchor, weekend, end, effort, project, goal, prio, list, on, nth, from, mins, life }) { const id = d.mint("u"); d.put("series", id, { title: texts(title, 300, "title", true), every: pick(every, CADENCE, "every"), anchor: dayIn(anchor, "anchor") || fail("empty", w("Choose a day."), {}, "anchor"), weekend: pick(weekend || d.state.settings.weekend, WEEKEND, "weekend"), end: dayIn(end, "end"), effort: minutesIn(effort), project: linkIn(d, "projects", project, "project"), goal: linkIn(d, "goals", goal, "goal"), prio: ITEM.prio(d, prio), list: (Array.isArray(list) ? list : []).map((x) => ({ text: texts(x.text || x, 300, "list", true) })), ...(every === "days" && { on: daysIn(on) }), ...(nthIn(nth) && { nth }), ...timeOf(from, mins), ...(life && { life: true }), latest: "", paused: false, at: d.ctx.now }); runSeries(d, id); return id; },
     /* Only what comes later follows the new rule. The run that stands there already stays as it is. */
     editSeries(d, { id, set }) { const old = d.get("series", id), next = {}; for (const [k, v] of Object.entries(set)) next[k] = k === "title" ? texts(v, 300, "title", true) : k === "every" ? pick(v, CADENCE, k) : k === "weekend" ? pick(v, WEEKEND, k) : k === "anchor" ? dayIn(v, k) || fail("empty", w("Choose a day."), {}, k) : k === "end" ? dayIn(v, k) : k === "effort" ? minutesIn(v) : k === "on" ? daysIn(v) : k === "nth" ? nthIn(v) : k === "from" ? timeOf(v).from ?? null : k === "mins" ? minutesIn(v) : k === "life" ? Boolean(v) : k === "paused" ? Boolean(v) : fail("unknown", w("This field doesn't exist: {name}"), { name: k }, k); d.edit("series", id, next); if (old.paused && next.paused === false) runSeries(d, id); return id; },
@@ -16263,7 +16355,7 @@ const LeadBrief = (() => {
   /* The workspace as others may see it. Only fields on these lists exist in it: a new private field is private until somebody adds it here. */
   function open(state, { person = "" } = {}) {
     const items = mapped(state.items, (x) => (Lead.live(x) ? { ...pick(x, ["id", "rev", "title", "state", "parent", "project", "goal", "milestone", "prio", "effort", "left", "due", "owner", "risk", "urgent", "deps", "at", "doneAt", "doneDay", "result", "series", "from"]), wait: x.wait || "", list: (x.list || []).map((c) => pick(c, ["id", "text", "done", "free"])), sessions: [], ...(x.give && { give: pick(x.give, ["status", "level", "outcome", "check", "at"]) }) } : null)), mine = (x) => !person || !x.person || x.person === "me" || x.person === person;
-    return { ...Lead.fresh(), rev: state.rev, settings: state.settings, items, people: mapped(state.people, (x) => pick(x, ["id", "rev", "name", "role", "wants"])), goals: mapped(state.goals, (x) => pick(x, ["id", "rev", "title", "ability", "measure", "base", "aim", "source", "state", "from", "to"])), projects: mapped(state.projects, (x) => ({ ...pick(x, ["id", "rev", "name", "outcome", "goal", "owner", "start", "end", "state", "expected", "observed", "milestones", "link", "who", "show"]), ...(x.measures && { measures: x.measures.map((m) => ({ ...pick(m, ["id", "name", "unit", "base", "from", "aim", "by", "source"]), readings: m.readings.map((r) => pick(r, ["day", "value"])) })) }) })), risks: mapped(state.risks, (x) => (Lead.live(x) ? pick(x, ["id", "rev", "title", "type", "grave", "state", "options", "advice", "act", "decided", "who", "due", "project", "item", "owner", "closedDay", "at", "meeting"]) : null)), meetings: mapped(state.meetings, (x) => pick(x, ["id", "rev", "title", "date", "purpose", "people", "project"])), evidence: mapped(state.evidence, (x) => (x.share && mine(x) ? pick(x, ["id", "rev", "what", "date", "ability", "state", "basis", "part", "result", "source", "feedback", "project", "goal", "item", "person"]) : null)) };
+    return { ...Lead.fresh(), rev: state.rev, settings: state.settings, items, people: mapped(state.people, (x) => pick(x, ["id", "rev", "name", "role", "wants"])), goals: mapped(state.goals, (x) => pick(x, ["id", "rev", "title", "ability", "measure", "base", "aim", "source", "state", "from", "to"])), projects: mapped(state.projects, (x) => ({ ...pick(x, ["id", "rev", "name", "outcome", "goal", "owner", "start", "end", "state", "expected", "observed", "milestones", "link", "who", "show"]), ...(x.measures && { measures: x.measures.map((m) => ({ ...pick(m, ["id", "name", "unit", "base", "from", "aim", "by", "source"]), readings: m.readings.map((r) => pick(r, ["day", "value"])) })) }) })), risks: mapped(state.risks, (x) => (Lead.live(x) ? pick(x, ["id", "rev", "title", "type", "grave", "state", "options", "advice", "act", "decided", "who", "due", "project", "item", "owner", "closedDay", "at", "meeting"]) : null)), meetings: mapped(state.meetings, (x) => pick(x, ["id", "rev", "title", "date", "purpose", "people", "project", "round", "points", "told"])), evidence: mapped(state.evidence, (x) => (x.share && mine(x) ? pick(x, ["id", "rev", "what", "date", "ability", "state", "basis", "part", "result", "source", "feedback", "project", "goal", "item", "person"]) : null)) };
   }
   const within = (day, p) => Boolean(day) && day >= p.from && day <= p.to, dayIn = (state, at) => (at ? Lead.local(at, state.settings.zone).day : "");
   /* kind, for whom (me or share), which day of the period, and who or what it is about. */
@@ -16296,7 +16388,7 @@ const LeadBrief = (() => {
       part(w("What it was for"), [x.outcome && line(x.outcome, "projects", x), x.who && line(t("For {who}", { who: x.who }), "projects", x)], w("The result it should bring isn't recorded")); part(w("Before and after"), seen.map((m) => measureLine(m, x)), ms.length ? w("Nothing has been measured since the beginning") : w("No measure is set, so no change can be shown")); part(w("What was done"), [...finished.slice(0, 20).map((y) => line([y.title, y.result].filter(Boolean).join(": "), "items", y)), ...stones.filter((m) => m.done).map(stoneLine)], w("No finished task is recorded")); part(w("What shows it"), [...real.map(proofLine), x.observed && line(x.observed, "projects", x, "unknown")]);
       part(w("Expected, not seen yet"), [...ms.filter((m) => !m.readings.length).map((m) => measureLine(m, x)), x.expected && line(x.expected, "projects", x, "expected"), ...all.filter((y) => !real.includes(y)).map(proofLine)]); part(w("What comes next"), leaf.sort((a, b) => (Lead.dueOf(s, a) || "9999").localeCompare(Lead.dueOf(s, b) || "9999")).slice(0, 5).map(task)); if (!share) part(w("Ask yourself before you show it"), [seen.length && line(t("Did anything else change at the same time that explains a part of it?")), seen.length && line(t("Would whoever gave the number confirm it?")), line(t("What does the reader have to decide or support now?"))]); if (!real.length) gaps.push(w("No voice of anybody else confirms it yet"));
     }
-    if (kind === "meeting") { const m = s.meetings[meeting]; if (!Lead.live(m)) Lead.fail("gone", w("This doesn't exist any more."), {}, "meeting"); const same = Object.values(s.meetings).filter((x) => x.id !== m.id && x.date <= m.date && Lead.words(x.title) === Lead.words(m.title)).sort((a, b) => b.date.localeCompare(a.date)), linked = Object.values(s.items).filter((x) => Lead.isOpen(x) && ((x.from?.kind === "meeting" && [m, ...same].some((y) => y.id === x.from.id)) || (m.project && x.project === m.project && Lead.isLeaf(s, x) && Lead.dueOf(s, x) && Lead.dueOf(s, x) <= Lead.plus(m.date, 7)) || ((m.people || []).includes(x.owner) && Lead.isLeaf(s, x)))); part(w("What it is for"), m.purpose ? [line(m.purpose, "meetings", m)] : [], w("What the meeting is for isn't recorded")); part(w("Decisions needed"), Object.values(s.risks).filter((x) => x.type === "decision" && x.state !== "closed" && (x.project === m.project || [m, ...same].some((y) => y.id === x.meeting))).map(wantLine)); part(w("Open from before"), linked.map(task)); part(w("Risks"), Object.values(s.risks).filter((x) => x.state !== "closed" && x.type !== "decision" && m.project && x.project === m.project).map(riskLine)); part(w("At the end"), [line(t("Who does what, until when, and when do we look again?"))]); }
+    if (kind === "meeting") { const m = s.meetings[meeting]; if (!Lead.live(m)) Lead.fail("gone", w("This doesn't exist any more."), {}, "meeting"); const same = Object.values(s.meetings).filter((x) => x.id !== m.id && x.date <= m.date && Lead.words(x.title) === Lead.words(m.title)).sort((a, b) => b.date.localeCompare(a.date)), linked = Object.values(s.items).filter((x) => Lead.isOpen(x) && ((x.from?.kind === "meeting" && [m, ...same].some((y) => y.id === x.from.id)) || (m.project && x.project === m.project && Lead.isLeaf(s, x) && Lead.dueOf(s, x) && Lead.dueOf(s, x) <= Lead.plus(m.date, 7)) || ((m.people || []).includes(x.owner) && Lead.isLeaf(s, x)))); part(w("What it is for"), m.purpose ? [line(m.purpose, "meetings", m)] : [], w("What the meeting is for isn't recorded")); const talk = [m, ...same].flatMap((x) => (x.points || []).filter((y) => !y.done).map((y) => y.text)).filter((x, i, all) => all.findIndex((y) => Lead.words(y) === Lead.words(x)) === i); if (talk.length) part(w("What to talk about"), talk.map((x) => line(x))); part(w("Decisions needed"), Object.values(s.risks).filter((x) => x.type === "decision" && x.state !== "closed" && (x.project === m.project || [m, ...same].some((y) => y.id === x.meeting))).map(wantLine)); part(w("Open from before"), linked.map(task)); part(w("Risks"), Object.values(s.risks).filter((x) => x.state !== "closed" && x.type !== "decision" && m.project && x.project === m.project).map(riskLine)); part(w("At the end"), [line(t("Who does what, until when, and when do we look again?"))]); }
     const when = p.from === p.to ? dayText(p.from) : kind === "quarter" ? p.name : `${dayText(p.from)} - ${dayText(p.to)}`, title = kind === "person" ? `${who(person)}, ${when}` : kind === "project" ? s.projects[project].name : kind === "value" ? t("What it brought: {name}", { name: s.projects[project].name }) : kind === "meeting" ? `${s.meetings[meeting].title}, ${dayText(s.meetings[meeting].date)}` : `${t(KIND[kind])}, ${when}`; return { kind, title, audience: share ? "share" : "me", ...(person && { person }), ...(project && { project }), ...(meeting && { meeting }), period: p, parts, gaps, sources, rev: full.rev };
   }
   /* Which records behind a brief have changed since. The brief itself stays as it was. */
@@ -16478,6 +16570,82 @@ const LeadFirst = (() => {
   return { GROUPS, AHEAD, order, rate, rated, nameOf };
 })();
 if (typeof module === "object") module.exports = LeadFirst;
+;
+/* lead-meet.js */
+"use strict";
+/* Meetings and people, without a screen: who owes whom what and when to ask again, what is open between the people of a meeting, and plain sentences that become agreements.
+   A sentence is only read where its form is clear. Who does it and until when stand beside each line, so a person sees and changes it before anything is saved. */
+const LeadMeet = (() => {
+  const { live, isOpen, isLeaf, isMine, dueOf, plus, gap, words, hash, todayOf, weekday, monday, local } = Lead, WEEK = 7, BACK = 10;
+
+  /* ---- Who owes what ---- */
+  /* The day to ask: the one that was agreed, or the day it is due, or a week after it was handed over. */
+  function askOn(state, x) { const due = dueOf(state, x), day = (at) => (at ? plus(local(at, state.settings.zone).day, WEEK) : ""); return isMine(x) ? x.follow || due || day(x.at) : x.give?.check || due || day(x.give?.at || x.at); }
+  const asks = (x) => (isMine(x) ? x.asks || 0 : (x.give?.history || []).filter((h) => h.what === "check").length);
+  /* What others owe: handed over, agreed in a meeting, or something of my own that waits for somebody. fits: which tasks may be seen. */
+  function waits(state, ctx, fits = () => true) {
+    const today = todayOf(state, ctx), by = new Map(); for (const x of Object.values(state.items)) {
+      if (!isOpen(x) || !isLeaf(state, x) || (isMine(x) && x.state !== "waiting") || !fits(x)) continue; const who = isMine(x) ? "" : x.owner, due = dueOf(state, x), ask = askOn(state, x), status = isMine(x) ? "" : x.give?.status || "", row = { item: x, id: x.id, who, due, ask, status, asks: asks(x), late: Boolean(due) && due < today, now: ["reported", "declined"].includes(status) || (Boolean(ask) && ask <= today) };
+      if (!by.has(who)) by.set(who, []); by.get(who).push(row);
+    }
+    const groups = [...by].map(([who, rows]) => ({ who, name: state.people[who]?.name || "", rows: rows.sort((a, b) => Number(b.now) - Number(a.now) || (a.due || a.ask || "9999").localeCompare(b.due || b.ask || "9999") || a.id.localeCompare(b.id)) })); groups.forEach((g) => { g.now = g.rows.filter((r) => r.now).length; });
+    return groups.sort((a, b) => Number(!a.who) - Number(!b.who) || Number(b.now > 0) - Number(a.now > 0) || a.name.localeCompare(b.name));
+  }
+  /* What I promised somebody. */
+  function owes(state, ctx, fits = () => true) { const today = todayOf(state, ctx); return Object.values(state.items).filter((x) => isOpen(x) && isLeaf(state, x) && isMine(x) && x.to && live(state.people[x.to]) && fits(x)).map((x) => { const due = dueOf(state, x); return { item: x, id: x.id, who: x.to, due, late: Boolean(due) && due < today }; }).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999") || a.id.localeCompare(b.id)); }
+
+  /* ---- One meeting ---- */
+  /* The ones before it: of the same round, or with the same name. The last one stands first. */
+  const before = (state, m) => Object.values(state.meetings).filter((x) => live(x) && x.id !== m.id && x.date < m.date && ((m.round && x.round === m.round) || words(x.title) === words(m.title))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, BACK);
+  /* Somebody whose name stands in the title. */
+  const named = (state, text) => { const all = ` ${words(text)} `; return Object.values(state.people).filter((p) => live(p) && all.includes(` ${words(p.name)} `)).map((p) => p.id); };
+  /* Who is there: what was said, or else the people of the last one, or a name in the title. */
+  function whoIs(state, m) { const now = (m.people || []).filter((id) => live(state.people[id])); if (now.length || m.told) return now; const last = before(state, m).find((x) => (x.people || []).some((id) => live(state.people[id]))); return last ? last.people.filter((id) => live(state.people[id])) : named(state, m.title); }
+  /* What to talk about: its own points, and what nobody came to the last times. Those are ticked where they were written. */
+  const points = (state, m) => { const seen = new Set((m.points || []).map((x) => words(x.text))), out = (m.points || []).map((x, i) => ({ meeting: m.id, i, text: x.text, done: Boolean(x.done) })); for (const old of before(state, m)) (old.points || []).forEach((x, i) => { if (x.done || seen.has(words(x.text))) return; seen.add(words(x.text)); out.push({ meeting: old.id, i, text: x.text, done: false, from: old.date }); }); return out; };
+  /* What is open between us: theirs, mine, and the decisions that are missing. */
+  function between(state, ctx, m, fits = () => true) {
+    const who = whoIs(state, m), old = new Set(before(state, m).map((x) => x.id)), theirs = waits(state, ctx, fits).flatMap((g) => g.rows).filter((r) => who.includes(r.who) || old.has(r.item.from?.id)), had = new Set(theirs.map((r) => r.id)), today = todayOf(state, ctx);
+    const mine = Object.values(state.items).filter((x) => isOpen(x) && isLeaf(state, x) && isMine(x) && !had.has(x.id) && fits(x) && (who.includes(x.to) || (x.from?.kind === "meeting" && old.has(x.from.id)))).map((x) => ({ item: x, id: x.id, who: x.to || "", due: dueOf(state, x), late: Boolean(dueOf(state, x)) && dueOf(state, x) < today })).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
+    return { who, theirs, mine, decisions: Object.values(state.risks).filter((x) => live(x) && x.type === "decision" && x.state !== "closed" && (x.meeting === m.id || old.has(x.meeting) || (m.project && x.project === m.project))) };
+  }
+  const from = (state, id) => ({ items: Object.values(state.items).filter((x) => live(x) && x.from?.kind === "meeting" && x.from.id === id), decisions: Object.values(state.risks).filter((x) => live(x) && x.meeting === id) });
+  /* Is it finished with: something was noted, or somebody said that there is nothing to note. */
+  const noted = (state, m) => { const got = from(state, m.id); return Boolean(m.done || m.notes || got.items.length || got.decisions.length); }, ready = (m) => Boolean(m.purpose || m.points?.length);
+
+  /* ---- Plain sentences ---- */
+  const VERBS = "send share prepare check review write call book fix finish update give ask bring confirm create make do draft deliver decide test build plan set get take talk tell speak organise organize arrange collect compare complete provide present add close clean clarify investigate look contact inform invite schedule sign submit approve follow run start lead own move order pay read report sort support try estimate explain measure document publish help find show email mail message discuss agree define list raise track escalate align cancel change remove install train hire meet join watch translate count calculate analyse analyze summarise summarize design release deploy migrate verify validate propose suggest circulate forward upload download record note chase remind return reply respond".split(" ");
+  const NOT = new Set("we they he she it the a an this that there these those all everybody everyone nobody somebody someone anybody team need want try remember please how what where when why who action todo note next reply talk send speak write access link time have got ready must should also then and but or if so today tomorrow".split(" "));
+  const BASE = new Map(VERBS.flatMap((v) => [[v === "do" ? "does" : /(?:s|x|sh|ch|o)$/.test(v) ? `${v}es` : /[^aeiou]y$/.test(v) ? `${v.slice(0, -1)}ies` : `${v}s`, v]])), verb = (x) => VERBS.includes(String(x).toLowerCase()), big = (x) => x.charAt(0).toUpperCase() + x.slice(1), safe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /* "sends the plan" and "to send the plan" are one task: "Send the plan". */
+  const plain = (x) => { const [first, ...rest] = x.trim().split(/\s+/), base = BASE.get(first.toLowerCase()); return big([base || first, ...rest].join(" ")); };
+  const DAYS = "today|tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun", MONTHS = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?", END = "(?:the )?end of (?:the |this )?(?:week|month)|next (?:mon|tues|wednes|thurs|fri|satur|sun)day|next week|this week";
+  const WHEN = `${DAYS}|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/.]\\d{1,2}[/.]\\d{4}|in \\d{1,2} (?:day|week)s?|\\d{1,2}(?:st|nd|rd|th)? (?:of )?(?:${MONTHS})(?: \\d{4})?|(?:${MONTHS}) \\d{1,2}(?:st|nd|rd|th)?(?: \\d{4})?|${END}`, DUE = [new RegExp(`(^|\\s)(?:by|until|till|before|due:?|on|for)\\s+(${WHEN})(?=[\\s.,;!)]|$)`, "i"), new RegExp(`(^|[\\s,])()(${WHEN})[\\s.!]*$`, "i")];
+  function dayOf(text, today) {
+    const x = text.toLowerCase().replace(/^the /, "").replace(/ of (?=[a-z])/, (all) => (/^end/.test(text.toLowerCase().replace(/^the /, "")) ? all : " ")), work = (d) => { while ([0, 6].includes(weekday(d))) d = plus(d, -1); return d; }; if (/^end of .*week$|^this week$/.test(x)) { const d = plus(monday(today), 4); return d < today ? today : d; } if (/^end of .*month$/.test(x)) { const [y, m] = today.split("-").map(Number), d = work(plus(`${m === 12 ? y + 1 : y}-${String((m % 12) + 1).padStart(2, "0")}-01`, -1)); return d < today ? today : d; }
+    if (x === "next week") return plus(monday(today), 11); const n = x.match(/^next (\w+)$/); if (n) return plus(monday(today), 7 + ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].indexOf(n[1].slice(0, 3))); return LeadText.readDay(x, today);
+  }
+  /* One line. as: "task", "decision" or "note". who: "me", an id, or "" with name (somebody who isn't in the list yet) or with ask (nobody can tell who). */
+  function line(raw, state, ctx, { people = [], meeting = true } = {}) {
+    const today = todayOf(state, ctx), all = Object.values(state.people).filter(live).sort((a, b) => b.name.length - a.name.length), box = /^\s*(?:[-*•]\s*)?\[[ xX]?\]/.test(raw); let x = raw.trim().replace(/^\s*(?:[-*•–]|\d{1,2}[.)])\s+/, "").replace(/^\[[ xX]?\]\s*/, "").trim(), sure = box; const out = { line: raw.trim(), key: hash(words(x)), as: "task", title: "", who: "me", name: "", to: "", due: "", asks: [] };
+    const action = x.match(/^(?:action|task|to ?do|next step)(?: item)?\s*[:–-]\s*(.+)$/i); if (action) { x = action[1]; sure = true; }
+    if (x.includes("|")) { const r = LeadText.one(x, state, ctx), odd = r.asks.find((y) => y.field === "owner"); return { ...out, title: big(r.item.title || ""), who: odd ? "" : r.item.owner || "me", name: odd?.fill?.name || "", due: r.item.due || "", ...(r.item.project && { project: r.item.project }), asks: r.asks.filter((y) => y.field === "due") }; }
+    if (meeting) { const need = x.match(/^decision needed\s*[:–-]\s*(.+)$/i); if (need) return { ...out, as: "decision", title: big(need[1]), open: true }; const said = x.match(/^(?:decision|decided|agreed)\s*[:–-]\s*(.+)$/i) || x.match(/^we (?:have )?(?:decided|agreed)(?: that| to| on)?\s+(.+)$/i); if (said) return { ...out, as: "decision", title: big(said[1]) }; const note = x.match(/^(?:note|fyi|info)\s*[:–-]\s*(.+)$/i); if (note) return { ...out, as: "note", title: big(note[1]) }; }
+    for (const find of DUE) { const m = x.match(find); if (!m) continue; const text = m[3] || m[2], day = dayOf(text, today); if (day) { out.due = day; sure = true; x = x.replace(m[0], find === DUE[0] ? m[1] : "").replace(/\s+/g, " ").trim(); } else if (day === null) out.asks.push({ field: "due", say: w("This day can be read in more than one way: {name}"), fill: { name: text } }); break; }
+    x = x.replace(/[\s,;.]+$/, ""); const who = (id, name, rest) => { out.who = id; out.name = name; x = rest; sure = true; }, mine = x.match(/^(?:i(?:'|’)ll|i will|i(?:'|’)m going to|i am going to|i have to|i need to|i must|me\s*[:–-]|me to|i)\s+(.+)$/i);
+    if (mine) who("me", "", mine[1]); else {
+      const one = all.map((p) => [p, x.match(new RegExp(`^${safe(p.name)}(\\s*[:–,-]\\s*|\\s+(?:to|will|is going to|has to|needs to|should|must|is to)\\s+|\\s+)(.+)$`, "i"))]).find(([, m]) => m && (m[1].trim() || BASE.has(m[2].split(/\s/)[0].toLowerCase()))); if (one) who(one[0].id, "", one[1][2]);
+      else { const m = x.match(/^([\p{Lu}][\p{L}\p{N}.'’-]*(?:\s[\p{Lu}][\p{L}\p{N}.'’-]*)?)(\s*:\s*|\s+(?:to|will|needs to|has to|is going to|should|must)\s+|\s+)(.+)$/u), next = m?.[3].split(/\s/)[0].toLowerCase(), first = m?.[1].split(/\s/)[0].toLowerCase(); if (m && !NOT.has(first) && !(m[2].trim() === "to" && verb(first)) && (m[2].trim() ? verb(next) || BASE.has(next) : BASE.has(next) && !verb(first))) who("", m[1], m[3]);
+        else { const us = x.match(/^(?:we|the team|team|everybody|everyone|somebody|someone|they)(?:(?:'|’)ll)?\s+(?:(?:to|will|need to|have to|should|must)\s+)?(.+)$/i); if (us && (verb(us[1].split(/\s/)[0]) || BASE.has(us[1].split(/\s/)[0].toLowerCase()))) { who("", "", us[1]); out.ask = true; } } }
+    }
+    x = plain(x || raw); if (out.who === "me") { const rest = ` ${words(x)} `, said = all.find((p) => rest.includes(` ${words(p.name)} `)); out.to = said?.id || (people.length === 1 ? people[0] : ""); } out.title = x.slice(0, 300); if (meeting && !sure && !verb(x.split(/\s/)[0])) { out.as = "note"; } return out;
+  }
+  const MOST = 60;
+  /* The same line twice counts once. */
+  function read(text, state, ctx, more) { const seen = new Set(), all = String(text || "").split(/\r?\n/).filter((x) => x.trim() && !/^[\s|:–-]+$/.test(x) && !/^\s*\|?\s*(?:title|task|action)s?\s*\|\s*owner/i.test(x)); return Object.assign(all.slice(0, MOST).map((x) => line(x.slice(0, 1000), state, ctx, more)).filter((r) => r.title && !seen.has(r.key) && seen.add(r.key)), { over: Math.max(0, all.length - MOST) }); }
+  return { askOn, waits, owes, before, whoIs, named, points, between, from, noted, ready, line, read, dayOf };
+})();
+if (typeof module === "object") module.exports = LeadMeet;
 ;
 /* lead-store.js */
 "use strict";
@@ -16699,6 +16867,7 @@ const LeadShare = (() => {
     { id: "split", name: w("Break a task into steps"), about: w("Small steps with a length each"), needs: ["task"], pick: "task", ask: "Break this task into three to seven steps in the order they are done. Each begins with a verb, ends with something one can see, and takes at most 90 minutes. Say which step is the hardest and how to begin it in the first ten minutes." },
     { id: "hand", name: w("What can I hand over?"), about: w("Who could take what, and how to brief them"), needs: ["tasks", "people"], ask: "Which of my tasks should somebody else do? Match them to the people by skills and free time, and say so where neither is known. For the best two or three write a short brief: the result, how both see that it is good, what they decide alone, and when we look at it together. It is a proposal; nobody has agreed yet." },
     { id: "talk", name: w("Prepare a one-to-one"), about: w("What went well, what is stuck, what to ask"), needs: ["person"], pick: "person", ask: "Prepare my one-to-one with this person. What went well and deserves a clear thank you? What is stuck, and is it something I should clear away? Give me five open questions, the most important first, and one sentence for the hardest point. Judge the work, never the person." },
+    { id: "meet", name: w("Get ready for a meeting"), about: w("The aim, what to raise and what may come up"), needs: ["meeting"], pick: "meeting", ask: "Help me get ready for this meeting in one minute. First say in one sentence what should be different when it ends. Then give me the three points to raise, the most important first, the two hardest questions I may get with a short honest answer, and what should be agreed at the end, each with who and by when. If a message would do instead of the meeting, say so." },
     { id: "review", name: w("Review my week"), about: w("What was done, what slipped and why, what next"), needs: ["past", "tasks"], ask: "Review my week. What was finished and what did it bring? What slipped, and is there a pattern in it? Then name one thing to stop, one to keep and one to try next week, and the three tasks to begin with." },
     { id: "write", name: w("Write it for me"), about: w("A message, an agenda or a short update"), needs: ["task"], pick: "task", words: true, ask: "Write a short text for this task. First ask me who reads it and what they should do afterwards, unless I have said so. Plain words, the request in the first sentence, at most 120 words." },
     { id: "own", name: w("Ask my own question"), about: w("With your tasks and your week beside it"), needs: ["tasks", "week"], words: true, ask: "" },
@@ -16751,6 +16920,7 @@ ${FORM}`;
     if (needs.includes("project") && s.projects[id]) { const p = s.projects[id], h = LeadProject.health(s, p, ctx), work = LeadProject.workOf(s, id).filter(okay); part("The project", [`- ${tag("projects", p)}${title(p)} [${[LeadProject.STAND[h.on], p.start && `began ${p.start}`, p.end && `ends ${p.end}`, titles && p.outcome && `result: ${clean(p.outcome, 300)}`].filter(Boolean).join(", ")}]`]); part("Milestones", (p.milestones || []).map((x, i) => `- ${titles ? clean(x.name) : `milestone ${i + 1}`}: ${x.done ? "reached" : x.due ? `due ${x.due}` : "no day"}`)); part("Its open tasks", work.filter(isOpen).slice(0, TASKS).map((x) => row(x)), "- none"); part("Done lately", work.filter((x) => x.state === "done").slice(-8).map((x) => `- ${titles ? clean(x.title) : "a task"}`)); part("Decisions and risks", [...LeadProject.decisions(s, p), ...LeadProject.risksOf(s, p)].map((x) => `- ${x.type}${titles ? `: ${clean(x.title)}` : ""}${x.due ? `, needed ${x.due}` : ""}${x.grave ? ", critical" : ""}`)); }
     if (needs.includes("task") && s.items[id]) { const x = s.items[id]; part("The task", [row(x), ...(titles ? (x.list || []).slice(0, 20).map((c) => `  - point: ${clean(c.text)}${c.done ? " (done)" : ""}`) : [])]); part("Its steps so far", kidsOf(s, id).filter((y) => y.state !== "cancelled").map((y) => row(y, y.state === "done" ? "done" : ""))); }
     if (needs.includes("person") && s.people[id]) { const p = s.people[id], all = Object.values(s.items).filter((x) => live(x) && x.owner === id && okay(x)); part("The person", [`- ${who(id)}${p.skills?.length ? `, skills: ${p.skills.map((x) => clean(x, 60)).join(", ")}` : ""}`]); part("What they work on", all.filter(isOpen).slice(0, 30).map((x) => row(x)), "- nothing is noted"); part("What they finished in the last 30 days", all.filter((x) => x.state === "done" && x.doneDay >= plus(today, -30)).slice(-15).map((x) => `- ${titles ? clean(x.title) : "a task"} (${x.doneDay})`)); }
+    if (needs.includes("meeting") && s.meetings[id]) { const x = s.meetings[id], open = LeadMeet.between(s, ctx, x, okay); part("The meeting", [`- ${x.date}${Number.isInteger(x.from) ? ` ${at(x.from)}` : ""}${x.mins ? `, ${x.mins} min` : ""}${title(x)}`, ...(titles && x.purpose ? [`- aim: ${clean(x.purpose, 300)}`] : []), `- who is there: ${open.who.map(who).join(", ") || "not noted"}`]); if (titles) part("What I want to talk about", LeadMeet.points(s, x).filter((y) => !y.done).map((y) => `- ${clean(y.text)}`), "- nothing yet"); part("What they owe me", open.theirs.map((r) => row(r.item)), "- nothing"); part("What I owe them", open.mine.map((r) => row(r.item)), "- nothing"); part("Decisions that are missing", open.decisions.map((r) => `- ${titles ? clean(r.title) : "a decision"}${r.due ? `, needed ${r.due}` : ""}`)); }
     if (needs.includes("tasks")) { const all = Object.values(s.items).filter((x) => isOpen(x) && !kidsOf(s, x.id).some(isOpen) && okay(x)), place = new Map(Lead.ranked(s, ctx).map((x, i) => [x.item.id, i])), list = all.sort((a, b) => (place.get(a.id) ?? 1e6) - (place.get(b.id) ?? 1e6)); part("Open tasks, in the order I see them", list.slice(0, TASKS).map((x) => row(x)), "- none"); if (list.length > TASKS) lines.push(`(${list.length - TASKS} more tasks are left out.)`, ""); }
     if (needs.includes("projects")) part("Projects", Object.values(s.projects).filter((p) => live(p) && p.state === "active").slice(0, 20).map((p) => { const h = LeadProject.health(s, p, ctx), next = LeadProject.nextStone(p); return `- ${tag("projects", p)}${title(p)} [${[LeadProject.STAND[h.on], next?.due && `next milestone ${next.due}`, p.end && `ends ${p.end}`, p.worth && `worth ${p.worth}`].filter(Boolean).join(", ")}]`; }));
     if (needs.includes("goals") && titles) part("My goals", Object.values(s.goals).filter((x) => live(x) && x.state === "open").slice(0, 10).map((x) => `- ${clean(x.title)}`));
@@ -17182,7 +17352,8 @@ const leadEvening = () => readyEvening(); // the end of the day (ready.js)
 const WORK_TABS = [["open", w("Tasks")], ["people", w("People")], ["projects", w("Projects")], ["risks", w("Decisions and risks")], ["meetings", w("Meetings")], ["series", w("Repeats")], ["time", w("My time")]];
 const WORK_SHOW = { all: w("Open"), inbox: w("New, not sorted yet"), stuck: w("Waiting or blocked"), given: w("With others"), done: w("Completed"), off: w("Cancelled") }, WORK_WHEN = { "": w("Any time"), late: w("Overdue"), day: w("Today"), week: w("This week"), month: w("This month"), quarter: w("This quarter"), none: w("No date") };
 function drawWork() {
-  const s = leadState(), box = $("work-body"), home = lead.tab === "backlog", value = lead.tab === "value", projects = lead.tab === "projects", first = lead.tab === "first"; $("work-first").hidden = !first; $("work-back").hidden = !home; $("work-value").hidden = !value; $("work-projects").hidden = !projects; $("work-tabs").hidden = box.hidden = home || value || projects || first; if (first) { $("work-name").textContent = t("Priorities"); $("work-filters").hidden = true; return drawFirst(); /* first.js */ } if (projects) { $("work-name").textContent = t("Projects"); $("work-filters").hidden = true; return drawProjects(); /* project.js */ } if (value) { $("work-name").textContent = t("Value plans"); $("work-filters").hidden = true; return drawValue(); } if (home) { $("work-name").textContent = t("Backlog"); $("work-filters").hidden = true; return drawDeskHome(); } $("work-name").textContent = t(WORK_TABS.find(([id]) => id === lead.tab)[1]); leadKeep($("work-tabs"), () => WORK_TABS.map(([id, name]) => { const b = leadButton(t(name), () => { if (id === "projects") return planTab(id); lead.tab = id; lead.most = 40; drawWork(); }); b.setAttribute("aria-pressed", String(lead.tab === id)); b.dataset.keep = id; return b; })); $("work-filters").hidden = lead.tab !== "open"; $("work-filters").classList.remove("is-empty"); if (lead.tab === "open") return drawTasks(s, box); if (lead.tab === "people") return drawTeam(box); if (lead.tab === "risks") return drawRisks(s, box); if (lead.tab === "meetings") return drawMeetings(s, box); if (lead.tab === "time") return drawTime(s, leadCtx(), box); return drawSeries(s, box);
+  ppCount(); // how many to ask today, on the tab People (people.js)
+  const s = leadState(), box = $("work-body"), home = lead.tab === "backlog", value = lead.tab === "value", projects = lead.tab === "projects", first = lead.tab === "first", people = lead.tab === "with"; $("work-first").hidden = !first; $("work-with").hidden = !people; $("work-back").hidden = !home; $("work-value").hidden = !value; $("work-projects").hidden = !projects; $("work-tabs").hidden = box.hidden = home || value || projects || first || people; if (people) { $("work-name").textContent = t("People"); $("work-filters").hidden = true; return drawPeople(); /* people.js */ } if (first) { $("work-name").textContent = t("Priorities"); $("work-filters").hidden = true; return drawFirst(); /* first.js */ } if (projects) { $("work-name").textContent = t("Projects"); $("work-filters").hidden = true; return drawProjects(); /* project.js */ } if (value) { $("work-name").textContent = t("Value plans"); $("work-filters").hidden = true; return drawValue(); } if (home) { $("work-name").textContent = t("Backlog"); $("work-filters").hidden = true; return drawDeskHome(); } $("work-name").textContent = t(WORK_TABS.find(([id]) => id === lead.tab)[1]); leadKeep($("work-tabs"), () => WORK_TABS.map(([id, name]) => { const b = leadButton(t(name), () => { if (id === "projects") return planTab(id); lead.tab = id; lead.most = 40; drawWork(); }); b.setAttribute("aria-pressed", String(lead.tab === id)); b.dataset.keep = id; return b; })); $("work-filters").hidden = lead.tab !== "open"; $("work-filters").classList.remove("is-empty"); if (lead.tab === "open") return drawTasks(s, box); if (lead.tab === "people") return drawTeam(box); if (lead.tab === "risks") return drawRisks(s, box); if (lead.tab === "meetings") return drawMeetings(s, box); if (lead.tab === "time") return drawTime(s, leadCtx(), box); return drawSeries(s, box);
 }
 function workHas(s, x) {
   const find = Lead.words(lead.find), today = leadToday(), due = Lead.dueOf(s, x), span = ["day", "week", "month", "quarter"].includes(lead.when) ? Lead.period(lead.when, today, s.settings.fyStart) : null, of = lead.show || "all"; const state = of === "done" ? x.state === "done" : of === "off" ? x.state === "cancelled" : Lead.isOpen(x) && (of === "all" || (of === "inbox" && x.state === "inbox") || (of === "stuck" && (["waiting", "blocked"].includes(x.state) || Lead.waitsFor(s, x).length)) || (of === "given" && !Lead.isMine(x)));
@@ -17276,11 +17447,8 @@ function leadRisk(id, more = {}) {
 function drawMeetings(s, box) { leadKeep(box, () => { const all = Object.values(s.meetings).filter(Lead.live).sort((a, b) => b.date.localeCompare(a.date)), today = leadToday(), row = el("div", "row"); row.append(leadButton(t("Add a meeting"), () => leadMeeting(), "main")); const make = (list) => { const ul = el("ul", "work-list"); list.forEach((x) => { const li = ul.appendChild(el("li")), b = li.appendChild(leadButton(x.title, () => leadMeeting(x.id), "focus-name")); b.dataset.keep = `m${x.id}`; li.append(el("p", "soft", [leadDay(x.date), s.projects[x.project]?.name, t("tasks from it: {n}", { n: Object.values(s.items).filter((y) => y.from?.id === x.id).length })].filter(Boolean).join(" · "))); }); return ul; }, soon = all.filter((x) => x.date >= today).reverse(), past = all.filter((x) => x.date < today); return [row, soon.length ? make(soon) : el("p", "soft", t("No meeting is ahead. Nothing here is recorded or listened to; you type what matters.")), past.length && el("h2", "", t("Past")), past.length && make(past.slice(0, 60))]; }); }
 /* more: what is known of a new one. from: the box its words stood in, which is emptied when it is saved. */
 function leadMeeting(id, more = {}, from = null) {
-  const s = leadState(), x = id ? s.meetings[id] : { date: leadToday(), people: [], ...more }, sent = from?.value, expect = id ? { [`meetings/${id}`]: x.rev } : undefined; if (!x) return; const edit = () => leadForm([["title", t("Meeting"), "text"], ["date", t("Day"), "day"], ["from", t("From"), "time"], ["mins", t("Minutes"), "mins"], ["purpose", t("What should come out of it?"), "text"], ["project", t("Project"), "pick", { options: leadProjects() }], ["people", t("Who is there"), "many", { options: leadPeople().slice(1) }], t("More"), ["notes", t("Notes"), "long", { rows: 6 }], ["private", t("Notes only for you"), "long"]], { ...x, from: Number.isInteger(x.from) ? Lead.clockText(x.from) : "" }, { go: t("Save"), run: async (v, key, changed) => { const got = await leadDo(id ? { op: "editMeeting", id, set: changed } : { op: "addMeeting", ...v }, { key, expect, said: t("Saved.") }); if (from) leadTook(from, sent); if (!id && got.results) setTimeout(() => leadMeeting(got.results[0])); } });
-  leadOpen(id ? `${x.title}, ${leadDay(x.date)}${Number.isInteger(x.from) ? ` ${Lead.clockText(x.from)}` : ""}` : t("Add a meeting"), (body) => { if (!id) return void body.append(edit()); if (x.purpose) body.append(el("p", "", x.purpose)); const row = body.appendChild(el("div", "row")); row.append(leadButton(t("Agenda"), () => leadBrief({ kind: "meeting", meeting: id, date: x.date }), "main"), leadButton(t("Rehearse for it"), () => leadPractise({ meeting: id })), ...(sample && !lead.demo && x.date >= leadToday() ? [leadButton(t("Get ready for this talk"), () => meetingMoment(x))] : []));
-    const sec = body.appendChild(el("section")); sec.append(el("h3", "", t("What was agreed"))); sec.append(leadForm([["text", t("One line each"), "long", { rows: 5, hint: t("Action: Send the plan | me | friday\nDecision: We begin with the pilot") }]], {}, { go: t("Look at the lines"), second: sample && leadButton(t("Let Claude sort my notes"), () => { const words = $("lf-text").value.trim(); lead.sheet.dirty = false; leadAsk({ kind: "meeting", meeting: id, words }); }), note: t("No names of customers, no confidential figures. The same lines again make nothing twice."), run: async ({ text }) => { if (!text.trim()) throw { say: w("Something is missing here."), field: "text" }; lead.sheet.dirty = false; leadRows(text, { meeting: id }); } }));
-    const its = Object.values(s.items).filter((y) => Lead.live(y) && y.from?.kind === "meeting" && y.from.id === id), ds = Object.values(s.risks).filter((y) => y.meeting === id); if (its.length || ds.length) { const all = body.appendChild(el("section")); all.append(el("h3", "", t("From this meeting"))); const ul = all.appendChild(el("ul", "work-list")); ds.forEach((r) => ul.append(riskRow(r))); its.forEach((y) => ul.append(workRow(s, y, new Set()))); }
-    const fold = body.appendChild(el("details", "lead-more")); fold.append(el("summary", "", t("Change")), edit(), leadButton(t("Delete"), async (b) => { if (await leadTry(b, { op: "remove", kind: "meetings", id }, { said: t("Deleted: {title}", { title: x.title }) })) leadClose(true); }, "link")); });
+  if (id) return mtSheet(id); /* meet.js */ const now = { date: leadToday(), people: [], ...more }, sent = from?.value;
+  leadOpen(t("Add a meeting"), (body) => body.append(leadForm([["title", t("Meeting"), "text"], ["date", t("Day"), "day"], ["from", t("From"), "time"], ["mins", t("Minutes"), "mins"], ["purpose", t("What should come out of it?"), "text"], ["project", t("Project"), "pick", { options: leadProjects() }], ...(more.notes ? [["notes", t("Notes"), "long", { rows: 5 }]] : [])], { ...now, from: Number.isInteger(now.from) ? Lead.clockText(now.from) : "" }, { go: t("Save"), run: async (v, key) => { const got = await leadDo({ op: "addMeeting", ...v }, { key, said: t("Saved.") }); if (from) leadTook(from, sent); if (got.results) setTimeout(() => leadMeeting(got.results[0])); } })));
 }
 
 /* A meeting that matters becomes a big moment: the coach prepares and rehearses it, and asks afterwards. Only the title, the day and the aim go along. The same meeting isn't made twice. */
@@ -17697,6 +17865,159 @@ function firstHow() {
   });
 }
 ;
+/* meet.js */
+"use strict";
+/* One sheet for a meeting, from before to after: what should come out of it, who is there, what is still open between you, what to talk about, and what was agreed.
+   Before it begins the preparation stands on top, afterwards what was agreed. Everything is open, and everything but the agreements is saved while it is typed.
+   What was agreed is written as people say it, one line each. Below it stands how each line is read (lead-meet.js): who does it, and until when. */
+const MT = { most: 8, look: 200 };
+/* A meeting has begun or is over. Without a time it is over when its day is. */
+const mtBegun = (x) => x.date < leadToday() || (x.date === leadToday() && Number.isInteger(x.from) && x.from <= planClock()), mtOver = (x) => x.date < leadToday() || (x.date === leadToday() && Number.isInteger(x.from) && x.from + (x.mins || 30) <= planClock());
+const mtName = (x) => (mtBegun(x) ? t("What was agreed?") : t("Get ready")), mtFits = (x) => { const way = pgOn() ? dayLook(leadToday()) : "all"; return way === "all" || lookOwn({ kind: "item", one: x }) === (way === "own"); };
+/* A meeting that only takes up time, from a photo or another calendar, gets a page of its own the first time somebody writes something about it. */
+async function mtOpen(x, date, node = null) {
+  if (x.priv) return privStop(); if (x.id) return leadMeeting(x.id); const b = packNew(); if (!x.cal && !ocBusy(b, x, date, () => null)) return null;
+  b.ops.push({ op: "addMeeting", title: planTitle(x.title, 190), date, ...(x.from !== undefined && { from: x.from, mins: x.mins || 30 }), ...((x.life || lookOwn(x)) && { life: true }) }); const got = await leadTry(node, b.ops, { quiet: true, expect: b.expect }); if (!got) return null; const id = got.results?.find((y) => typeof y === "string" && leadState().meetings[y]?.date === date) || Object.values(leadState().meetings).find((y) => Lead.live(y) && y.date === date && y.from === x.from && y.title === planTitle(x.title, 190))?.id; return id ? leadMeeting(id) : null;
+}
+
+/* ---- What was agreed ---- */
+/* The lines and how they are read. More than one place uses it: a meeting, and the page People. people(): who is there. */
+function mtLines({ meeting = true, people = () => [], label, hint }) {
+  const box = el("div", "mt-lines"), text = el("textarea"), list = el("ul", "mt-rows"), over = el("p", "soft"), held = new Map(); let wait = 0; text.id = "lf-text"; text.rows = 4; text.maxLength = 20000; text.placeholder = hint; text.setAttribute("aria-label", label); list.setAttribute("aria-label", t("How the lines are read")); over.hidden = true;
+  const rows = () => { const got = LeadMeet.read(text.value, leadState(), leadCtx(), { meeting, people: people() }), all = got.map((r) => ({ ...r, ...held.get(r.key) })); all.over = got.over; return all; };
+  const draw = () => { const all = rows(); text.rows = Math.min(12, Math.max(4, text.value.split("\n").length + 1)); over.hidden = !all.over; over.textContent = t("At most 60 lines fit at once. The last {n} are left out here; add them afterwards.", { n: all.over }); leadKeep(list, () => all.map(row)); };
+  const hold = (r, set) => { held.set(r.key, { ...held.get(r.key), ...set }); draw(); };
+  const row = (r) => {
+    const li = el("li", `mt-row is-${r.as}`), who = el("select"), day = el("input"), ways = el("div", "mt-ways"), open = Boolean(r.as === "task" && r.ask && !r.name), at = r.as !== "task" ? r.as : r.fresh ? "fresh" : r.name ? "name" : open ? "" : r.who; li.append(el("b", "", r.title), ways); who.dataset.keep = `w${r.key}`; day.dataset.keep = `d${r.key}`; who.setAttribute("aria-label", t("Who does it: {title}", { title: r.title }));
+    for (const [v, name] of [...(open ? [["", t("Who does it?")]] : []), ...leadPeople(), ...(r.name && !r.fresh ? [["name", t("{name} (new)", { name: r.name })]] : []), ["fresh", t("Somebody else")], ...(meeting ? [["decision", t("It is a decision")], ["note", t("Only a note")]] : [])]) { const o = who.appendChild(el("option", "", name)); o.value = v; } who.value = at; li.classList.toggle("is-open", open);
+    who.onchange = (event) => { event.stopPropagation(); const v = who.value; if (["decision", "note"].includes(v)) return hold(r, { as: v }); if (v === "fresh") { hold(r, { as: "task", who: "", name: "", fresh: true, ask: true }); return list.querySelector(`[data-keep="n${r.key}"]`)?.focus(); } hold(r, { as: "task", fresh: false, ask: false, ...(v === "name" ? { who: "" } : { who: v, name: "" }) }); }; ways.append(who);
+    if (r.as === "task" && r.fresh) { const name = el("input"); name.type = "text"; name.maxLength = 60; name.value = r.name; name.placeholder = t("Name or a short sign"); name.dataset.keep = `n${r.key}`; name.setAttribute("aria-label", t("Name or a short sign")); name.oninput = (event) => { event.stopPropagation(); held.set(r.key, { ...held.get(r.key), name: name.value.trim(), ask: !name.value.trim() }); li.classList.toggle("is-open", !name.value.trim()); }; ways.append(name); }
+    if (r.as === "task") { const when = el("label", "mt-when", t("until")); day.type = "date"; day.value = r.due; day.setAttribute("aria-label", t("Until when: {title}", { title: r.title })); day.oninput = (event) => { event.stopPropagation(); held.set(r.key, { ...held.get(r.key), due: day.value }); }; when.append(day); ways.append(when); }
+    if (r.as === "task") { const tells = [open && t("One person has to do it, or nobody will."), ...r.asks.map((x) => t(x.say, x.fill || {}))].filter(Boolean); if (tells.length) li.append(el("small", "", tells.join(" "))); } return li;
+  };
+  text.oninput = () => { if (lead.sheet) lead.sheet.dirty = Boolean(text.value.trim()); clearTimeout(wait); wait = setTimeout(draw, MT.look); }; box.append(text, over, list);
+  return { box, text, draw, rows, async take() {
+    clearTimeout(wait); draw(); const all = rows(); if (!all.length) { text.focus(); throw { say: w("Write at least one line.") }; } const odd = all.find((r) => r.as === "task" && !r.who && !r.name); if (odd) { (list.querySelector(`[data-keep="n${odd.key}"]`) || list.querySelector(`[data-keep="w${odd.key}"]`))?.focus(); throw { say: w("Say who does it.") }; }
+    return { actions: all.filter((r) => r.as === "task").map((r) => ({ title: r.title, ...(r.name ? { name: r.name } : { owner: r.who }), ...(r.who === "me" && r.to && { to: r.to }), ...(r.project && { project: r.project }), due: r.due, key: r.key, line: r.line.slice(0, 400), agreed: true })), decisions: all.filter((r) => r.as === "decision").map((r) => ({ title: r.title, ...(!r.open && { decided: r.title }) })), notes: all.filter((r) => r.as === "note").map((r) => r.title), over: all.over };
+  }, empty() { text.value = ""; held.clear(); draw(); if (lead.sheet) lead.sheet.dirty = false; } };
+}
+const mtSaid = (got) => { const n = got.actions.length, others = got.actions.filter((x) => x.owner !== "me").length, more = got.decisions.length + got.notes.length; return [n && (n === others ? t("{n} noted for others.", { n }) : others ? t("{n} noted for you, {m} for others.", { n: n - others, m: others }) : t("{n} noted for you.", { n })), more && t("{n} kept with the meeting.", { n: more })].filter(Boolean).join(" "); };
+
+/* ---- The sheet ---- */
+function mtSheet(id) {
+  const m = () => leadState().meetings[id]; if (!m()) return; const x = m(), begun = mtBegun(x); leadOpen(planTitle(x.title, 90), (body) => {
+    const part = (name, title, ...nodes) => { const sec = el("section", "mt-part"); sec.id = `mt-${name}`; sec.append(el("h3", "", title), ...nodes); return sec; }, keep = (set, node = null) => leadTry(node, { op: "editMeeting", id, set }, { quiet: true }), fields = [];
+    /* A field that saves itself when it is left, and when the sheet goes. */
+    const field = (name, label, more = {}) => { const box = el(more.rows ? "textarea" : "input"); box.id = `mt-${name}-box`; if (more.rows) box.rows = more.rows; else box.type = "text"; box.maxLength = more.most || 1000; box.value = m()[name] || ""; box.placeholder = more.hint || ""; box.setAttribute("aria-label", label); const save = async () => { const now = m(); if (now && box.value.trim() !== (now[name] || "").trim()) await keep({ [name]: box.value }); }; box.onchange = save; box.oninput = (event) => event.stopPropagation(); fields.push(save); return box; };
+    lead.sheet.end = () => fields.forEach((f) => f());
+    const aim = part("aim", t("What should come out of it?"), field("purpose", t("What should come out of it?"), { hint: t("For example: we agree on a date") }));
+    /* Who is there */
+    const chips = el("div", "row picks mt-who"), add = el("input"), who = () => LeadMeet.whoIs(leadState(), m()); let every = false; add.type = "text"; add.maxLength = 60; add.id = "mt-add-who"; add.placeholder = t("Add somebody, such as R1"); add.setAttribute("aria-label", t("Add somebody")); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", t("Who is there"));
+    const drawWho = () => { const now = who(), all = Object.values(leadState().people).filter(Lead.live).sort((a, b) => Number(now.includes(b.id)) - Number(now.includes(a.id)) || a.name.localeCompare(b.name)), most = every ? all.length : Math.max(MT.most, now.length); leadKeep(chips, () => [...all.slice(0, most).map((p) => { const b = vKept(leadButton(p.name, async (n) => { const is = who(); if (await keep({ people: is.includes(p.id) ? is.filter((y) => y !== p.id) : [...is, p.id], told: true }, n)) both(); }), `mw${p.id}`); b.setAttribute("aria-pressed", String(now.includes(p.id))); return b; }), all.length > most && vKept(leadButton(t("{n} more", { n: all.length - most }), () => { every = true; drawWho(); }, "link"), "mwall")]); };
+    const addWho = async () => { const name = add.value.trim(); if (!name) return; add.value = ""; const had = Object.values(leadState().people).find((p) => Lead.live(p) && Lead.words(p.name) === Lead.words(name)); if (had ? await keep({ people: [...new Set([...who(), had.id])], told: true }) : await mtNew(id, name, who())) both(); else add.value = name; }; add.onkeydown = (event) => { if (event.key !== "Enter" || event.isComposing) return; event.preventDefault(); addWho(); }; add.onchange = addWho; add.oninput = (event) => event.stopPropagation();
+    const there = part("who", t("Who is there"), chips, add);
+    /* What is open between you */
+    const openBox = el("div"), line = (r, says) => { const li = el("li", "todo mt-line"), text = el("div"), tick = leadButton("", async (n) => { await planDone({ kind: "item", id: r.id, key: `item:${r.id}`, title: r.item.title, one: r.item }, n); if (openBox.isConnected) drawOpen(); }, "tick"); tick.setAttribute("aria-label", t("Done: {title}", { title: r.item.title })); tick.dataset.keep = `mo${r.id}`; text.append(leadButton(r.item.title, () => mtItem(r.id, id), "plan-name"), el("small", r.late ? "is-late" : "", planBig(says))); li.append(tick, text); return li; };
+    const until = (r) => (r.due ? (r.late ? t("late since {day}", { day: leadDay(r.due) }) : t("due {day}", { day: leadDay(r.due) })) : t("no day agreed")), drawOpen = () => { const got = LeadMeet.between(leadState(), leadCtx(), m(), mtFits), out = [], ul = (name, rows, make) => { if (!rows.length) return; const l = el("ul", "todos mt-list"); l.setAttribute("aria-label", name); rows.forEach((r) => l.append(make(r))); out.push(el("p", "mt-sub", name), l); }; ul(t("They owe you"), got.theirs, (r) => line(r, [r.who ? leadName(r.who) : r.item.wait, until(r)].filter(Boolean).join(", "))); ul(t("You owe"), got.mine, (r) => line(r, [r.who && leadName(r.who), until(r)].filter(Boolean).join(", "))); ul(t("Decisions needed"), got.decisions, riskRow); if (!out.length) out.push(el("p", "soft", got.who.length ? t("Nothing is open between you.") : t("Choose who is there, and what is open between you stands here."))); openBox.replaceChildren(...out); };
+    const open = part("open", t("Open between you"), openBox);
+    /* What to talk about */
+    const talk = el("ul", "todos mt-list"), point = el("input"); point.type = "text"; point.maxLength = 300; point.id = "mt-point"; point.placeholder = t("Add a point"); point.setAttribute("aria-label", t("Add a point")); talk.setAttribute("aria-label", t("What to talk about"));
+    const put = (mid, change, node = null) => { const all = (leadState().meetings[mid]?.points || []).map((y) => ({ ...y })); return leadTry(node, { op: "editMeeting", id: mid, set: { points: change(all) } }, { quiet: true }); };
+    const drawTalk = () => leadKeep(talk, () => LeadMeet.points(leadState(), m()).map((y) => { const li = el("li", `todo mt-line${y.done ? " is-done" : ""}`), text = el("div"), tick = vKept(leadButton("", async (n) => { if (await put(y.meeting, (all) => all.map((z, i) => (i === y.i ? { ...z, done: !y.done } : z)), n)) drawTalk(); }, "tick"), `mp${y.meeting}${y.i}`), gone = leadButton("×", async (n) => { if (await put(y.meeting, (all) => all.filter((_, i) => i !== y.i), n)) drawTalk(); }, "mt-gone"); tick.setAttribute("aria-label", t("Talked about: {title}", { title: y.text })); tick.setAttribute("aria-pressed", String(y.done)); gone.setAttribute("aria-label", t("Remove the point: {title}", { title: y.text })); text.append(el("span", "", y.text)); if (y.from) text.append(el("small", "", planBig(t("left over from {day}", { day: leadDay(y.from) })))); li.append(tick, text, gone); return li; }));
+    const addPoint = async () => { const text = point.value.trim(); if (!text) return; point.value = ""; if (await put(id, (all) => [...all, { text }])) drawTalk(); else point.value = text; }; point.onkeydown = (event) => { if (event.key !== "Enter" || event.isComposing) return; event.preventDefault(); addPoint(); }; point.onchange = addPoint; point.oninput = (event) => event.stopPropagation();
+    const points = part("points", t("What to talk about"), talk, point);
+    /* What was agreed */
+    const lines = mtLines({ people: who, label: t("What was agreed, one line each"), hint: t("R1 sends the figures by Friday\nI book the room tomorrow\nDecision: we begin with the pilot") }), wrong = el("p", "lead-wrong"), foot = el("div", "row"), here = el("div"), save = leadButton(t("Save what was agreed"), async (n) => { if (n.disabled) return; wrong.hidden = true; let got; try { got = await lines.take(); } catch (e) { wrong.textContent = leadError(e); wrong.hidden = false; return; } n.disabled = true; const now = m(), is = who(); try { await leadDo([...(is.length && !(now.people || []).length ? [{ op: "editMeeting", id, set: { people: is } }] : []), { op: "fromMeeting", id, actions: got.actions, decisions: got.decisions, notes: got.notes }], { said: mtSaid(got) }); lines.empty(); all(); } catch (e) { wrong.textContent = leadError(e); wrong.hidden = false; } finally { n.disabled = false; } }, "main"); wrong.hidden = true; wrong.setAttribute("role", "alert"); save.id = "mt-save"; foot.append(save); if (sample) foot.append(leadButton(t("Let Claude sort my notes"), () => { const words = lines.text.value.trim(); lead.sheet.dirty = false; leadAsk({ kind: "meeting", meeting: id, words }); }, "link"));
+    if (begun && !x.done && !LeadMeet.noted(leadState(), x)) foot.append(leadButton(t("Nothing to note"), async (n) => { if (await keep({ done: true }, n)) { lead.sheet.dirty = false; leadClose(true); } }, "link"));
+    const drawHere = () => { const s = leadState(), got = LeadMeet.from(s, id), out = []; if (got.items.length || got.decisions.length) { const ul = el("ul", "todos mt-list"); ul.setAttribute("aria-label", t("From this meeting")); got.items.forEach((y) => { if (Lead.isOpen(y)) return ul.append(line({ id: y.id, item: y, late: Boolean(Lead.dueOf(s, y)) && Lead.dueOf(s, y) < leadToday() }, [leadName(y.owner), until({ due: Lead.dueOf(s, y), late: Boolean(Lead.dueOf(s, y)) && Lead.dueOf(s, y) < leadToday() })].join(", "))); const li = el("li", "todo mt-line is-done"), text = el("div"); text.append(leadButton(y.title, () => mtItem(y.id, id), "plan-name"), el("small", "", t("done"))); li.append(el("span", "mt-ok", "✓"), text); ul.append(li); }); got.decisions.forEach((r) => ul.append(riskRow(r))); out.push(el("p", "mt-sub", t("From this meeting")), ul); } here.replaceChildren(...out); };
+    const agreed = part("agreed", t("What was agreed"), el("p", "soft", t("One line each, as you would say it. Nothing is sent to anybody.")), lines.box, wrong, foot, here), notes = part("notes", t("Notes"), field("notes", t("Notes"), { rows: 3, most: 20000 }), el("p", "mt-sub", t("Only for you")), field("private", t("Notes only for you"), { rows: 2, most: 6000, hint: t("Never in a text to share, and never to an AI") }));
+    const links = el("div", "row mt-links"), link = (name, run) => links.append(leadButton(name, () => { lead.sheet.dirty = false; run(); }, "link")), project = part("project", t("Project"), (() => { const pick = el("select"); leadProjects().forEach(([v, name]) => { pick.appendChild(el("option", "", name)).value = v; }); pick.value = x.project || ""; pick.id = "mt-project-box"; pick.setAttribute("aria-label", t("Project")); pick.onchange = async (event) => { event.stopPropagation(); if (await keep({ project: pick.value })) drawOpen(); }; return pick; })());
+    link(t("Ask {name}", { name: shareName() }), () => shareAsk("meet", id)); link(t("Agenda to share"), () => leadBrief({ kind: "meeting", meeting: id, date: x.date })); link(t("Rehearse for it"), () => leadPractise({ meeting: id })); if (sample && !lead.demo && x.date >= leadToday()) link(t("Get ready for this talk"), () => meetingMoment(m())); link(t("Time, repeat, delete"), () => mtCard(id));
+    const both = () => { drawWho(); drawOpen(); lines.draw(); }, all = () => { both(); drawHere(); drawTalk(); if (fields.length) [["purpose"], ["notes"], ["private"]].forEach(([k]) => { const f = $(`mt-${k}-box`); if (f && document.activeElement !== f) f.value = m()?.[k] || ""; }); };
+    body.append(el("p", "soft mt-day", [planBig(leadDay(x.date)), Number.isInteger(x.from) && hourSpan(x.from, x.mins || 30)].filter(Boolean).join(", ")), ...(begun ? [agreed, there, open, points, aim] : [aim, there, open, points, agreed]), notes, project, links); all(); lead.sheet.again = () => (m() ? all() : leadClose(true));
+  });
+}
+/* Somebody new, and in this meeting at once. */
+const mtNew = (id, name, people) => leadTry(null, [{ op: "addPerson", name }, { op: "editMeeting", id, set: { people: [...people, { ref: 1 }], told: true } }], { quiet: true });
+/* A task opens over the meeting, and closing it leads back. */
+function mtItem(item, id) { if (lead.sheet?.dirty) { $("lead-leave").hidden = false; return $("lead-stay").focus(); } leadItem(item); lead.after = () => { if (leadState().meetings[id]) mtSheet(id); }; }
+/* The card with the time, the repetition and Delete. */
+function mtCard(id) { const m = leadState().meetings[id], x = m && dayHolds(m.date).meets.find((y) => y.id === id); if (x) dcOpen({ x, part: "work" }, m.date); }
+;
+/* people.js */
+"use strict";
+/* The page People: who owes me what and when to ask again, what I owe, and my meetings: the next ones to get ready for and those that are over, until it is noted what was agreed.
+   It is one list instead of many: whatever was handed over, agreed in a meeting or waits for somebody stands here by itself. Nothing is ever sent; the app only gives the words to copy.
+   On a computer the parts stand beside each other, on a phone one at a time. The switch All, Work, Personal counts here too. */
+const pp1 = { part: "", more: false }, PP = { next: 6, over: 6, days: 4 }, PP_PARTS = [["waits", w("They owe me")], ["owes", w("I owe")], ["meets", w("Meetings")]];
+const ppPerson = (id, text = leadName(id)) => vKept(leadButton(text, () => leadPerson(id), "pp-name"), `pn${id}`);
+/* The meetings of the next days, each name once, and the ones of the last days about which nothing is noted. */
+function ppMeets(base, way) {
+  const fits = (x) => way === "all" || lookOwn(x) === (way === "own"), full = (x, date) => ({ x, date, one: x.id ? base.s.meetings[x.id] : null }), seen = new Set(), next = [], over = [], none = [t("Meeting"), t("Busy")];
+  for (const x of firstMeets(base)) { const key = Lead.words(x.title); if (!fits(x.row) || seen.has(key)) continue; seen.add(key); next.push({ ...full(x.row, x.date), began: x.date === base.today && x.from <= planClock() }); }
+  for (let i = 0; i <= PP.days; i++) { const date = Lead.plus(base.today, -i), late = dayHolds(date, base).meets.filter((x) => x.from !== undefined && !x.priv && !x.done && !none.includes(x.title) && fits(x) && (i || x.from + (x.mins || 30) <= planClock()) && !(x.id && LeadMeet.noted(base.s, base.s.meetings[x.id]))).sort((a, b) => b.from - a.from); over.push(...late.map((x) => full(x, date))); if (late.length && i) break; }
+  return { next, over };
+}
+/* How many want to be asked today, for the tab. */
+const ppNow = () => (workReady() ? LeadMeet.waits(leadState(), leadCtx(), mtFits).reduce((n, g) => n + g.now, 0) : 0);
+function ppCount(b = $("tab-with")) { if (!b) return; const n = ppNow(); b.querySelector(".tab-n")?.remove(); if (n) { b.append(el("i", "tab-n", String(n))); b.setAttribute("aria-label", `${t("People")}, ${t("{n} to ask today", { n })}`); } else b.removeAttribute("aria-label"); }
+
+/* ---- The page ---- */
+function drawPeople() {
+  const box = $("work-with"), base = planBase(), wide = vPlace() === "wide", way = pgOn() ? dayLook(base.today) : "all", ctx = leadCtx(), waits = LeadMeet.waits(base.s, ctx, mtFits), owes = LeadMeet.owes(base.s, ctx, mtFits), meets = ppMeets(base, way), n = { waits: waits.reduce((m, g) => m + g.rows.length, 0), owes: owes.length, meets: meets.next.length + meets.over.length }, at = pp1.part || PP_PARTS.find(([id]) => n[id])?.[0] || "waits";
+  leadKeep(box, () => {
+    const page = el("section", wide ? "is-wide" : ""), head = page.appendChild(el("div", "first-top-line")), tools = el("div", "row first-foot"), add = el("div", "row pp-add"), parts = { waits: () => ppWaits(waits, wide), owes: () => ppOwes(owes, wide), meets: () => ppMeetings(meets, wide) }; page.id = "with"; add.append(vKept(leadButton(t("Note who owes what"), () => ppAdd(), "main"), "pp-add")); head.append(el("h2", "", t("People")), ...(wide ? [add] : []), lookSwitch(way, "pl")); if (!wide) page.append(add);
+    if (wide) { const grid = page.appendChild(el("div", "pp-grid")), left = grid.appendChild(el("div", "pp-side")); left.append(parts.waits(), parts.owes()); grid.append(parts.meets()); }
+    else { const picks = page.appendChild(el("div", "first-picks pp-picks")); picks.setAttribute("role", "group"); picks.setAttribute("aria-label", t("What to show")); for (const [id, name] of PP_PARTS) { const b = vKept(leadButton("", () => { pp1.part = id; drawPeople(); fitWindow(); }), `pp-${id}`); b.append(el("span", "", t(name)), el("b", "", String(n[id]))); b.setAttribute("aria-pressed", String(id === at)); picks.append(b); } page.append(parts[at]()); }
+    tools.append(vKept(leadButton(t("Your people"), () => { lead.tab = "people"; show("work"); drawWork(); }, "link"), "pp-team"), vKept(leadButton(t("Ask {name}", { name: shareName() }), () => shareOpen(), "link"), "pp-share")); page.append(tools); return [page];
+  });
+}
+function ppPart(id, name, why, n, wide) { const sec = el("section", `first-group pp-part is-${id}`), head = sec.appendChild(el("div", "first-top")); if (wide) { const h = head.appendChild(el("h3", "", name)); if (n) h.append(el("span", "", String(n))); } if (why) head.append(el("p", "soft", why)); return sec; }
+/* One thing: a circle for "it is here", what it is, and what is to be said about its day. */
+function ppRow(r, says, more = null) {
+  const li = el("li", "todo first-row pp-row"), text = el("div"), tick = planTick({ kind: "item", id: r.id, key: `item:${r.id}`, title: r.item.title, one: r.item }, ""); text.append(vKept(leadButton(planTitle(r.item.title, PLAN_LONG), () => leadItem(r.id), "plan-name"), `pi${r.id}`), el("small", r.late ? "is-late" : "", planBig(says))); li.append(tick, text); if (more) li.append(more); return li;
+}
+const ppDue = (r) => (r.due ? (r.late ? t("late since {day}", { day: leadDay(r.due) }) : t("due {day}", { day: leadDay(r.due) })) : t("no day agreed"));
+const ppSays = (r) => [r.status === "reported" ? t("they say it's done, have a look") : r.status === "declined" ? t("they said no") : r.status === "proposed" ? t("no yes so far") : "", ppDue(r), r.now && !r.late && r.due !== leadToday() && !["reported", "declined"].includes(r.status) ? t("ask today") : r.ask && !r.now && r.ask !== r.due ? t("ask again {day}", { day: leadDay(r.ask) }) : ""].filter(Boolean).join(", ");
+function ppWaits(groups, wide) {
+  const n = groups.reduce((m, g) => m + g.rows.length, 0), sec = ppPart("waits", t("They owe me"), n ? t("A tap on the circle says that it is here.") : "", n, wide); if (!n) { sec.append(el("p", "soft first-none", t("Nobody owes you anything. What others agree to in a meeting, or what you hand over, stands here with its day."))); return sec; }
+  for (const g of groups) { const head = sec.appendChild(el("div", "pp-top")), ul = el("ul", "todos first-list"); ul.setAttribute("aria-label", g.name || t("Others")); head.append(g.who ? ppPerson(g.who) : el("b", "pp-name", t("Others"))); if (g.who) { const b = vKept(leadButton(t("Ask"), () => ppAsk(g), g.now ? "is-now" : ""), `pa${g.who}`); b.setAttribute("aria-label", t("Ask {name}", { name: g.name })); head.append(b); }
+    g.rows.forEach((r) => { let b = null; if (!g.who) { b = vKept(leadButton(t("Ask"), () => ppAsk({ who: "", name: "", rows: [r] }), "pp-one"), `pa${r.id}`); b.setAttribute("aria-label", t("Ask about: {title}", { title: r.item.title })); } ul.append(ppRow(r, [!g.who && r.item.wait, ppSays(r)].filter(Boolean).join(", "), b)); }); sec.append(ul); } return sec;
+}
+function ppOwes(rows, wide) {
+  const sec = ppPart("owes", t("I owe"), "", rows.length, wide); if (!rows.length) { sec.append(el("p", "soft first-none", t("You owe nobody anything. A line such as \"I send R1 the plan by Friday\" brings it here and into your tasks."))); return sec; } const ul = sec.appendChild(el("ul", "todos first-list")); ul.setAttribute("aria-label", t("I owe")); rows.forEach((r) => ul.append(ppRow(r, [t("for {name}", { name: leadName(r.who) }), ppDue(r)].join(", ")))); return sec;
+}
+function ppMeetings({ next, over }, wide) {
+  const sec = ppPart("meets", t("Meetings"), "", next.length + over.length, wide), list = (name, rows, make) => { if (!rows.length) return; const ul = el("ul", "todos first-list"); ul.setAttribute("aria-label", name); rows.forEach((r) => ul.append(make(r))); sec.append(el("p", "pp-sub", name), ul); }, most = pp1.more ? next.length : PP.next;
+  const row = (r, name, says) => { const li = el("li", "todo first-row pp-row"), text = el("div"), sign = el("i", "first-sign"), key = `${r.date}${r.x.key}`, go = vKept(leadButton(name, (n) => mtOpen(r.x, r.date, n), "back-today"), `pg${key}`); sign.append(vIcon(FIRST_MEET)); sign.setAttribute("aria-hidden", "true"); go.setAttribute("aria-label", `${name}: ${r.x.title}`); text.append(vKept(leadButton(planTitle(r.x.title, PLAN_LONG), (n) => mtOpen(r.x, r.date, n), "plan-name"), `pm${key}`), el("small", "", planBig(says))); li.append(sign, text, go); return li; }, when = (r) => `${leadDay(r.date)} ${hourText(r.x.from)}`;
+  list(t("Over. What was agreed?"), over.slice(0, PP.over), (r) => { const li = row(r, t("Note it"), when(r)), none = vKept(leadButton("×", (n) => ppNothing(r, n), "mt-gone"), `px${r.date}${r.x.key}`); if (!r.x.cal) { none.setAttribute("aria-label", t("Nothing to note: {title}", { title: r.x.title })); none.title = t("Nothing to note"); li.append(none); } return li; });
+  list(t("Next"), next.slice(0, most), (r) => { const m = r.one, open = m ? LeadMeet.between(leadState(), leadCtx(), m, mtFits) : null, n = open ? open.theirs.length + open.mine.length + open.decisions.length : 0; return row(r, r.began ? t("Note it") : m && LeadMeet.ready(m) ? t("Ready") : t("Get ready"), [r.began ? t("now") : when(r), n && (n === 1 ? t("1 thing is open between you") : t("{n} things are open between you", { n }))].filter(Boolean).join(", ")); });
+  if (next.length > most) sec.append(vKept(leadButton(t("{n} more", { n: next.length - most }), () => { pp1.more = true; drawPeople(); fitWindow(); }, "link"), "pp-more")); if (!next.length && !over.length) sec.append(el("p", "soft first-none", t("No meeting is ahead in the next seven days."))); return sec;
+}
+const ppNothing = (r, node) => meetTick(r.x, r.date, true, node);
+
+/* ---- Asking again ---- */
+/* The words to copy, and the next day to ask. What wants to be asked today stands in it, or else all that is open. */
+function ppAsk(g) {
+  const s = leadState(), rows = g.rows.some((r) => r.now) ? g.rows.filter((r) => r.now) : g.rows, off = s.settings.days || [1, 2, 3, 4, 5], day = (n) => { let d = Lead.plus(leadToday(), n); for (let i = 0; i < 7 && !off.includes(Lead.weekday(d)); i++) d = Lead.plus(d, 1); return d; };
+  leadOpen(g.name ? t("Ask {name}", { name: g.name }) : t("Ask again"), (body) => {
+    const box = el("textarea"), picks = el("div", "row picks"), foot = el("div", "row lead-foot"), days = [...new Set([1, 3, 7].map(day))]; let next = days[1] || days[0]; box.id = "pp-words"; box.rows = Math.min(12, rows.length + 6); box.setAttribute("aria-label", t("Text to copy")); box.oninput = (event) => event.stopPropagation();
+    box.value = [g.name ? t("Hi {name},", { name: g.name }) : t("Hi,"), "", rows.length === 1 ? t("a short question about: {title}{day}.", { title: rows[0].item.title, day: rows[0].due ? ` (${t("agreed for {day}", { day: nice(rows[0].due) })})` : "" }) : t("a short look at what is open between us:"), ...(rows.length > 1 ? rows.map((r) => `- ${r.item.title}${r.due ? ` (${t("agreed for {day}", { day: nice(r.due) })})` : ""}`) : []), "", t("How is it going, and do you need anything from me?")].join("\n");
+    const draw = () => leadKeep(picks, () => days.map((d) => { const b = vKept(leadButton(planBig(leadDay(d)), () => { next = d; draw(); }), d); b.setAttribute("aria-pressed", String(d === next)); return b; })); picks.setAttribute("role", "group"); picks.setAttribute("aria-label", t("When do you ask again?")); draw();
+    const note = async (node, copied) => { const got = await leadTry(node, { op: "asked", ids: rows.map((r) => r.id), next }, { said: `${copied ? `${t("Copied.")} ` : ""}${t("Asked. The next time is {day}.", { day: leadDay(next) })}` }); if (got) { lead.sheet.dirty = false; leadClose(true); } };
+    foot.append(leadButton(t("Copy, and note that I asked"), async (n) => { try { await navigator.clipboard.writeText(box.value); } catch { box.focus(); box.select(); return toast(t("Copying isn't allowed here. Mark the text and copy it yourself.")); } await note(n, true); }, "main"), leadButton(t("Only note it"), (n) => note(n, false), "link")); body.append(el("p", "soft", t("Change it as you like and send it yourself. The app sends nothing.")), box, el("h3", "", t("When do you ask again?")), picks, foot);
+  });
+}
+
+/* ---- Without a meeting ---- */
+function ppAdd(words = "") {
+  leadOpen(t("Who owes what?"), (body) => {
+    const lines = mtLines({ meeting: false, label: t("One line each"), hint: t("R1 sends the figures by Friday\nI send R2 the plan tomorrow") }), wrong = el("p", "lead-wrong"), foot = el("div", "row lead-foot"); wrong.hidden = true; wrong.setAttribute("role", "alert"); lines.text.value = words;
+    const save = leadButton(t("Save"), async (n) => { if (n.disabled) return; wrong.hidden = true; try { const got = await lines.take(); n.disabled = true; await leadDo(got.actions.map(({ key: _, line: __, agreed: ___, ...x }) => ({ op: "promise", ...x })), { said: mtSaid(got) }); lead.sheet.dirty = false; leadClose(true); } catch (e) { wrong.textContent = leadError(e); wrong.hidden = false; n.disabled = false; } }, "main"); save.id = "pp-save"; foot.append(save, ...micFor(lines.text, "pp-mic", { look: "round quiet", icon: "i-mic" }));
+    body.append(el("p", "soft", t("Write it as you would say it, one line each: who, what, and until when.")), lines.box, wrong, foot); lines.draw(); if (words) lead.sheet.dirty = true; setTimeout(() => { if (lines.text.isConnected) lines.text.focus(); });
+  });
+}
+;
 /* lead-people.js */
 "use strict";
 /* People: results are handed over, not tasks thrown over. An offer counts only when somebody says that it was accepted, nobody is compared or
@@ -17717,7 +18038,7 @@ function leadPerson(id) {
   const s = leadState(), p = s.people[id]; if (!p) return; leadOpen(p.name, (body) => {
     body.append(el("p", "soft", [p.role, loadText(Lead.loadOf(s, id, leadToday(), leadCtx()))].filter(Boolean).join(" · "))); if (p.skills?.length) body.append(el("p", "", t("Can do: {what}", { what: p.skills.join(", ") }))); if (p.wants) body.append(el("p", "", t("Wants to grow: {what}", { what: p.wants }))); const away = (p.away || []).filter((a) => a.to >= leadToday()); if (away.length) body.append(el("p", "", t("Away: {what}", { what: away.map((a) => `${nice(a.from)} - ${nice(a.to)}`).join(", ") })));
     const row = body.appendChild(el("div", "row")); row.append(leadButton(t("Prepare our talk"), () => leadBrief({ kind: "person", person: id }), "main"), leadButton(t("Add an example or feedback"), () => leadEvidence("", { person: id, part: "team" })), leadButton(t("Change"), () => leadPersonEdit(id)));
-    const all = Object.values(s.items).filter((x) => Lead.isOpen(x) && x.owner === id), sec = body.appendChild(el("section")); sec.append(el("h3", "", t("With them now"))); const ul = sec.appendChild(el("ul", "work-list")); all.forEach((x) => ul.append(workRow(s, x, new Set()))); if (!all.length) sec.append(el("p", "soft", t("Nothing is with them.")));
+    const all = Object.values(s.items).filter((x) => Lead.isOpen(x) && x.owner === id), sec = body.appendChild(el("section")); sec.append(el("h3", "", t("With them now"))); const ul = sec.appendChild(el("ul", "work-list")); all.forEach((x) => ul.append(workRow(s, x, new Set()))); if (!all.length) sec.append(el("p", "soft", t("Nothing is with them."))); const mine = LeadMeet.owes(s, leadCtx(), mtFits).filter((r) => r.who === id); if (mine.length) { const own = body.appendChild(el("section")), list = el("ul", "work-list"); own.append(el("h3", "", t("You owe them")), list); mine.forEach((r) => list.append(workRow(s, r.item, new Set()))); }
     const seen = Object.values(s.evidence).filter((x) => x.person === id).sort((a, b) => (b.date || "").localeCompare(a.date || "")); if (seen.length) { const sec2 = body.appendChild(el("section")); sec2.append(el("h3", "", t("Examples and feedback"))); const ul2 = sec2.appendChild(el("ul", "work-list")); seen.slice(0, 40).forEach((x) => ul2.append(proofRow(x))); }
     if (p.private) { const fold = body.appendChild(el("details", "lead-more")); fold.append(el("summary", "", t("Notes only for you")), el("p", "lead-text", p.private)); } body.append(leadButton(t("Remove from the list"), async (b) => { if (await leadTry(b, { op: "remove", kind: "people", id }, { said: t("Deleted: {title}", { title: p.name }) })) leadClose(true); }, "link"));
   }, { again: () => (leadState().people[id] ? leadPerson(id) : leadClose(true)) });
@@ -21501,11 +21822,12 @@ function ocFields(form, now, x, draw) {
     const talks = x?.kind === "meet"; if (is) is.set([["work", t("Work"), put({ life: false, meet: talks && now.meet, asked: true })], ["own", t("Personal"), put({ life: true, meet: talks && now.meet, asked: true })], ...(meetable && !talks ? [["meet", t("Meeting"), put({ life: false, meet: true, asked: true, none: false, noday: false })]] : [])], now.meet && !talks ? "meet" : now.life ? "own" : "work");
   };
 }
-/* Below Save: what can be done with it. */
+/* Below Save: what can be done with it. A meeting opens its own sheet, to get ready or to note what was agreed. */
 function ocFoot(foot, r, date) {
   const { x } = r, link = (text, run, name = "link") => foot.appendChild(leadButton(text, run, name)), shut = (run) => async (n) => { if ((await run(n)) !== null && lead.sheet) { lead.sheet.dirty = false; leadClose(true); } };
   if (x.kind === "habit") { if (date <= leadToday()) link(t("Done"), shut(() => ryTick(x.h, date, true)), ""); link(date === leadToday() ? t("Not today") : t("Not that day"), shut(() => rySkip(x.h, date))); } else if (["item", "step", "day"].includes(x.kind)) { link(t("Done"), shut((n) => planDone(x, n)), ""); if (date === leadToday()) link(t("Start"), () => { lead.sheet.dirty = false; leadClose(true); startOn(x); }); } else if (dcOwn(x) && date <= leadToday()) link(t("Done"), shut((n) => meetTick(x, date, true, n)), "");
-  if (x.kind !== "meet" || x.id) link(t("All details"), () => { lead.sheet.dirty = false; x.kind === "habit" ? ryEdit(x.h) : x.kind === "item" ? listOpen({ ...x, key: `item:${x.id}` }) : planOpen(x); });
+  if (x.kind === "meet" && !x.priv) link(mtName({ ...x, date }), (n) => { lead.sheet.dirty = false; return mtOpen(x, date, n); }, ""); /* meet.js */
+  if (x.kind !== "meet") link(t("All details"), () => { lead.sheet.dirty = false; x.kind === "habit" ? ryEdit(x.h) : x.kind === "item" ? listOpen({ ...x, key: `item:${x.id}` }) : planOpen(x); });
   const m = x.kind === "meet" && x.id && leadRaw().meetings[x.id]; link(x.kind === "step" ? t("Let it go") : t("Delete"), m?.each ? () => { foot.replaceChildren(leadButton(t("Delete only this one"), shut((n) => ocDelete(x, date, n)), "oc-red"), leadButton(t("Delete the later ones too"), shut((n) => ocDelete(x, date, n, true)), "oc-red"), leadButton(t("Keep it"), () => { foot.replaceChildren(...kept); }, "link")); } : shut((n) => ocDelete(x, date, n)), "link oc-red"); const kept = [...foot.childNodes];
 }
 
@@ -21969,13 +22291,14 @@ function shareDays(base, own) {
 function shareStuff(ask, id = "") { const base = planBase(), o = shareSet(), isOwn = (x) => (x.title !== undefined && x.sessions !== undefined ? lookOwn({ kind: "item", one: x }) : Boolean(x.life)); return LeadShare.material(base.s, base.ctx || leadCtx(), { ask, id, titles: o.titles, names: o.names, own: o.own && !privHidden(), days: shareDays(base, o.own && !privHidden()), isOwn }); }
 function shareThings(what) {
   const s = leadState(), own = shareSet().own && !privHidden(); if (what === "project") return Object.values(s.projects).filter((p) => Lead.live(p) && p.state !== "done" && (own || !projPrivate(p))).map((p) => [p.id, p.name]).sort((a, b) => a[1].localeCompare(b[1])); if (what === "person") return Object.values(s.people).filter(Lead.live).map((p) => [p.id, p.name]).sort((a, b) => a[1].localeCompare(b[1]));
+  if (what === "meeting") { const seen = new Set(), today = leadToday(); return Object.values(s.meetings).filter((m) => Lead.live(m) && m.date >= Lead.plus(today, -7) && (own || !lookOwn({ kind: "meet", ...m }))).sort((a, b) => Number(a.date < today) - Number(b.date < today) || (a.date < today ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || (a.from || 0) - (b.from || 0)).filter((m) => { const k = `${m.date < today} ${Lead.words(m.title)}`; return !seen.has(k) && seen.add(k); }).map((m) => [m.id, `${m.title}, ${leadDay(m.date)}`]); }
   return Lead.ranked(s, leadCtx()).map((x) => (x.item.parent ? s.items[x.item.parent] : x.item)).filter((x, i, all) => all.indexOf(x) === i && (own || !lookOwn({ kind: "item", one: x }))).map((x) => [x.id, x.title]);
 }
 function shareAsk(ask, id = "", words = "") {
-  const x = LeadShare.ASKS.find((y) => y.id === ask), things = x.pick ? shareThings(x.pick) : []; if (x.pick && !things.length) return toast({ project: t("There is no project yet."), person: t("Nobody is in your people list yet."), task: t("There is no open task yet.") }[x.pick]); Object.assign(share1, { ask, id: things.some(([y]) => y === id) ? id : things[0]?.[0] || "", words });
+  const x = LeadShare.ASKS.find((y) => y.id === ask), things = x.pick ? shareThings(x.pick) : []; if (x.pick && !things.length) return toast({ project: t("There is no project yet."), person: t("Nobody is in your people list yet."), task: t("There is no open task yet."), meeting: t("No meeting has a page yet. Tap one in your day and choose Get ready.") }[x.pick]); Object.assign(share1, { ask, id: things.some(([y]) => y === id) ? id : things[0]?.[0] || "", words });
   leadOpen(t(x.name), (body) => {
     const text = el("textarea"), say = el("textarea"), go = el("div", "row"), part = (title, ...nodes) => { const sec = el("section", "share-part"); sec.append(el("h3", "", title), ...nodes); body.append(sec); return sec; }, fill = () => { text.value = LeadShare.question(shareStuff(ask, share1.id), { words: say.value, language: words.language || "", now: `${nice(leadToday(), { weekday: "long" })}, ${hourText(planClock())}` }); }, first = [];
-    if (x.pick) { const label = el("label", "share-pick", { project: t("Which project?"), person: t("With whom?"), task: t("Which task?") }[x.pick]), pick = label.appendChild(el("select")); pick.id = "share-pick"; things.forEach(([y, name]) => { const o = pick.appendChild(el("option", "", planTitle(name, 70))); o.value = y; }); pick.value = share1.id; pick.onchange = (event) => { event.stopPropagation(); share1.id = pick.value; fill(); }; first.push(label); }
+    if (x.pick) { const label = el("label", "share-pick", { project: t("Which project?"), person: t("With whom?"), task: t("Which task?"), meeting: t("Which meeting?") }[x.pick]), pick = label.appendChild(el("select")); pick.id = "share-pick"; things.forEach(([y, name]) => { const o = pick.appendChild(el("option", "", planTitle(name, 70))); o.value = y; }); pick.value = share1.id; pick.onchange = (event) => { event.stopPropagation(); share1.id = pick.value; fill(); }; first.push(label); }
     say.id = "share-words"; say.rows = 2; say.maxLength = 2000; say.value = words; say.placeholder = x.id === "own" ? t("Your question") : t("Anything to add? For example what worries you"); say.setAttribute("aria-label", say.placeholder); say.oninput = (event) => { event.stopPropagation(); share1.words = say.value; fill(); }; first.push(say); part(x.id === "own" ? t("Your question") : t("Your question, ready to go"), ...(x.ask ? [el("p", "soft", t(x.about))] : []), ...first);
     const marks = el("div", "share-marks"), mark = (key, name, off = false) => { const label = marks.appendChild(el("label")), box = label.appendChild(el("input")); box.type = "checkbox"; box.checked = !off && shareSet()[key]; box.disabled = off; box.dataset.mark = key; box.onchange = async (event) => { event.stopPropagation(); await shareKeep({ [key]: box.checked }); fill(); }; label.append(name); }; mark("titles", t("The words of titles")); mark("names", t("Names of colleagues")); mark("own", t("Personal things"), privHidden());
     text.id = "share-text"; text.rows = innerWidth < 600 ? 7 : 9; text.setAttribute("aria-label", t("What is copied")); text.oninput = (event) => event.stopPropagation(); fill(); go.append(shareGo(() => text.value, text), leadButton(t("Only copy"), () => shareCopy(text.value, text), "link")); part(t("What goes with it"), marks, text, el("p", "soft", t("Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.")), go);
@@ -22385,17 +22708,17 @@ if (ALONE) { $("voice-link").hidden = true; $("voice-help").firstElementChild.te
 "use strict";
 /* The frame of the page: Day, Week, Backlog and Projects on top of Plan, the parts below a day of which one is open at a time, one question at a time,
    and the line at the bottom of every page that takes whatever somebody writes or says (box.js, wish.js). */
-const PLAN_TABS = [["day", w("Day")], ["own", ""], ["week", w("Week")], ["backlog", w("Backlog")], ["first", w("Priorities")], ["projects", w("Projects")]];
-const WORK_OWN = ["backlog", "value", "projects", "first"]; // pages of their own that stand where the tasks do
+const PLAN_TABS = [["day", w("Day")], ["own", ""], ["week", w("Week")], ["backlog", w("Backlog")], ["first", w("Priorities")], ["with", w("People")], ["projects", w("Projects")]];
+const WORK_OWN = ["backlog", "value", "projects", "first", "with"]; // pages of their own that stand where the tasks do
 function planTab(id, stay = false) {
   if (id === "backlog" && sideShow()) return; // beside the calendar (day-side.js)
   if (!stay) page1.monday = ""; page1.past = "";
   if (id === "life") { life1.open = ""; return show("life"); } if (id === "slides") return show("slides"); if (WORK_OWN.includes(id)) { lead.tab = id; return show("work"); } if (WORK_OWN.includes(lead.tab)) lead.tab = "open"; Object.assign(plan1, { tab: id, date: "", open: "" }); delete fit1.at.today; show("today"); $("today").scrollTop = 0;
 }
-/* With the tabs of before there are six of them already, and a phone has no room for one more. There Priorities is behind All tools. */
+/* With the tabs of before there are six of them already, and a phone has no room for one more. There Priorities and People are behind All tools. */
 function drawTabs() {
-  const one = oneTab(), wide = innerWidth >= 900, on = loaded && (["today", "work"].includes(tab) || (one && (wide || ["life", "growth"].includes(tab)))) && !document.body.classList.contains("new"), old = PLAN_TABS.filter(([id]) => id !== "first"), at = tab === "work" ? (lead.tab === "projects" || (lead.tab === "first" && pgOn()) ? lead.tab : pgOn() ? "day" : "backlog") : tab === "today" ? (pgOn() && vTab() === "week" ? "day" : vTab()) : atSlides() ? "slides" : pgOn() ? "day" : "life", tabs = pgOn() ? [["day", w("My day")], ...PLAN_TABS.filter(([id]) => !["day", "week", "backlog"].includes(id)), ...(wide ? [["slides", w("Slides")]] : [])] : one ? [...old, ["life", w("Life")], ...(wide ? [["slides", w("Slides")]] : [])] : old; $("plan-view").style.visibility = ["today", "work"].includes(tab) ? "" : "hidden"; $("plan-tabs").hidden = !on; if (!on) return;
-  leadKeep($("plan-picks"), () => tabs.map(([id, name]) => { if (id === "own" && !vOwn()) return null; const mine = name ? null : vOf(vMyPick()), b = leadButton(mine ? vShort(mine) : t(name), () => planTab(id)); if (mine && b.textContent !== vText(mine.name)) b.setAttribute("aria-label", vText(mine.name)); b.id = `tab-${id}`; b.dataset.keep = id; if (id === at) b.setAttribute("aria-current", "true"); return b; })); $("plan-view").setAttribute("aria-label", t("Layouts and text size")); $("plan-view").title = t("Layouts and text size");
+  const one = oneTab(), wide = innerWidth >= 900, on = loaded && (["today", "work"].includes(tab) || (one && (wide || ["life", "growth"].includes(tab)))) && !document.body.classList.contains("new"), old = PLAN_TABS.filter(([id]) => !["first", "with"].includes(id)), at = tab === "work" ? (lead.tab === "projects" || (["first", "with"].includes(lead.tab) && pgOn()) ? lead.tab : pgOn() ? "day" : "backlog") : tab === "today" ? (pgOn() && vTab() === "week" ? "day" : vTab()) : atSlides() ? "slides" : pgOn() ? "day" : "life", tabs = pgOn() ? [["day", w("My day")], ...PLAN_TABS.filter(([id]) => !["day", "week", "backlog"].includes(id)), ...(wide ? [["slides", w("Slides")]] : [])] : one ? [...old, ["life", w("Life")], ...(wide ? [["slides", w("Slides")]] : [])] : old; $("plan-view").style.visibility = ["today", "work"].includes(tab) ? "" : "hidden"; $("plan-tabs").hidden = !on; if (!on) return;
+  leadKeep($("plan-picks"), () => tabs.map(([id, name]) => { if (id === "own" && !vOwn()) return null; const mine = name ? null : vOf(vMyPick()), b = leadButton(mine ? vShort(mine) : t(name), () => planTab(id)); if (mine && b.textContent !== vText(mine.name)) b.setAttribute("aria-label", vText(mine.name)); b.id = `tab-${id}`; b.dataset.keep = id; if (id === at) b.setAttribute("aria-current", "true"); if (id === "with") ppCount(b); return b; })); $("plan-view").setAttribute("aria-label", t("Layouts and text size")); $("plan-view").title = t("Layouts and text size");
 }
 /* Growth opens with the goal and the next step. Its other parts are lines with a number; a tap opens one, and Back leads home. */
 const ROOM_COUNT = { "Moments and advice": () => (data.moments || []).filter((x) => !x.doneAt).length, Evidence: () => (data.evidence || []).length, Skills: () => skillList().length };
@@ -22461,7 +22784,7 @@ function wishRead(text) {
   if (boxSlides(text)) { const about = text.trim().replace(/[.!]+$/, "").match(/\b(?:slides?|deck|presentation|powerpoint)\s+(?:about|on|covering|explaining|that explains?|which explains?)\s+(.+)$/i)?.[1] || ""; return { id: "slides", label: t("Make a presentation"), title: about ? about[0].toUpperCase() + about.slice(1) : "", detail: t("It opens under Slides. You see the plan before anything is made."), yes: t("Open in Slides"), run: () => wishDeck(about), alts: [[t("Note it as a task"), () => boxGo("task")]] }; }
   m = x.match(/^(?:write (?:a |the )?|make (?:a |the )?|my |the )?status(?: update| report)?(?: (?:of|for|on|about))?\s+(.+)$/i); if (m) { const got = one(m[1], Object.values(leadState().projects).filter(Lead.live).map((y) => ({ ...y, title: y.name })), (y) => ({ id: "door", label: t("Status update"), title: y.name, detail: t("You see the text before you copy it."), yes: t("Open"), run: () => { closeBox(); projStatus(y.id); return true; } })); if (got) return got; }
   /* A page or a tool by its name. */
-  const pages = [[/^(?:ask |use |open )?(?:chat ?gpt|copilot|gemini)$/, t("Work with ChatGPT"), () => shareOpen()], [/^(?:my )?(?:day|today)$/, t("Day"), () => planTab("day")], [/^(?:my |this |the )?week$/, t("Week"), () => planTab("week")], [/^(?:propose|lay out|plan|schedule) (?:my |the |this )?(?:whole )?week$/, t("Plan my week"), () => wkOpen()], [/^(?:my |the )?backlog$/, t("Backlog"), () => planTab("backlog")], [/^(?:my |the )?(?:priorities|what comes first)$/, t("Priorities"), () => planTab("first")], [/^(?:my |the )?projects$/, t("Projects"), () => planTab("projects")], [/^(?:new|start a|a new) project$/, t("New project"), () => projNew()], [/^(?:my |the )?value(?: plans?)?$/, t("Value plans"), () => planTab("value")], [/^(?:everything|all(?: my)? tasks)$/, t("All tasks"), () => { lead.tab = "open"; show("work"); }], [/^(?:my )?(?:slides|presentations)$/, t("Slides"), () => show("slides")], [/^(?:my )?growth$/, t("Growth"), () => show("growth")], ...(lifeNew() ? [[/^(?:my )?(?:life|habits?)$/, t("Life"), () => show("life")], ...LIFE.filter((x) => x.id !== "career").map((x) => [new RegExp(`^(?:my )?${x.id}$`), t(x.name), () => lifeOpen(x.id)])] : []), [/^(?:chat ?gpt|copilot|which ai answers)$/, t("Which AI answers"), aiSheet], [/^(?:my |the )?(?:deleted(?: tasks?)?|(?:recycle )?bin|trash)$/, t("Deleted tasks"), binOpen], [/^(?:all |my )?tools$/, t("All tools"), openTools]], asks = x.match(/^(?:open|show(?: me)?|go to|find|look for|search(?: for)?|where(?: is|'s))\s+(.+)$/i), name = (asks?.[1] || x).toLowerCase(), door = (title, detail, run) => ({ id: "open", label: t("Open"), title, detail, yes: t("Open it"), run: () => { closeBox(); run(); return true; } });
+  const pages = [[/^(?:ask |use |open )?(?:chat ?gpt|copilot|gemini)$/, t("Work with ChatGPT"), () => shareOpen()], [/^(?:my )?(?:day|today)$/, t("Day"), () => planTab("day")], [/^(?:my |this |the )?week$/, t("Week"), () => planTab("week")], [/^(?:propose|lay out|plan|schedule) (?:my |the |this )?(?:whole )?week$/, t("Plan my week"), () => wkOpen()], [/^(?:my |the )?backlog$/, t("Backlog"), () => planTab("backlog")], [/^(?:my |the )?(?:priorities|what comes first)$/, t("Priorities"), () => planTab("first")], [/^(?:my |the )?(?:people|who owes (?:me )?what|waiting for)$/, t("People"), () => planTab("with")], [/^(?:my |the )?projects$/, t("Projects"), () => planTab("projects")], [/^(?:new|start a|a new) project$/, t("New project"), () => projNew()], [/^(?:my |the )?value(?: plans?)?$/, t("Value plans"), () => planTab("value")], [/^(?:everything|all(?: my)? tasks)$/, t("All tasks"), () => { lead.tab = "open"; show("work"); }], [/^(?:my )?(?:slides|presentations)$/, t("Slides"), () => show("slides")], [/^(?:my )?growth$/, t("Growth"), () => show("growth")], ...(lifeNew() ? [[/^(?:my )?(?:life|habits?)$/, t("Life"), () => show("life")], ...LIFE.filter((x) => x.id !== "career").map((x) => [new RegExp(`^(?:my )?${x.id}$`), t(x.name), () => lifeOpen(x.id)])] : []), [/^(?:chat ?gpt|copilot|which ai answers)$/, t("Which AI answers"), aiSheet], [/^(?:my |the )?(?:deleted(?: tasks?)?|(?:recycle )?bin|trash)$/, t("Deleted tasks"), binOpen], [/^(?:all |my )?tools$/, t("All tools"), openTools]], asks = x.match(/^(?:open|show(?: me)?|go to|find|look for|search(?: for)?|where(?: is|'s))\s+(.+)$/i), name = (asks?.[1] || x).toLowerCase(), door = (title, detail, run) => ({ id: "open", label: t("Open"), title, detail, yes: t("Open it"), run: () => { closeBox(); run(); return true; } });
   const page = pages.find(([find]) => find.test(name)); if (page && (asks || name !== "today")) return door(page[1], "", page[2]);
   const tools = TOOLS.flatMap(([, all]) => all).filter(([, , run, on]) => run && (!on || on())), tool = tools.find(([title]) => Lead.words(t(title)) === Lead.words(name)); if (tool && !["day", "week"].includes(boxRoute(text))) return door(t(tool[0]), t(tool[1]), tool[2]);
   if (asks) { const s = leadState(), got = one(asks[1], [...tasks.map((y) => ({ ...y, go: () => leadItem(y.id) })), ...Object.values(s.people).filter(Lead.live).map((y) => ({ title: y.name, go: () => leadPerson(y.id) })), ...Object.values(s.projects).filter(Lead.live).map((y) => ({ title: y.name, go: () => projOpen(y.id) }))], (y) => door(y.title, "", y.go)); if (got) return got; const near = tools.filter(([title]) => Wish.bits(asks[1]).length && Wish.bits(asks[1]).every((b) => Wish.bits(t(title)).some((y) => y.startsWith(b)))); if (near.length === 1) return door(t(near[0][0]), t(near[0][1]), near[0][2]); }
@@ -22643,7 +22966,7 @@ const GROW_TABS = [["Now", "#grow-top,#grow-rooms"], ["Moments and advice", "#mo
 const FIT_PAGES = {
   /* The day is one page: only its lists get shorter. A layout has its parts. */
   today: () => ($("today-body").hidden ? [] : partsOn() ? [fitUnit($("parts"), t("Today"), { whole: true })] : $("today").classList.contains("is-day") ? [fitUnit($("folds"), t("Today"), { whole: true })] : [...document.querySelectorAll("#view-box [data-part]:not([data-part] *)")].map((x) => { const kind = x.dataset.part.split("-").at(-1); return fitUnit(x, ["one", "now"].includes(kind) ? t("Now") : kind === "month" ? t("Month") : fitHead(x) || (V_PARTS[kind] ? t(V_PARTS[kind].name) : "")); })),
-  work: () => [fitUnit($(lead.tab === "backlog" ? "work-back" : lead.tab === "value" ? "work-value" : lead.tab === "projects" ? "work-projects" : lead.tab === "first" ? "work-first" : "work-body"), lead.tab === "value" ? t("Value plans") : lead.tab === "projects" ? t("Projects") : lead.tab === "first" ? t("Priorities") : t("Backlog"), { whole: true })],
+  work: () => [fitUnit($(lead.tab === "backlog" ? "work-back" : lead.tab === "value" ? "work-value" : lead.tab === "projects" ? "work-projects" : lead.tab === "first" ? "work-first" : lead.tab === "with" ? "work-with" : "work-body"), lead.tab === "value" ? t("Value plans") : lead.tab === "projects" ? t("Projects") : lead.tab === "first" ? t("Priorities") : lead.tab === "with" ? t("People") : t("Backlog"), { whole: true })],
   slides: () => [fitUnit($("deck-from")), fitUnit($("decks-box"), t("Presentations")), fitUnit($("deck-past"))],
   life: () => [fitUnit($("life-box"), t("Life"), { whole: true })],
   growth: () => GROW_TABS.flatMap(([name, where]) => [...$("growth").querySelectorAll(where)].map((x) => fitUnit(x, "", { group: t(name) }))),
@@ -22751,7 +23074,7 @@ const TOOLS = [
     [w("Plan my day"), w("At once, from your tasks and meetings"), () => readyOpen("plan", leadToday()), leadOnly], [w("Fix my day"), w("What is left goes into the free time left"), () => readyOpen("fix", leadToday()), leadOnly], [w("Plan my week"), w("Five days at once, and what doesn't fit"), () => wkOpen(), leadOnly], [w("Fix my week"), w("What slipped goes into the days that are left"), () => wkOpen("fix"), leadOnly], [w("Plan my day with Claude"), w("At most three priorities"), () => { plan1.date = ""; planDay(); }], [w("Work with ChatGPT"), w("Ready questions with your data, and the answer back as changes to tick"), () => shareOpen(), leadOnly], [w("How my day is planned"), w("How full it is, breaks, and when long tasks come"), () => realSheet(), leadOnly], [w("My whole day"), w("When it begins and ends, and your habits"), () => ryDoor()], [w("My calendar"), w("Meetings in your day, and quiet time in your calendar"), () => calSet()], [w("Reminders on my phone"), w("Your habits as calendar entries that ring"), () => ryRemind()], [w("Change how your day and week look"), w("The desk, a board, urgent or important, theme days, or your own"), () => openViews()], [w("Text and button size on a computer"), w("Small, medium or large"), () => openSize()], [w("Private at work"), w("While you work, only work is shown"), () => privSheet()], [w("Photo of my calendar"), w("Your meetings of a day, read on this device"), () => snapOpen(planDate()), leadOnly], [w("Meetings and leave"), w("So that a plan holds"), () => leadDaySheet(leadToday())],
     [w("Close the day"), w("What is done, what is left, and tomorrow drafted"), () => leadEvening(), leadOnly], [w("Review my week"), w("Done, slipped, and what comes first next week"), () => openWeek()], [w("What slipped"), w("Do it, move it, hand it over or let it go"), () => openSlips()], [w("A reminder in my calendar"), w("Opens Google Calendar: ten minutes on weekdays"), null, null, GCAL]]],
   [w("Tasks and people"), [
-    [w("All tasks"), w("Search, filters and what is completed"), toWork("open")], [w("Go through my list"), w("One at a time: this week, on a day, later, or let go"), () => openSort(), leadOnly], [w("What comes first"), w("Tasks, meetings and projects in one order, with the reasons"), () => planTab("first"), leadOnly], [w("Value plans"), w("What your projects and tasks bring"), () => planTab("value"), leadOnly], [w("Show the value of my work"), w("Before, target, what was measured, and a report"), () => valueNew(), leadOnly], [w("Deleted tasks"), w("Bring one back, up to 30 days later"), () => binOpen(), leadOnly], [w("Add many at once"), w("From a photo, pasted or said, each with a length and a day"), () => openDump(dump1.words, false), leadOnly], [w("Paste a list"), w("Each line becomes a task"), () => leadPaste()], [w("Let Claude sort my words"), w("Suggests tasks, dates and people. You approve"), () => leadAsk()], [w("People"), w("What you handed over, and to whom"), toWork("people")], [w("Projects"), w("Where each one stands, and a status update"), () => planTab("projects")], [w("New project"), w("A few words become milestones, tasks and risks"), () => projNew(), leadOnly], [w("Meetings"), w("Agenda, decisions and tasks"), toWork("meetings")],
+    [w("All tasks"), w("Search, filters and what is completed"), toWork("open")], [w("Go through my list"), w("One at a time: this week, on a day, later, or let go"), () => openSort(), leadOnly], [w("What comes first"), w("Tasks, meetings and projects in one order, with the reasons"), () => planTab("first"), leadOnly], [w("People and meetings"), w("Who owes you what, what you owe, and the next meetings"), () => planTab("with"), leadOnly], [w("Value plans"), w("What your projects and tasks bring"), () => planTab("value"), leadOnly], [w("Show the value of my work"), w("Before, target, what was measured, and a report"), () => valueNew(), leadOnly], [w("Deleted tasks"), w("Bring one back, up to 30 days later"), () => binOpen(), leadOnly], [w("Add many at once"), w("From a photo, pasted or said, each with a length and a day"), () => openDump(dump1.words, false), leadOnly], [w("Paste a list"), w("Each line becomes a task"), () => leadPaste()], [w("Let Claude sort my words"), w("Suggests tasks, dates and people. You approve"), () => leadAsk()], [w("People"), w("What you handed over, and to whom"), toWork("people")], [w("Projects"), w("Where each one stands, and a status update"), () => planTab("projects")], [w("New project"), w("A few words become milestones, tasks and risks"), () => projNew(), leadOnly], [w("Meetings"), w("Agenda, decisions and tasks"), toWork("meetings")],
     [w("Decisions and risks"), w("What is open and who decides"), toWork("risks")], [w("What repeats"), w("Weekly, monthly, each quarter"), toWork("series")], [w("Bring in what I have"), w("From your coach's notes or a file"), () => leadBring()], [w("Hours, role and year"), w("Your working days, and the role you prepare for"), () => leadSettings()], [w("Last changes"), w("Take one back"), () => leadLast()], [w("Look around in an example"), w("Made-up people, nothing is saved"), () => leadExample()]]],
   [w("Talk and practise"), [
     [w("Talk to your coach"), w("Out loud or by typing"), toCoachPage], [w("Past chats"), w("Go on where you stopped"), () => { chat = null; drawChat(); show("coach"); $("past-box").open = true; $("past-box").scrollIntoView({ block: "start" }); }, () => data.chats.length > 0], [w("Talk something through"), w("A problem, a decision or a bad day"), toMode("talk")], [w("Practise speaking"), w("90 seconds, 10 or 30 minutes"), () => leadPractise()], [w("Rehearse a hard conversation"), w("Your boss, a peer or a difficult stakeholder"), toMode("rehearse")],
