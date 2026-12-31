@@ -116,7 +116,7 @@ const WORDS = [
  "A question can hold parts of your notes. For the questions under Ask ChatGPT you see the whole text first. Leave out what your employer keeps secret.",
  "A quiet minute, breathing or prayer",
  "A raise this year",
- "A realistic order for today, around your meetings",
+ "A realistic order for the day, around your meetings",
  "A recent moment helps me most",
  "A record has no name of its own, or two have the same: {name}",
  "A reminder in my calendar",
@@ -3105,6 +3105,7 @@ const WORDS = [
  "Show its {n} parts one by one when I tap",
  "Show its {n} parts one by one when I tap. That helps here, because the order matters",
  "Show less",
+ "Show me how",
  "Show me the changes",
  "Show me the plan before you make the slides",
  "Show me three stories first",
@@ -3131,6 +3132,7 @@ const WORDS = [
  "Shows what goes in, what comes out, one function at a time",
  "Side panel",
  "Sign in once on OpenAI's own page. Then answers come straight into the app, with nothing to copy. My day never sees your password.",
+ "Sign in once, and the answer comes straight back here.",
  "Sign in to Claude there, with the account you use here.",
  "Sign in, or make a free account.",
  "Sign out",
@@ -3968,6 +3970,7 @@ const WORDS = [
  "Timeline",
  "Timetable: {time}",
  "Tired",
+ "Tired of copying? ChatGPT can answer right here, with a small program on this computer.",
  "Title: {new}",
  "To",
  "To ask",
@@ -4445,6 +4448,7 @@ const WORDS = [
  "Which date do you plan towards?",
  "Which date matters most?",
  "Which day: {title}",
+ "Which day?",
  "Which day? Leave it empty if you don't know yet",
  "Which days",
  "Which days or hours suit you",
@@ -4972,6 +4976,7 @@ const WORDS = [
  "no date",
  "no day agreed",
  "no end date",
+ "no free time left",
  "no priority or date is known",
  "no reason noted",
  "no room in these days",
@@ -5514,7 +5519,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "48571278bd";
+const BUILD = "ebfc47a932";
 ;
 /* schema.js */
 "use strict";
@@ -16888,7 +16893,7 @@ const LeadShare = (() => {
   const plain = (x) => Boolean(x) && typeof x === "object" && !Array.isArray(x), str = (x, most) => (typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, most) : "");
   /* The ready questions. needs: which part of the notes goes with it. pick: something has to be chosen first. */
   const ASKS = [
-    { id: "day", name: w("Plan my day"), about: w("A realistic order for today, around your meetings"), needs: ["tasks", "today"], ask: "Plan my day. Put the tasks that bring most and can't wait into my free times, long ones where I have an hour or more in one piece. Leave a fifth of the free time empty. Say what doesn't fit and what you would move." },
+    { id: "day", name: w("Plan my day"), about: w("A realistic order for the day, around your meetings"), needs: ["tasks", "today"], ask: "Plan my day. Put the tasks that bring most and can't wait into my free times, long ones where I have an hour or more in one piece. Leave a fifth of the free time empty. Say what doesn't fit and what you would move." },
     { id: "week", name: w("Plan my week"), about: w("What goes on which day, and what doesn't fit"), needs: ["tasks", "week", "projects"], ask: "Plan my next five working days. First say in one sentence each the three results this week should have. Then give the tasks a day, and a time where one matters. Keep one free block a day for what comes up. Say plainly what doesn't fit." },
     { id: "first", name: w("Challenge my priorities"), about: w("What really matters, and what to drop"), needs: ["tasks", "projects", "goals"], ask: "Challenge my priorities. For each task that is unclear, judge what it brings (3 a lot, 2 useful, 1 a little) and what it costs if it waits. Name the three things I should protect this week, and up to five I should drop, shorten or hand over. Ask me at most two questions if an answer would change the order." },
     { id: "time", name: w("Where does my time go?"), about: w("Meetings, focus and what slips, with three changes"), needs: ["past", "week"], ask: "Look at how my time was used and at the week ahead. Say what stands out in the figures, without guessing reasons you can't see. Then suggest three small changes to how I work, each with when to do it, and one meeting I could shorten or skip." },
@@ -16940,12 +16945,12 @@ ${FORM}`;
 
   /* ---- What goes along ---- */
   /* titles, names, own (personal things): what the person allows. days: [{ date, off, from, to, meets: [{ from, mins, title }], free: [{ from, mins }] }], worked out by the page. */
-  function material(s, ctx, { ask, id = "", titles = true, names: known = false, own = false, days = [], isOwn = (x) => Boolean(x.life) }) {
+  function material(s, ctx, { ask, id = "", titles = true, names: known = false, own = false, days = [], day = "", isOwn = (x) => Boolean(x.life) }) {
     const one = ASKS.find((x) => x.id === ask) || ASKS.at(-1), today = Lead.todayOf(s, ctx), needs = one.needs, m = names(s), lines = [], clean = (x, most = 160) => { const y = str(String(x || ""), most).replace(/[<>`]/g, " "); return known ? y : m.hide(y); };
     const tag = (kind, x) => (kind === "people" ? `person:${m.all.findIndex((y) => y.id === x.id) + 1}` : code(kind, x.id)), okay = (x) => own || !isOwn(x), title = (x) => (titles ? `: ${clean(x.title || x.name)}` : ""), who = (pid) => (pid === "me" || !pid ? "me" : s.people[pid] ? `${tag("people", s.people[pid])}${known ? ` (${str(s.people[pid].name, 60)})` : ""}` : "somebody"), at = (min) => clockText(min);
     const row = (x, more = "") => { const due = dueOf(s, x), v = isOpen(x) ? LeadValue.weigh(s, x, ctx) : null, n = Lead.need(s, x), plan = (x.sessions || []).filter((y) => !y.done && y.date >= today).slice(0, 3).map((y) => `${y.date} ${at(y.from)}`), wait = isOpen(x) ? Lead.waitsFor(s, x)[0] : ""; return `- ${tag("items", x)}${title(x)} [${[due && `due ${due}`, n.sure ? `${n.mins} min` : "length unknown", v?.worth ? `worth ${v.worth}` : "worth unknown", x.urgent && "urgent", v?.crit && "critical risk", !isMine(x) && `with ${who(x.owner)}`, s.projects[x.project] && live(s.projects[x.project]) && tag("projects", s.projects[x.project]), plan.length && `planned ${plan.join(" and ")}`, wait && s.items[wait] && `waits for ${tag("items", s.items[wait])}`, !wait && ["waiting", "blocked"].includes(x.state) && `waits${titles && x.wait ? ` for ${clean(x.wait, 80)}` : ""}`, isOwn(x) && "personal", more].filter(Boolean).join(", ")}]`; };
     const part = (name, list, none = "") => { if (list.length || none) lines.push(`${name}:`, ...(list.length ? list : [none]), ""); }, dayLine = (d) => `- ${d.date} (${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][Lead.weekday(d.date)]}): ${d.off ? "day off" : `working hours ${at(d.from)}-${at(d.to)}; meetings: ${d.meets.length ? d.meets.map((x) => `${at(x.from)}-${at(x.from + (x.mins || 30))}${titles ? ` ${clean(x.title, 80)}` : ""}`).join(", ") : "none"}; free: ${d.free.length ? d.free.map((x) => `${at(x.from)}-${at(x.from + x.mins)}`).join(", ") : "nothing"}`}`;
-    if (needs.includes("today")) part("Today", days.slice(0, 1).map(dayLine)); if (needs.includes("week")) part("The next days", days.map(dayLine));
+    const that = days.find((d) => d.date === day) || days[0], other = that && that.date !== today; if (needs.includes("today")) part(other ? "The day to plan" : "Today", that ? [dayLine(that)] : []); if (needs.includes("week")) part("The next days", days.map(dayLine));
     if (needs.includes("project") && s.projects[id]) { const p = s.projects[id], h = LeadProject.health(s, p, ctx), work = LeadProject.workOf(s, id).filter(okay); part("The project", [`- ${tag("projects", p)}${title(p)} [${[LeadProject.STAND[h.on], p.start && `began ${p.start}`, p.end && `ends ${p.end}`, titles && p.outcome && `result: ${clean(p.outcome, 300)}`].filter(Boolean).join(", ")}]`]); part("Milestones", (p.milestones || []).map((x, i) => `- ${titles ? clean(x.name) : `milestone ${i + 1}`}: ${x.done ? "reached" : x.due ? `due ${x.due}` : "no day"}`)); part("Its open tasks", work.filter(isOpen).slice(0, TASKS).map((x) => row(x)), "- none"); part("Done lately", work.filter((x) => x.state === "done").slice(-8).map((x) => `- ${titles ? clean(x.title) : "a task"}`)); part("Decisions and risks", [...LeadProject.decisions(s, p), ...LeadProject.risksOf(s, p)].map((x) => `- ${x.type}${titles ? `: ${clean(x.title)}` : ""}${x.due ? `, needed ${x.due}` : ""}${x.grave ? ", critical" : ""}`)); }
     if (needs.includes("task") && s.items[id]) { const x = s.items[id]; part("The task", [row(x), ...(titles ? (x.list || []).slice(0, 20).map((c) => `  - point: ${clean(c.text)}${c.done ? " (done)" : ""}`) : [])]); part("Its steps so far", kidsOf(s, id).filter((y) => y.state !== "cancelled").map((y) => row(y, y.state === "done" ? "done" : ""))); }
     if (needs.includes("person") && s.people[id]) { const p = s.people[id], all = Object.values(s.items).filter((x) => live(x) && x.owner === id && okay(x)); part("The person", [`- ${who(id)}${p.skills?.length ? `, skills: ${p.skills.map((x) => clean(x, 60)).join(", ")}` : ""}`]); part("What they work on", all.filter(isOpen).slice(0, 30).map((x) => row(x)), "- nothing is noted"); part("What they finished in the last 30 days", all.filter((x) => x.state === "done" && x.doneDay >= plus(today, -30)).slice(-15).map((x) => `- ${titles ? clean(x.title) : "a task"} (${x.doneDay})`)); }
@@ -16956,7 +16961,7 @@ ${FORM}`;
     if (needs.includes("people")) part("People who could take something", m.all.slice(0, 25).map((p) => { const l = Lead.loadOf(s, p.id, today, ctx); return `- ${who(p.id)}: skills ${(p.skills || []).map((x) => clean(x, 60)).join(", ") || "not known"}; ${l.open === null ? "free time not known" : `about ${Math.max(0, l.open)} min free this week`}, ${l.count} open tasks`; }), "- nobody is in my list yet");
     if (needs.includes("past")) { const from = plus(today, -14), done = Object.values(s.items).filter((x) => live(x) && x.state === "done" && x.doneDay >= from && okay(x) && isMine(x)), slip = Object.values(s.items).filter((x) => isOpen(x) && isMine(x) && okay(x) && ((dueOf(s, x) && dueOf(s, x) < today) || (x.sessions || []).some((y) => !y.done && y.date < today && y.date >= from))), meet = {}; for (let i = 14; i > 0; i--) { const d = plus(today, -i), mins = [...(s.days[d]?.busy || []).filter((x) => own || !x.life).map((x) => x.to - x.from), ...Object.values(s.meetings).filter((x) => live(x) && x.date === d && (own || !x.life)).map((x) => x.mins || 30)]; if (mins.length) meet[d] = [mins.length, mins.reduce((a, b) => a + b, 0)]; }
       part("Meetings of the last two weeks", Object.entries(meet).map(([d, [n, mins]]) => `- ${d}: ${n} meetings, ${mins} min`), "- none are noted"); part("Finished in the last two weeks", done.slice(-30).map((x) => `- ${titles ? clean(x.title) : "a task"} [${[x.doneDay, x.effort && `${x.effort} min`, x.worth ? `worth ${x.worth}` : "worth unknown"].filter(Boolean).join(", ")}]`), "- nothing is noted"); part("Planned but not done", slip.slice(0, 20).map((x) => row(x)), "- nothing"); }
-    return { text: lines.join("\n").trim(), hide: known ? (x) => x : m.hide, today, one };
+    return { text: lines.join("\n").trim(), hide: known ? (x) => x : m.hide, today, one: other && needs.includes("today") ? { ...one, ask: one.ask.replace("Plan my day.", `Plan ${that.date} for me, not today.`) } : one };
   }
   /* The whole text that is copied. set: the rules are kept over there already, so only the form is repeated. */
   function question(mat, { words = "", language = "", now = "" } = {}) { const say = mat.hide(words.trim()); return `${mat.one.ask}${say ? `${mat.one.ask ? "\n\n" : ""}${mat.one.ask ? "What I want to add: " : ""}${say}` : ""}\n\nToday is ${mat.today}${now ? `, ${now}` : ""}.${language ? ` Answer in ${language}.` : ""}\n\nMy notes:\n${mat.text}\n\nRules:\n${RULES}\n\n${FORM}`; }
@@ -22317,22 +22322,29 @@ function shareOpen() {
 function shareDays(base, own) {
   const out = []; for (let i = 0, d = base.today; out.length < 5 && i < 14; i++, d = Lead.plus(d, 1)) { const x = dayHolds(d, base), off = Boolean(x.hours.off); if (off && i) continue; const now = i ? 0 : planClock(); out.push({ date: d, off, from: Math.max(x.hours.from, i ? 0 : Math.min(now, x.hours.to)), to: x.hours.to, meets: x.meets.filter((m) => m.from !== undefined && (own || !lookOwn(m))).map((m) => ({ from: m.from, mins: m.mins, title: m.title })), free: off ? [] : planLine({ ...x, list: x.list.filter((y) => y.kind !== "item") }, base.today).filter((y) => y.free).map((y) => ({ from: y.from, mins: y.free })) }); } return out;
 }
-function shareStuff(ask, id = "") { const base = planBase(), o = shareSet(), isOwn = (x) => (x.title !== undefined && x.sessions !== undefined ? lookOwn({ kind: "item", one: x }) : Boolean(x.life)); return LeadShare.material(base.s, base.ctx || leadCtx(), { ask, id, titles: o.titles, names: o.names, own: o.own && !privHidden(), days: shareDays(base, o.own && !privHidden()), isOwn }); }
+function shareStuff(ask, id = "") { const base = planBase(), o = shareSet(), isOwn = (x) => (x.title !== undefined && x.sessions !== undefined ? lookOwn({ kind: "item", one: x }) : Boolean(x.life)); return LeadShare.material(base.s, base.ctx || leadCtx(), { ask, id, titles: o.titles, names: o.names, own: o.own && !privHidden(), days: shareDays(base, o.own && !privHidden()), day: share1.day, isOwn }); }
 function shareThings(what) {
   const s = leadState(), own = shareSet().own && !privHidden(); if (what === "project") return Object.values(s.projects).filter((p) => Lead.live(p) && p.state !== "done" && (own || !projPrivate(p))).map((p) => [p.id, p.name]).sort((a, b) => a[1].localeCompare(b[1])); if (what === "person") return Object.values(s.people).filter(Lead.live).map((p) => [p.id, p.name]).sort((a, b) => a[1].localeCompare(b[1]));
   if (what === "meeting") { const seen = new Set(), today = leadToday(); return Object.values(s.meetings).filter((m) => Lead.live(m) && m.date >= Lead.plus(today, -7) && (own || !lookOwn({ kind: "meet", ...m }))).sort((a, b) => Number(a.date < today) - Number(b.date < today) || (a.date < today ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || (a.from || 0) - (b.from || 0)).filter((m) => { const k = `${m.date < today} ${Lead.words(m.title)}`; return !seen.has(k) && seen.add(k); }).map((m) => [m.id, `${m.title}, ${leadDay(m.date)}`]); }
   return Lead.ranked(s, leadCtx()).map((x) => (x.item.parent ? s.items[x.item.parent] : x.item)).filter((x, i, all) => all.indexOf(x) === i && (own || !lookOwn({ kind: "item", one: x }))).map((x) => [x.id, x.title]);
 }
+/* Which day is planned: the one on the page, or the next one with free time when the hours of work are over. */
+const shareDayOf = (days) => (days.find((d) => d.date === (tab === "today" ? planDate() : leadToday()) && d.free.length) || days.find((d) => d.free.length) || days[0])?.date || "";
+/* The way to ChatGPT without copying, said where one would copy (direct.js). */
+function shareDirect() {
+  if (shareSet().ai !== "chatgpt" || !OWN_APP || drOn() || phoneKind()) return null; const box = el("p", "row"), here = drHere() && dr1.state, go = leadButton(here ? t("Continue with ChatGPT") : t("Show me how"), () => (here ? drSignIn(go) : leadOpen(t("ChatGPT answers directly"), (body) => body.append(drHere() ? drCard() : drHow()))), here ? "" : "link"); go.id = "dr-way"; box.append(el("span", "soft", here ? t("Sign in once, and the answer comes straight back here.") : t("Tired of copying? ChatGPT can answer right here, with a small program on this computer.")), go); return box;
+}
 function shareAsk(ask, id = "", words = "") {
-  const x = LeadShare.ASKS.find((y) => y.id === ask), things = x.pick ? shareThings(x.pick) : []; if (x.pick && !things.length) return toast({ project: t("There is no project yet."), person: t("Nobody is in your people list yet."), task: t("There is no open task yet."), meeting: t("No meeting has a page yet. Tap one in your day and choose Get ready.") }[x.pick]); Object.assign(share1, { ask, id: things.some(([y]) => y === id) ? id : things[0]?.[0] || "", words });
+  const x = LeadShare.ASKS.find((y) => y.id === ask), things = x.pick ? shareThings(x.pick) : []; if (x.pick && !things.length) return toast({ project: t("There is no project yet."), person: t("Nobody is in your people list yet."), task: t("There is no open task yet."), meeting: t("No meeting has a page yet. Tap one in your day and choose Get ready.") }[x.pick]); Object.assign(share1, { ask, id: things.some(([y]) => y === id) ? id : things[0]?.[0] || "", words }); const days = x.needs?.includes("today") ? shareDays(planBase(), shareSet().own && !privHidden()) : []; share1.day = days.some((d) => d.date === share1.day) && share1.kept ? share1.day : shareDayOf(days); share1.kept = false;
   leadOpen(t(x.name), (body) => {
     const text = el("textarea"), say = el("textarea"), go = el("div", "row"), direct = drOn() && shareSet().ai === "chatgpt", part = (title, ...nodes) => { const sec = el("section", "share-part"); sec.append(el("h3", "", title), ...nodes); body.append(sec); return sec; }, fill = () => { text.value = LeadShare.question(shareStuff(ask, share1.id), { words: say.value, language: words.language || "", now: `${nice(leadToday(), { weekday: "long" })}, ${hourText(planClock())}` }); }, first = [];
     if (x.pick) { const label = el("label", "share-pick", { project: t("Which project?"), person: t("With whom?"), task: t("Which task?"), meeting: t("Which meeting?") }[x.pick]), pick = label.appendChild(el("select")); pick.id = "share-pick"; things.forEach(([y, name]) => { const o = pick.appendChild(el("option", "", planTitle(name, 70))); o.value = y; }); pick.value = share1.id; pick.onchange = (event) => { event.stopPropagation(); share1.id = pick.value; fill(); }; first.push(label); }
+    if (days.length > 1) { const label = el("label", "share-pick", t("Which day?")), pick = label.appendChild(el("select")); pick.id = "share-day"; days.forEach((d) => { const o = pick.appendChild(el("option", "", `${d.date === leadToday() ? t("Today") : nice(d.date, { weekday: "long" })}${d.free.length ? "" : `, ${t("no free time left")}`}`)); o.value = d.date; }); pick.value = share1.day; pick.onchange = (event) => { event.stopPropagation(); share1.day = pick.value; fill(); }; first.push(label); }
     say.id = "share-words"; say.rows = 2; say.maxLength = 2000; say.value = words; say.placeholder = x.id === "own" ? t("Your question") : t("Anything to add? For example what worries you"); say.setAttribute("aria-label", say.placeholder); say.oninput = (event) => { event.stopPropagation(); share1.words = say.value; fill(); }; first.push(say); part(x.id === "own" ? t("Your question") : t("Your question, ready to go"), ...(x.ask ? [el("p", "soft", t(x.about))] : []), ...first);
     const marks = el("div", "share-marks"), mark = (key, name, off = false) => { const label = marks.appendChild(el("label")), box = label.appendChild(el("input")); box.type = "checkbox"; box.checked = !off && shareSet()[key]; box.disabled = off; box.dataset.mark = key; box.onchange = async (event) => { event.stopPropagation(); await shareKeep({ [key]: box.checked }); fill(); }; label.append(name); }; mark("titles", t("The words of titles")); mark("names", t("Names of colleagues")); mark("own", t("Personal things"), privHidden());
-    text.id = "share-text"; text.rows = innerWidth < 600 ? 7 : 9; text.setAttribute("aria-label", direct ? t("What is sent") : t("What is copied")); text.oninput = (event) => event.stopPropagation(); fill(); const run = leadButton(t("Ask {name}", { name: shareName() }), () => (text.value.trim() ? drRun(t(x.name), [{ role: "user", content: text.value }]) : text.focus()), "main"); run.id = "dr-ask"; go.append(direct ? run : shareGo(() => text.value, text), leadButton(t("Only copy"), () => shareCopy(text.value, text), "link")); part(t("What goes with it"), marks, text, el("p", "soft", direct ? t("Exactly this text goes to OpenAI, and you can change it. It counts towards your ChatGPT plan. Take out what your employer keeps secret.") : t("Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.")), go);
+    text.id = "share-text"; text.rows = innerWidth < 600 ? 7 : 9; text.setAttribute("aria-label", direct ? t("What is sent") : t("What is copied")); text.oninput = (event) => event.stopPropagation(); fill(); const run = leadButton(t("Ask {name}", { name: shareName() }), () => (text.value.trim() ? drRun(t(x.name), [{ role: "user", content: text.value }]) : text.focus()), "main"); run.id = "dr-ask"; go.append(direct ? run : shareGo(() => text.value, text), leadButton(t("Only copy"), () => shareCopy(text.value, text), "link")); part(t("What goes with it"), marks, text, el("p", "soft", direct ? t("Exactly this text goes to OpenAI, and you can change it. It counts towards your ChatGPT plan. Take out what your employer keeps secret.") : t("Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.")), go, ...[shareDirect()].filter(Boolean));
     if (!direct) part(t("Bring the answer back"), ...shareAnswer());
-  }, { again: () => shareAsk(ask, share1.id, share1.words) });
+  }, { again: () => { share1.kept = true; shareAsk(ask, share1.id, share1.words); } });
 }
 /* ---- The answer ---- */
 function shareAnswer() {
@@ -22808,7 +22820,7 @@ function drRun(title, talk) {
   const stop = new AbortController(), began = Date.now(), text = el("p", "share-talk"), note = el("p", "soft"), row = el("div", "row"), again = leadButton(t("Ask once more"), () => drRun(title, talk), "main"), halt = leadButton(t("Stop"), () => { stop.abort(); drBackTo(); }), clock = setInterval(() => { note.textContent = t("{name} is answering, {n} seconds", { name: shareName(), n: Math.round((Date.now() - began) / 1000) }); }, 1000); text.id = "dr-text"; note.id = "dr-note"; note.setAttribute("role", "status"); text.hidden = true; again.hidden = true; note.textContent = t("{name} is reading your question", { name: shareName() }); row.append(again, halt); leadOpen(title, (body) => body.append(text, note, row)); const sheet = lead.sheet; sheet.end = () => { clearInterval(clock); stop.abort(); };
   return drStream(talk, { signal: stop.signal, onText: (x) => { const now = drPlain(x.text); if (now) { text.hidden = false; text.textContent = now; } } }).then((got) => { if (lead.sheet !== sheet) return; clearInterval(clock); sheet.end = null; dr1.talk = [...talk, { role: "assistant", content: got.text }]; if (!shareRows(got.text)) drSaid(title, got.text); }, (error) => { clearInterval(clock); if (lead.sheet !== sheet || error?.code === "cancelled") return; sheet.end = null; note.className = "lead-wrong"; note.setAttribute("role", "alert"); note.textContent = why(error); again.hidden = false; halt.textContent = t("Back"); if (error?.reason === "usage_limit") row.append(drUsage()); });
 }
-const drBackTo = () => (share1.ask ? shareAsk(share1.ask, share1.id, share1.words) : shareOpen());
+const drBackTo = () => (share1.kept = true, share1.ask ? shareAsk(share1.ask, share1.id, share1.words) : shareOpen());
 /* An answer without a list of changes. */
 function drSaid(title, answer) { leadOpen(title, (body) => { const row = el("div", "row"); row.append(leadButton(t("Done"), () => leadClose(true), "main"), leadButton(t("Make tasks of it"), () => { leadClose(true); openDump(drPlain(answer).slice(0, 8000), false); }), leadButton(t("Back"), drBackTo, "link")); body.append(el("p", "share-talk", drPlain(answer)), drMore(title), row); }); }
 /* Asking on: the whole talk goes along, since nothing of it is kept over there. */
