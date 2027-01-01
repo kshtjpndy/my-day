@@ -431,6 +431,7 @@ const WORDS = [
  "Before, after, and the bridge",
  "Before, target and result, without confidential figures",
  "Before, target, what was measured, and a report",
+ "Before: {what}. Changed so that both fit together.",
  "Begin",
  "Begin a talk only for planning",
  "Begin again",
@@ -463,7 +464,6 @@ const WORDS = [
  "Board",
  "Bold",
  "Both",
- "Both devices changed the same thing. The later one counts. This is what the other one said.",
  "Both follow Microsoft's rules for files, but I haven't been able to try them in a real PowerPoint yet. If yours offers to repair the file, switch them off and save it again.",
  "Both say the same again.",
  "Boxes with sharp corners",
@@ -508,6 +508,7 @@ const WORDS = [
  "Business leader",
  "Business teams",
  "Busy",
+ "Busy times",
  "By",
  "By project",
  "By when",
@@ -833,6 +834,7 @@ const WORDS = [
  "Delete with its subtasks",
  "Delete: {name}",
  "Deleted",
+ "Deleted on one device, changed on the other. It stays.",
  "Deleted tasks",
  "Deleted tasks: 1",
  "Deleted tasks: {n}",
@@ -884,6 +886,7 @@ const WORDS = [
  "Done at work",
  "Done at work, your own account",
  "Done in twelve weeks",
+ "Done on the day",
  "Done this week",
  "Done today",
  "Done, but still in your calendar",
@@ -2432,6 +2435,7 @@ const WORDS = [
  "Now: {old}",
  "Now: {what}",
  "Number them, one after the other",
+ "OK",
  "Observed result",
  "Ocean",
  "Off track",
@@ -2656,6 +2660,7 @@ const WORDS = [
  "PDF with my notes",
  "Pages",
  "Part",
+ "Part of",
  "Part of a bigger goal",
  "Part of showing the value",
  "Parts appear one by one",
@@ -2708,6 +2713,7 @@ const WORDS = [
  "Pictures couldn't be sent, so the reader got only the words on the slides, not how they look. It was Claude and not a person.",
  "Pictures on slides aren't in a copy: {n}. Keep those files yourself.",
  "Pilot begins",
+ "Place in the order",
  "Place {n} of {m}",
  "Places for the day",
  "Plan",
@@ -2808,6 +2814,7 @@ const WORDS = [
  "Proudest result",
  "Public figures, from {source}: {list}. Open the source once before anyone sees this.",
  "Public holiday",
+ "Purpose",
  "Put 1 meeting into the day",
  "Put after the end: {name}",
  "Put all {n} into the backlog",
@@ -2828,6 +2835,7 @@ const WORDS = [
  "Put it under another task",
  "Put mine back there",
  "Put my habits into it",
+ "Put off until",
  "Put the slides into our template",
  "Put them into my calendar",
  "Put together from what you noted. What isn't known is said.",
@@ -2918,6 +2926,7 @@ const WORDS = [
  "Research",
  "Responsibilities now",
  "Rest well. Tomorrow only the small versions count.",
+ "Result",
  "Result not known",
  "Result {n}",
  "Result: {what}",
@@ -3149,6 +3158,7 @@ const WORDS = [
  "Situation, task, action, result",
  "Size on this computer",
  "Skill it shows",
+ "Skills",
  "Skip",
  "Skip this question. I work it out from your topic",
  "Skipped",
@@ -3565,6 +3575,7 @@ const WORDS = [
  "The last month was the best one",
  "The last step is the goal",
  "The last weeks. A full bar: the habit as often as you meant, or three tasks done.",
+ "The later change counts. You can still see the other one here.",
  "The later ones too",
  "The leaders agree to a trial",
  "The lengths and days are proposals. Change what isn't right, and take the tick off what you don't want.",
@@ -3610,6 +3621,7 @@ const WORDS = [
  "The ones before",
  "The options aren't recorded",
  "The order doesn't carry the thought",
+ "The other device said: {what}",
  "The other parts stay one line each",
  "The outline stands: {n} headlines for {time}.",
  "The outline: {n} headlines",
@@ -4045,6 +4057,7 @@ const WORDS = [
  "Turn it on",
  "Twelve parts are the most. Take one out first.",
  "Twelve weeks",
+ "Two devices changed the same thing.",
  "Two directions",
  "Two minutes",
  "Two minutes at the door",
@@ -4490,6 +4503,7 @@ const WORDS = [
  "Who decides on your next step, and do they know your goal?",
  "Who decides what, and when you check in",
  "Who decides, by role",
+ "Who does it",
  "Who does it: {title}",
  "Who does it?",
  "Who does what, until when, and when do we look again?",
@@ -5305,6 +5319,7 @@ const WORDS = [
  "{n} of {total} skills at the level you need. Training sessions in the last 7 days: {sessions}.",
  "{n} of {total} slides are finished and kept.",
  "{n} of {total} slides are written.",
+ "{n} older ones are no longer kept.",
  "{n} on {day}",
  "{n} on {m} days, {time} in all.",
  "{n} open points are ticked too.",
@@ -5314,6 +5329,7 @@ const WORDS = [
  "{n} others stay where they are, beside it.",
  "{n} overdue",
  "{n} points are still open.",
+ "{n} private ones are shown after work.",
  "{n} questions answered",
  "{n} records",
  "{n} records are here now.",
@@ -5529,7 +5545,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "38ec24a92a";
+const BUILD = "e7cfb578f8";
 ;
 /* schema.js */
 "use strict";
@@ -22443,18 +22459,30 @@ const Sync = (() => {
   const plain = (x) => Boolean(x) && typeof x === "object" && !Array.isArray(x), has = (o, k) => Object.prototype.hasOwnProperty.call(o, k), same = (a, b) => (a === undefined) === (b === undefined) && Lead.same(a) === Lead.same(b);
   const MAPS = ["pins", "snooze", "imports"], STAY = /^(work|workparts|drafts|pulses)\//; // what never travels as a plain note: the workspace goes record by record, and slides being made belong to one page
   /* Lists that are a set of names. In every other list the places matter, so it is taken whole. */
-  const SETS = ["deps", "people", "ticks", "off"], LATEST = ["at", "updated", "seen", "minsAt", "latest"];
+  const SETS = ["deps", "people", "ticks", "off"], LATEST = ["at", "updated", "upd", "seen", "minsAt", "latest"];
   /* Fields that only make sense together: they all come from the side whose first one counts. */
   const TOGETHER = [["state", "doneAt", "doneDay", "waived", "took"], ["owner", "give"]];
+  /* A time is one piece: the day of one device with the hour of the other was never meant by anybody. In each row the parts that may come from two sides if each side changed only its own: moved here, made longer there. */
+  const PIECES = [[/\/sessions\/[^/]+$|^w:meetings\/[^/]+$/, "when", ["date", "from"], ["mins"]], [/^w:series\/[^/]+$/, "every", ["every", "anchor", "on", "nth", "weekend"]], [/^w:series\/[^/]+$/, "when", ["from", "mins"]]];
+  /* What only the app counts. Two devices may differ there without anybody having said anything. */
+  const OWN = ["at", "updated", "upd", "seen", "minsAt", "latest", "begun", "rev", "doneAt", "doneDay", "took", "by", "history", "sources"], QUIET = /^(logs|w:bin|w:imports|w:v)(\/|$)|^coach\/views\/(use|open|last|pick|ask|size|fit|snap|still|shut|day)|^coach\/calendar\/(seen|asked|leave)|^coach\/life\/(copied|later|since)/;
+
+  /* ---- What is told ---- */
+  /* Every value a person set and that doesn't count goes on a list: where, what counts, what the other device said. gone: one of them had deleted it. fit: both counted, but not together (repair). */
+  const tell = (lost, x) => { const key = x.at.split("/"); if (lost && !QUIET.test(x.at) && !key.slice(1).some((k, i) => OWN.includes(k) && !(k === "at" && i === key.length - 2 && [x.kept, x.other].some((y) => typeof y === "string")))) lost.push(x); };
+  /* What a side said, as words. */
+  const said = (x) => (typeof x === "string" ? x : Array.isArray(x) ? x.map(said).filter(Boolean).join(" · ") : plain(x) ? [Number.isInteger(x.from) && Number.isInteger(x.to) ? `${Lead.clockText(x.from)}–${Lead.clockText(x.to)}` : "", ...Object.entries(x).filter(([k]) => !["id", "at", "role", "state", "status", "level", "by", "history"].includes(k)).map(([, y]) => said(y))].filter(Boolean).join(" · ") : "");
+  const took = (x, keys) => Object.fromEntries(keys.filter((k) => x[k] !== undefined).map((k) => [k, x[k]])), val = (x) => (x === undefined ? null : plain(x) && isDate(x.date) && "from" in x ? took(x, ["date", "from", "mins"]) : x && typeof x === "object" ? (said(x) || (Array.isArray(x) ? x.filter((y) => typeof y === "number").join(" · ") : "")).slice(0, 4000) : x), isDate = (x) => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x);
+  /* One side took something away, the other changed it: it stays. A whole thing was deleted, a single value was emptied. */
+  const stays = (at, x, lost) => { if (plain(x) && (typeof x.id === "string" || at.split("/").length === 2)) tell(lost, { at, kept: val(x), other: null, gone: true }); else tell(lost, { at, kept: val(x), other: null }); return x; };
+  /* All that other changed and that doesn't count, when one side was taken whole. */
+  const differ = (base, kept, other, at, lost) => { if (same(other, base) || same(other, kept)) return; if (plain(kept) && plain(other)) { for (const k of new Set([...Object.keys(kept), ...Object.keys(other)])) differ(plain(base) ? base[k] : undefined, kept[k], other[k], `${at}/${k}`, lost); return; } tell(lost, { at, kept: val(kept), other: val(other) }); };
 
   /* ---- Combining ---- */
   function pick(mine, theirs, late, at, lost) {
     if (typeof mine === "string" && typeof theirs === "string") { if (mine && theirs && mine.length > 12 && theirs.includes(mine)) return theirs; if (mine && theirs && theirs.length > 12 && mine.includes(theirs)) return mine; }
-    const [kept, other] = late ? [mine, theirs] : [theirs, mine]; if (typeof other === "string" && other && typeof kept === "string") lost?.push({ at, kept, other }); return kept;
+    const [kept, other] = late ? [mine, theirs] : [theirs, mine]; tell(lost, { at, kept: val(kept), other: val(other) }); return kept;
   }
-  /* What a side said, as words for the list of what was changed on both. */
-  const said = (x) => (typeof x === "string" ? x : Array.isArray(x) ? x.map(said).filter(Boolean).join(" · ") : plain(x) ? Object.entries(x).filter(([k]) => !["id", "at", "role", "state"].includes(k)).map(([, y]) => said(y)).filter(Boolean).join(" · ") : "");
-  const kept2 = (at, kept, other, lost) => { const text = said(Array.isArray(other) && Array.isArray(kept) ? other.filter((x) => !kept.some((y) => same(x, y))) : other).slice(0, 4000); if (text) lost?.push({ at, kept: said(kept).slice(0, 4000), other: text }); };
   function lists(base, mine, theirs, late, at, lost) {
     const all = [...mine, ...theirs], old = Array.isArray(base) ? base : []; if (all.length && all.every((x) => plain(x) && typeof x.id === "string") && [mine, theirs].every((x) => new Set(x.map((y) => y.id)).size === x.length)) {
       const by = (list) => new Map(list.map((x) => [x.id, x])), [b, m, o] = [by(old.filter(plain)), by(mine), by(theirs)], [first, second] = late ? [mine, theirs] : [theirs, mine];
@@ -22462,24 +22490,28 @@ const Sync = (() => {
     }
     const key = at.split("/"); if (all.every((x) => typeof x === "string") && (at.startsWith("w:pins/") || key.slice(-2).some((x) => SETS.includes(x)))) { const gone = old.filter((x) => !mine.includes(x) || !theirs.includes(x)), [first, second] = late ? [mine, theirs] : [theirs, mine]; return [...new Set([...first, ...second])].filter((x) => !gone.includes(x)); }
     if (key.at(-1) === "turns") { let n = 0; while (n < mine.length && n < theirs.length && same(mine[n], theirs[n])) n++; const [first, second] = late ? [theirs, mine] : [mine, theirs]; return [...first, ...second.slice(n)]; } // a talk that went on here and there: both, one after the other
-    const [kept, other] = late ? [mine, theirs] : [theirs, mine]; kept2(at, kept, other, lost); return kept;
+    const [kept, other] = late ? [mine, theirs] : [theirs, mine]; const only = other.filter((x) => !kept.some((y) => same(x, y))); tell(lost, { at, kept: val(kept), other: said(only) ? val(only) : val(other) }); return kept;
   }
   /* late: this device changed it last. A deletion never wins over a change. */
   function three(base, mine, theirs, late, at = "", lost = null) {
-    if (same(mine, theirs) || same(theirs, base)) return mine; if (same(mine, base)) return theirs; if (mine === undefined) return theirs; if (theirs === undefined) return mine;
+    if (same(mine, theirs) || same(theirs, base)) return mine; if (same(mine, base)) return theirs; if (mine === undefined) return stays(at, theirs, lost); if (theirs === undefined) return stays(at, mine, lost);
     if (Array.isArray(mine) && Array.isArray(theirs)) return lists(base, mine, theirs, late, at, lost); if (!plain(mine) || !plain(theirs)) return pick(mine, theirs, late, at, lost);
     const old = plain(base) ? base : {}, out = {}, done = new Set();
-    if (/^w:items\/[^/]+$/.test(at)) for (const set of TOGETHER) { const [lead] = set, m = !same(mine[lead], old[lead]), o = !same(theirs[lead], old[lead]); if (!m && !o) continue; const from = m && o && !same(mine[lead], theirs[lead]) ? (late ? mine : theirs) : m && !o ? mine : o && !m ? theirs : null; if (from) for (const k of set) { done.add(k); if (from[k] !== undefined) out[k] = from[k]; } }
+    if (/^w:items\/[^/]+$/.test(at)) for (const set of TOGETHER) { const [lead] = set, m = !same(mine[lead], old[lead]), o = !same(theirs[lead], old[lead]); if (!m && !o) continue; const from = m && o && !same(mine[lead], theirs[lead]) ? (late ? mine : theirs) : m && !o ? mine : o && !m ? theirs : null; if (from) { const other = from === mine ? theirs : mine; for (const k of set) { done.add(k); if (from[k] !== undefined) out[k] = from[k]; if (!same(other[k], old[k]) && !same(other[k], from[k]) && (k === lead || !(m && o))) tell(lost, { at: `${at}/${k}`, kept: val(from[k]), other: val(other[k]) }); } } }
+    for (const [where, name, ...pieces] of PIECES) if (where.test(at)) {
+      const keys = pieces.flat(), off = (a, b, list) => list.some((k) => !same(a[k], b[k])), clash = pieces.some((p) => off(mine, old, p) && off(theirs, old, p) && off(mine, theirs, p)), [first, second] = late ? [mine, theirs] : [theirs, mine];
+      for (const p of pieces) { const from = clash ? first : off(mine, old, p) ? mine : theirs; for (const k of p) { done.add(k); if (from[k] !== undefined) out[k] = from[k]; } } if (clash) tell(lost, { at: `${at}/${name}`, kept: took(first, keys), other: took(second, keys) });
+    }
     for (const k of new Set([...Object.keys(mine), ...Object.keys(theirs)])) { if (done.has(k)) continue; const [b, m, o] = [old[k], mine[k], theirs[k]]; let x;
-      if (k === "rev" && Number.isInteger(m) && Number.isInteger(o)) x = same(m, b) ? o : same(o, b) ? m : Math.max(m, o) + 1; else if (LATEST.includes(k) && typeof m === typeof o && (typeof m === "number" || typeof m === "string")) x = m > o ? m : o; else x = three(b, m, o, late, `${at}/${k}`, lost); if (x !== undefined) out[k] = x; }
+      if (k === "rev" && Number.isInteger(m) && Number.isInteger(o)) x = same(m, b) ? o : same(o, b) ? m : Math.max(m, o) + 1; else if (LATEST.includes(k) && typeof m === typeof o && (typeof m === "number" || (k === "latest" && typeof m === "string"))) x = m > o ? m : o; else x = three(b, m, o, late, `${at}/${k}`, lost); if (x !== undefined) out[k] = x; }
     return out;
   }
   /* All units of both sides. fits: whether a note is one the app understands; if the combined one isn't, the later one is taken whole. first: this device joins, so where nothing older is known the shared notes count. */
   function merge(base, mine, theirs, { fits = () => true, first = false } = {}) {
     const out = {}, lost = []; for (const path of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
-      const [b, m, o] = [base, mine, theirs].map((x) => (has(x, path) ? x[path] : undefined)); if (m === undefined || o === undefined) { const one = m || o; if (b === undefined || !same(one[1], b[1])) out[path] = one; continue; }
-      if (same(m[1], o[1])) { out[path] = o; continue; } const late = !first && m[0] >= o[0], gone = [], body = three(b?.[1], m[1], o[1], late, path, /^(w:settings|w:v|coach\/views)$/.test(path) ? null : gone);
-      if (same(body, o[1])) { out[path] = o; lost.push(...gone); continue; } if (same(body, m[1])) { out[path] = m; lost.push(...gone); continue; } if (!fits(path, body)) { out[path] = late ? m : o; kept2(path, out[path][1], (late ? o : m)[1], lost); continue; } out[path] = [Math.max(m[0], o[0]), body]; lost.push(...gone);
+      const [b, m, o] = [base, mine, theirs].map((x) => (has(x, path) ? x[path] : undefined)); if (m === undefined || o === undefined) { const one = m || o; if (b === undefined) out[path] = one; else if (!same(one[1], b[1])) { out[path] = one; stays(path, one[1], lost); } continue; }
+      if (same(m[1], o[1])) { out[path] = o; continue; } const late = !first && m[0] >= o[0], gone = [], body = three(b?.[1], m[1], o[1], late, path, path === "w:settings" && !b ? null : gone);
+      if (same(body, o[1])) { out[path] = o; lost.push(...gone); continue; } if (same(body, m[1])) { out[path] = m; lost.push(...gone); continue; } if (!fits(path, body)) { out[path] = late ? m : o; differ(b?.[1], out[path][1], (late ? o : m)[1], path, lost); continue; } out[path] = [Math.max(m[0], o[0]), body]; lost.push(...gone);
     }
     return { units: out, lost };
   }
@@ -22509,6 +22541,9 @@ const Sync = (() => {
     }
   }
 
+  /* What repair changed in one record, for the list of what is told. */
+  const mended = (path, was, now) => ["state", "parent", "project", "milestone", "goal", "owner", "deps", "item", "person", "list", "sessions"].filter((k) => !same(was?.[k], now?.[k])).map((k) => ({ at: `${path}/${k}`, kept: now[k] ?? null, other: was[k] ?? null, fit: true }));
+
   /* ---- Into files ---- */
   /* What stands together in one file. Few files, so that nobody can tell from outside what they hold, but not one alone, so that a small change stays small. */
   const shelfOf = (path) => { if (path === "w:n") return "count"; const [name] = path.split("/"); if (["decks", "chats", "logs"].includes(name)) return path; const n = parseInt(Lead.hash(path).slice(0, 6), 36); return name === "w:items" ? `items-${n % 16}` : name === "w:bin" ? `bin-${n % 4}` : name.startsWith("w:") ? `work-${n % 8}` : `notes-${n % 8}`; };
@@ -22516,7 +22551,7 @@ const Sync = (() => {
   const isUnits = (x) => plain(x) && Object.values(x).every((u) => Array.isArray(u) && u.length === 2 && Number.isFinite(u[0]) && u[1] !== undefined && u[1] !== null);
   /* Most of the notes would go: that is asked first. A browser that lost its store must never empty the other device. */
   const emptied = (base, mine, theirs) => { const all = Object.keys(base).filter((x) => !x.startsWith("w:bin/")), gone = all.filter((x) => !has(mine, x) && has(theirs, x)).length; return gone >= 5 && gone >= all.length / 2 ? gone : 0; };
-  return { same, three, merge, unitsOf, stateOf, repair, shelfOf, shelves, isUnits, emptied, STAY };
+  return { same, three, merge, mended, unitsOf, stateOf, repair, shelfOf, shelves, isUnits, emptied, STAY };
 })();
 if (typeof module === "object") module.exports = Sync;
 ;
@@ -22585,32 +22620,33 @@ const SYNC_EMPTY = { commit: "", tree: "", etag: null, files: {} }, syncAll = (p
 /* All notes of this device as units, each with the time of its last change. A note that breaks today's rules, here or there, is left exactly as the other side has it.
    apart: what the shared place has and this device couldn't take yet, with what stood here instead (a newer version of the app wrote it, or a clock was wrong). It isn't a change made here, so it is never sent as one. */
 function syncMine(base, touch, apart = {}) {
-  const all = syncLocal(), out = {}, next = {}; for (const [path, body] of Object.entries(all)) { const old = base[path]; if (old && Sync.same(old[1], body)) { out[path] = old; continue; } const print = Lead.hash(body), was = touch[path]; next[path] = was?.[0] === print ? was : [print, Date.now()]; out[path] = [next[path][1], body]; }
-  for (const [path, had] of Object.entries(apart)) { const unit = base[path]; if (!unit) continue; const then = had ?? undefined; if (Sync.same(all[path], then)) { out[path] = unit; delete next[path]; } else out[path] = [out[path]?.[0] || Date.now(), Sync.three(then, all[path], unit[1], true, path)]; }
-  for (const [path, unit] of Object.entries(base)) if (!syncFits(path, unit[1])) out[path] = unit; out["w:v"] = base["w:v"]?.[1] >= Lead.VERSION ? base["w:v"] : [Date.now(), Lead.VERSION]; return { units: out, touch: next, real: all };
+  const all = syncLocal(), out = {}, next = {}, told = []; for (const [path, body] of Object.entries(all)) { const old = base[path]; if (old && Sync.same(old[1], body)) { out[path] = old; continue; } const print = Lead.hash(body), was = touch[path]; next[path] = was?.[0] === print ? was : [print, Date.now()]; out[path] = [next[path][1], body]; }
+  for (const [path, had] of Object.entries(apart)) { const unit = base[path]; if (!unit) continue; const then = had ?? undefined; if (Sync.same(all[path], then)) { out[path] = unit; delete next[path]; } else out[path] = [out[path]?.[0] || Date.now(), Sync.three(then, all[path], unit[1], true, path, told)]; }
+  for (const [path, unit] of Object.entries(base)) if (!syncFits(path, unit[1])) out[path] = unit; out["w:v"] = base["w:v"]?.[1] >= Lead.VERSION ? base["w:v"] : [Date.now(), Lead.VERSION]; return { units: out, touch: next, real: all, told };
 }
 const syncReady = () => Boolean(OWN_APP && loaded && syncLink() && lead.own?.s.ready && !lead.own.s.broken && !sync1.hold);
 async function syncOnce(link) {
-  const { box } = sync1; for (let tries = 0; ; tries++) {
+  const { box } = sync1; let arrived = null; for (let tries = 0; ; tries++) {
     const old = box.getItem(SYNC.base) || SYNC_EMPTY, had = syncCount(old), again = async (ms) => new Promise((go) => setTimeout(go, ms)); let base = syncAll(old), mine = syncMine(base, box.getItem(SYNC.touch) || {}, old.apart); box.setItem(SYNC.touch, mine.touch); await box.saved(); // also without a connection it is written down when something was changed
     let there = await syncRead(link, old), first = !old.commit; const theirs = syncAll(there), now2 = syncCount(there), sent = box.getItem(SYNC.sent); if (theirs["w:v"]?.[1] > Lead.VERSION) throw { sync: "newer" };
-    if (sent?.id === link.id && now2.by[link.id] >= sent.n) { base = sent.units; first = false; mine = syncMine(base, mine.touch, old.apart); } // it had arrived, only the answer hadn't
+    if (sent?.id === link.id && now2.by[link.id] >= sent.n) arrived = sent; if (arrived) { base = arrived.units; first = false; mine = syncMine(base, mine.touch, old.apart); } // it had arrived, only the answer hadn't
     const less = Object.keys(there.files).length !== now2.files + (now2.n ? 1 : 0), back = !first && (now2.n < had.n || (now2.n === had.n && there.commit !== old.commit) || (had.by[link.id] || 0) > (now2.by[link.id] || 0)) && !Sync.same(theirs, syncAll(old));
     if ((less || back) && !["mine", "theirs"].includes(sync1.sure)) { if (first) throw { sync: "odd" }; if (tries < 3) { await again(1000 * (tries + 1)); continue; } sync1.where = "there"; sync1.gone = 0; throw { sync: "asks" }; } // GitHub may answer with something old for a moment, so it is looked at again first
     if (sync1.sure === "mine") base = {}; // both sides together, and nothing goes
     else if (!first && sync1.sure !== "gone") { const n = Sync.emptied(base, mine.units, theirs); if (n) { sync1.gone = n; sync1.where = "here"; throw { sync: "asks" }; } }
     for (const [path, unit] of Object.entries(theirs)) if (!syncFits(path, unit[1])) mine.units[path] = unit; const { units, lost } = Sync.merge(base, mine.units, theirs, { fits: syncFits, first });
+    const told = [...(arrived?.told || []), ...mine.told, ...lost], typed = {}; // all that is told at the end, also when the answer never comes
     // What two sound workspaces make together is made sound first, so that every device gets the same
-    const joined = Sync.stateOf(Object.fromEntries(Object.entries(units).filter(([path]) => path.startsWith("w:")).map(([path, x]) => [path, x[1]])), lead.own.s.state, []); for (const [path, body] of Object.entries(Sync.unitsOf(joined.state))) if (units[path] && !Sync.same(units[path][1], body)) units[path] = [Date.now(), body];
-    const { real } = mine, want = (path) => units[path]?.[1], turn = (path, now) => (Sync.same(now, real[path]) ? want(path) : Sync.three(real[path], now, want(path), true, path)); // typed in the last seconds: that stays, and goes out with the next round
+    const joined = Sync.stateOf(Object.fromEntries(Object.entries(units).filter(([path]) => path.startsWith("w:")).map(([path, x]) => [path, x[1]])), lead.own.s.state, []); for (const [path, body] of Object.entries(Sync.unitsOf(joined.state))) if (units[path] && !Sync.same(units[path][1], body)) { told.push(...Sync.mended(path, units[path][1], body)); units[path] = [Date.now(), body]; }
+    const { real } = mine, want = (path) => units[path]?.[1], turn = (path, now) => (Sync.same(now, real[path]) ? want(path) : Sync.three(real[path], now, want(path), true, path, typed[path] = [])); // typed in the last seconds: that stays, and goes out with the next round
     /* Written down before it goes: if the app is closed before the answer comes, the next round knows what the shared place has from here. */
-    const before = async (n) => { if (!syncIs(link)) throw { sync: "ended" }; const known = {}; for (const path of new Set([...Object.keys(base), ...Object.keys(units)])) { const unit = Sync.same(real[path], want(path)) || path === "w:v" ? units[path] : base[path]; if (unit) known[path] = unit; } box.setItem(SYNC.sent, { id: link.id, n, units: known }); await box.saved(); };
+    const before = async (n) => { if (!syncIs(link)) throw { sync: "ended" }; const known = {}; for (const path of new Set([...Object.keys(base), ...Object.keys(units)])) { const unit = Sync.same(real[path], want(path)) || path === "w:v" ? units[path] : base[path]; if (unit) known[path] = unit; } box.setItem(SYNC.sent, { id: link.id, n, units: known, told }); await box.saved(); };
     try { there = await syncWrite(link, there, units, Math.max(now2.n, had.n) + 1, before); } catch (e) { if (e?.sync === "late" && tries < 5) { await again(300 + Math.random() * 900 * (tries + 1)); continue; } throw e; }
     if (sync1.hold || !syncIs(link)) return; // put on hold or ended meanwhile: the next round knows what was sent
     const all = [...new Set([...Object.keys(real), ...Object.keys(units)])].filter((path) => path !== "w:v" && !Sync.same(real[path], want(path))), list = all.filter((path) => !path.startsWith("w:") && (want(path) === undefined || isNote(path, want(path)))), work = all.filter((path) => path.startsWith("w:")); if (list.length) await sync1.store.lay(list, (path, now) => { const next = turn(path, now); return next === undefined || isNote(path, next) ? next : now; });
     if (work.length) await lead.own.join((state, log) => { const now = Sync.unitsOf(state, log); for (const path of work) { const next = turn(path, now[path]); if (next === undefined) delete now[path]; else now[path] = next; } return Sync.stateOf(now, state, log); });
     if (!syncIs(link)) return; const after = syncLocal(), apart = {}; for (const path of all) if (units[path] && !path.startsWith("w:bin/") && Sync.same(after[path], real[path])) apart[path] = after[path] ?? null;
-    box.setItem(SYNC.base, { ...there, apart }); box.removeItem(SYNC.sent); if (lost.length) box.setItem(SYNC.link, { ...syncLink(), lost: [...lost.map((x) => ({ ...x, day: leadToday(), name: syncTitle(units[x.at.split("/").slice(0, 2).join("/")]?.[1]) })), ...(syncLink().lost || [])].slice(0, 60) }); await box.saved(); sync1.sure = ""; sync1.gone = 0; return;
+    box.setItem(SYNC.base, { ...there, apart }); box.removeItem(SYNC.sent); { const list = [...told, ...Object.values(typed).flat()]; if (list.length) box.setItem(SYNC.link, toldKeep(syncLink(), list, units)); } await box.saved(); sync1.sure = ""; sync1.gone = 0; return;
   }
 }
 const syncTitle = (x) => String(x?.title || x?.name || x?.text || x?.what || "").slice(0, 80);
@@ -22641,9 +22677,8 @@ const syncShow = (...boxes) => { const l = el("label", "check"), c = l.appendChi
 function syncSheet() {
   if (!syncLink()) return leadOpen(t("Phone and computer"), (body) => { const row = el("div", "row"); row.append(leadButton(t("Set it up"), () => syncMake(), "main"), leadButton(t("I have a set-up code"), () => syncJoin(), "link"));
     body.append(el("p", "", t("The same notes on all your devices. What you change on one is on the other the next time it is online.")), syncSteps(t("Your notes are locked on your device, with a password only you know."), t("They are kept in a private place of your own on GitHub. That is free."), t("Your other device opens them with the same password.")), el("p", "soft", t("It takes about ten minutes, once. Start on your computer: there it is easier. You need a GitHub account.")), el("p", "soft", t("At work, ask first whether private notes and GitHub are allowed on your computer.")), row); });
-  leadOpen(t("Phone and computer"), (body) => { const state = el("p", "sync-state"), extra = el("div", "sync-extra"), row = el("div", "row"), again = leadButton(t("Update now"), () => syncNow(), "main"); state.setAttribute("role", "status"); row.append(again, leadButton(t("Add another device"), () => syncCode(), "link"));
-    const draw = () => { state.textContent = syncWords(); state.dataset.state = sync1.state; again.disabled = sync1.state === "busy"; extra.replaceChildren(...syncHelp()); }; sync1.news = draw; draw(); body.append(state, extra, row); const lost = syncLink().lost || [];
-    if (lost.length) { const fold = el("details"), list = el("ul", "sync-lost"); fold.append(el("summary", "", t("Changed on both devices"))); fold.append(el("p", "soft", t("Both devices changed the same thing. The later one counts. This is what the other one said.")), list); lost.forEach((x) => { const li = list.appendChild(el("li")); li.append(el("span", "soft", [nice(x.day), x.name].filter(Boolean).join(" · ")), el("p", "", x.other.slice(0, 600))); }); fold.append(leadButton(t("Clear this list"), async () => { sync1.box.setItem(SYNC.link, { ...syncLink(), lost: [] }); await sync1.box.saved(); syncSheet(); }, "link")); body.append(fold); }
+  leadOpen(t("Phone and computer"), (body) => { const state = el("p", "sync-state"), extra = el("div", "sync-extra"), said = el("div"), row = el("div", "row"), again = leadButton(t("Update now"), () => syncNow(), "main"); state.setAttribute("role", "status"); row.append(again, leadButton(t("Add another device"), () => syncCode(), "link"));
+    const draw = () => { state.textContent = syncWords(); state.dataset.state = sync1.state; again.disabled = sync1.state === "busy"; extra.replaceChildren(...syncHelp()); const list = toldList(); said.replaceChildren(...(list ? [list] : [])); if (toldNew()) toldSeen(); }; sync1.news = draw; draw(); body.append(state, extra, row, said);
     const about = el("details"), end = el("p", "row"); about.append(el("summary", "", t("Where it is, and how to stop")), el("p", "", t("Your place on GitHub: {repo}", { repo: syncLink().repo })), el("p", "soft", t("GitHub sees when something changes and how much, but not what your notes say. Without your password nobody can open them, not even you.")), el("p", "soft", t("If you lose a device: delete the key named My day on GitHub under Settings, Developer settings. Then no device gets in until you give it a new key.")), end); end.append(leadButton(t("Stop on this device"), () => syncStop(), "link")); body.append(about); });
   lead.sheet.end = () => { sync1.news = () => {}; }; if (sync1.state !== "busy") syncNow();
 }
@@ -22709,6 +22744,46 @@ function syncStart(box, store) {
   const wake = () => { if (!document.hidden && syncLink() && !["asks", "key", "rights", "newer", "old"].includes(sync1.state)) syncSoon(200); }; document.addEventListener("visibilitychange", () => { if (document.hidden) { if (syncLink() && !sync1.run) syncNow(); } else wake(); }); addEventListener("online", wake); setInterval(() => { if (Date.now() - Math.max(sync1.at, 0) > SYNC.every && !sync1.run && !sync1.tries) wake(); }, 15000);
 }
 ;
+/* sync-told.js */
+"use strict";
+/* What two devices changed at the same time, shown to the person: what counts now and what the other device had said. What counts is decided in sync-core.js; here it is only put into words, kept on this device (never in the shared place) and shown.
+   The words are made when it happens, so that they can still be read when a project they name is gone. */
+const TOLD = { most: 200, show: 8, text: 2000 };
+const TOLD_NAMES = { title: w("Name"), name: w("Name"), text: w("Words"), notes: w("Notes"), next: w("Next step"), due: w("Due"), effort: w("Length"), left: w("Minutes still left"), mins: w("Length"), worth: w("What it brings"), prio: w("Priority"), state: w("Status"), owner: w("Who does it"), give: w("What was agreed"), parent: w("Part of"), project: w("Project"), goal: w("Goal it serves"), milestone: w("Milestone"), deps: w("It waits for"), wait: w("It waits for"), follow: w("Ask again on"), risk: w("It carries a material risk"), urgent: w("It is urgent"), result: w("Result"), turn: w("Place in the order"), life: w("Personal"), when: w("Time"), sessions: w("Time"), every: w("Repeat"), at: w("Time"), list: w("Checklist"), people: w("People"), points: w("What to talk about"), habits: w("Habit"), ticks: w("Done on the day"), snooze: w("Put off until"), slides: w("Slides"), busy: w("Busy times"), skills: w("Skills"), meets: w("What it brings"), outcome: w("Result"), purpose: w("Purpose") };
+/* The field a path means: the last part of it that has a name. */
+const toldField = (at) => { const key = at.split("/"); if (key[0] === "w:snooze") return "snooze"; if (key.length === 2) return ""; return key.slice(2).reverse().find((x) => Object.hasOwn(TOLD_NAMES, x)) || ""; };
+function toldText(key, x, kind = "") {
+  const s = leadRaw(), named = (all, id) => own(all, id)?.title || own(all, id)?.name || "?", who = (id) => (id === "me" ? t("Me") : named(s.people, id)); if (x === null || x === undefined || x === "" || (Array.isArray(x) && !x.length)) return t("Not set");
+  if (x === true || x === false) return x ? t("Yes") : t("No"); if (plain(x)) { const time = Number.isInteger(x.from) ? (x.mins ? hourSpan(x.from, x.mins) : hourText(x.from)) : x.mins ? leadLong(x.mins) : ""; return [x.every && t(Lead.CADENCE[x.every] || x.every), nice(x.date || x.anchor || ""), time].filter(Boolean).join(", ") || t("Not set"); }
+  if (Array.isArray(x)) return x.map((y) => toldText(key, y, kind)).join(", "); if (isDay(x)) return nice(x); if (["parent", "deps"].includes(key)) return named(s.items, x); if (key === "project") return named(s.projects, x); if (key === "goal") return named(s.goals, x); if (["owner", "people"].includes(key)) return who(x);
+  if (key === "milestone") return Object.values(s.projects).flatMap((p) => p.milestones || []).find((m) => m.id === x)?.name || "?"; if (key === "state") return t((kind === "projects" ? PROJECT_STATE : Lead.STATES)[x] || Lead.STATES[x] || x); if (key === "worth") return t(VAL_WORTH.find(([v]) => v === x)?.[1] || String(x)); if (key === "prio") return leadPrios().find(([v]) => v === String(x))?.[1] || String(x); if (key === "risk") return t("Yes");
+  return ["effort", "left", "mins"].includes(key) && typeof x === "number" ? leadLong(x) : String(x).slice(0, TOLD.text);
+}
+/* One entry as it is kept: words only. gone: one device had deleted it. fit: both counted, but not together. */
+function toldOne(x, units) {
+  const [a, b, ...rest] = x.at.split("/"), unit = units[`${a}/${b}`]?.[1], kind = a.startsWith("w:") ? a.slice(2) : "", key = toldField(x.at), inner = rest.length > 1 && plain(unit) && Array.isArray(unit[rest[0]]) ? unit[rest[0]].find((y) => y?.id === rest[1]) : null;
+  const top = ["snooze", "pins"].includes(kind) ? (kind === "snooze" ? syncTitle(own(leadRaw().items, b)) : nice(b)) : syncTitle(unit); return { at: x.at, day: leadToday(), name: [top, rest[0] === "sessions" ? "" : syncTitle(inner)].filter(Boolean).join(": "), field: key, ...(x.gone ? { gone: true, kept: "", other: "" } : { ...(x.fit && { fit: true }), kept: toldText(key, x.kept, kind), other: toldText(key, x.other, kind) }) };
+}
+/* Kept with the connection, on this device. fresh: how many the person hasn't seen. left: how many older ones had to go. */
+function toldKeep(link, some, units) { const list = [...new Map(some.map((x) => [JSON.stringify(x), x])).values()]; /* a round that was cut off and done again says the same twice */ if (!list.length) return link; const all = [...list.map((x) => toldOne(x, units)), ...(link.lost || [])]; return { ...link, lost: all.slice(0, TOLD.most), fresh: (link.fresh || 0) + list.length, left: (link.left || 0) + Math.max(0, all.length - TOLD.most) }; }
+
+/* ---- Seeing it ---- */
+/* While only work is shown, an entry says nothing unless it is surely about work. */
+const toldShut = (x) => { if (!privHidden()) return false; const [a, b] = x.at.split("/"); return !["w:items", "w:meetings", "w:projects", "w:people", "w:risks"].includes(a) || (a === "w:items" && (privGone(b) || !own(leadRaw().items, b))) || (a === "w:meetings" && privTalk(own(leadRaw().meetings, b) || { life: true })) || [x.name, x.kept, x.other].some((y) => y && privSign(y)); };
+const toldNew = () => Boolean(syncLink()?.fresh) && (syncLink().lost || []).some((x) => !toldShut(x));
+async function toldSeen(more = {}) { const link = syncLink(); if (!link) return; sync1.box.setItem(SYNC.link, { ...link, fresh: 0, ...more }); await sync1.box.saved(); phoneLine(); }
+/* One line on top of My day, once, when something was decided by the app that both devices had changed. */
+const toldLine = () => { const row = el("div", "row"); row.append(leadButton(t("Look at it"), () => syncSheet()), leadButton(t("OK"), () => toldSeen(), "link")); return [el("p", "", t("Two devices changed the same thing.")), row]; };
+function toldRow(x) {
+  const li = el("li"); li.append(el("span", "soft", [nice(x.day), x.name].filter(Boolean).join(" · "))); if (x.gone) { li.append(el("p", "", t("Deleted on one device, changed on the other. It stays."))); return li; }
+  const field = TOLD_NAMES[x.field], now = el("p"); if (x.kept !== undefined) { now.append(field ? `${t(field)}: ` : "", el("b", "", x.kept)); li.append(now); } li.append(el("p", "soft", x.fit ? t("Before: {what}. Changed so that both fit together.", { what: x.other }) : t("The other device said: {what}", { what: x.other }))); return li;
+}
+function toldList() {
+  const { lost = [], left = 0 } = syncLink() || {}; if (!lost.length) return null; const open = lost.filter((x) => !toldShut(x)), sec = el("section", "sync-told"), list = sec.appendChild(el("ul", "sync-lost")); sec.prepend(el("h3", "", t("Changed on both devices")), el("p", "soft", t("The later change counts. You can still see the other one here.")));
+  const put = (n) => list.replaceChildren(...open.slice(0, n).map(toldRow)); put(TOLD.show); const row = el("div", "row"); if (open.length > TOLD.show) { const all = leadButton(t("Show all {n}", { n: open.length }), () => { put(TOLD.most); all.remove(); }); row.append(all); }
+  if (open.length < lost.length) sec.append(el("p", "soft", t("{n} private ones are shown after work.", { n: lost.length - open.length }))); if (left) sec.append(el("p", "soft", t("{n} older ones are no longer kept.", { n: left }))); if (open.length === lost.length) row.append(leadButton(t("Clear this list"), async () => { await toldSeen({ lost: [], left: 0 }); syncSheet(); }, "link")); sec.append(row); return sec;
+}
+;
 /* phone.js */
 "use strict";
 /* The app on its own web address, without Claude: put on the Home Screen of a phone it opens like any other app, also without a connection (tools/phone.js makes the files).
@@ -22760,7 +22835,7 @@ function phoneFirst(body) {
 /* ---- The copy once a week ---- */
 const COPY_DAYS = 7;
 /* One line on top of Plan. Without it nobody would think of the copy before the phone is lost. */
-function phoneLine() { if (!OWN_APP || !loaded || phone1.off) return; const now = $("where").dataset.what || "", on = tab === "today" && !lead.demo, due = on && syncTrouble() ? "sync" : on && lifeCopy() ? "copy" : ""; if (due && (!now || now === "copy")) drawWhere(due); else if (!due && ["copy", "sync"].includes(now)) drawWhere(""); }
+function phoneLine() { if (!OWN_APP || !loaded || phone1.off) return; const now = $("where").dataset.what || "", on = tab === "today" && !lead.demo, due = on && syncTrouble() ? "sync" : on && toldNew() ? "told" : on && lifeCopy() ? "copy" : ""; if (due && ["", "copy", "told"].includes(now)) drawWhere(due); else if (!due && ["copy", "sync", "told"].includes(now)) drawWhere(""); }
 const phoneCopy = () => { const row = el("div", "row"); row.append(leadButton(t("Save a copy"), async () => { await copyFile(); phoneLine(); }), leadButton(t("Later"), async () => { await vKeep({ later: leadToday() }, "life"); phoneLine(); }, "link")); return [el("p", "", t("Your notes are only on this device.")), row]; };
 
 /* ---- About this app ---- */
@@ -23294,7 +23369,7 @@ function whereSteps() {
 const openWhere = () => leadOpen(t("Open it in a browser"), (body) => body.append(el("p", "", t("In a browser everything works: your coach, your notes, the microphone and PowerPoint files. The Claude app doesn't offer all of that to pages like this one.")), ...whereSteps()));
 /* what: "notes", "chat" or "slow". Shown at the top of every page until it works. */
 function drawWhere(what = "") {
-  const box = $("where"); if ((box.dataset.what || "") === what) return; box.dataset.what = what; box.hidden = !what; if (!what) return box.replaceChildren(); if (what === "ai") return box.replaceChildren(...aiOffer()); if (what === "copy") return box.replaceChildren(...phoneCopy()); if (what === "sync") return box.replaceChildren(...syncLine());
+  const box = $("where"); if ((box.dataset.what || "") === what) return; box.dataset.what = what; box.hidden = !what; if (!what) return box.replaceChildren(); if (what === "ai") return box.replaceChildren(...aiOffer()); if (what === "copy") return box.replaceChildren(...phoneCopy()); if (what === "sync") return box.replaceChildren(...syncLine()); if (what === "told") return box.replaceChildren(...toldLine());
   if (ALONE) { const row = el("div", "row"); row.append(leadButton(t("Load again"), () => location.reload())); return box.replaceChildren(el("p", "", t("Your notes couldn't be opened. Nothing is lost by loading the page again.")), row); }
   const fold = el("details"), sum = el("summary", "", t("How to open it in a browser")); fold.append(sum, ...whereSteps()); fold.open = what !== "chat"; box.replaceChildren(el("p", "", what === "notes" ? t("Inside the Claude app this can happen. What you saved is safe. Open the page in a browser.") : what === "slow" ? t("Your notes haven't come after ten seconds. Your connection may be slow, or this app doesn't let the page reach them.") : t("Claude can't be reached from here, so your coach can't answer and no slides can be made. Your notes and tasks work.")), ...(what === "slow" ? [] : [el("div", "row")]), fold); if (what !== "slow") box.querySelector(".row").append(what === "notes" ? leadButton(t("Or go on in this browser"), aiHere) : leadButton(t("Use ChatGPT or Copilot"), () => aiSheet()));
 }
