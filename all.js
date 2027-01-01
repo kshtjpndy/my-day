@@ -974,6 +974,9 @@ const WORDS = [
  "Every habit has spare days: five days of seven are enough. A missed day breaks nothing, just go on the next one.",
  "Every line becomes one task.",
  "Every month",
+ "Every month on the 29th, or the last day",
+ "Every month on the 30th, or the last day",
+ "Every month on the last day",
  "Every part has its place",
  "Every quarter",
  "Every skill is where it should be. Prove it in a mock interview, or set a bigger goal under Growth.",
@@ -1874,6 +1877,7 @@ const WORDS = [
  "Let me get to know you first",
  "Let me practise and correct me",
  "Let me rehearse this: {what}.",
+ "Let my day go by {here}",
  "Let the app choose my focus",
  "Let them go",
  "Let this task go",
@@ -3849,11 +3853,14 @@ const WORDS = [
  "This day is in the past: {day}",
  "This day is over.",
  "This deletes your profile, skills, resume, chats, steps, wins, evidence and jobs from this app. Make a copy first if you may want them again. Photos on your slides are deleted for good.",
+ "This device",
  "This device couldn't save what came in. It may be out of room. Nothing is lost on the other one.",
  "This device goes on by itself.",
  "This device has promised not to clear them to make room.",
  "This device is connected. Now the other one:",
  "This device may clear them if it runs out of room, so keep a copy.",
+ "This device shows the time of {here}. Your day still goes by {home}, so nothing moves while you travel.",
+ "This device shows the time of {here}. Your day still goes by {home}.",
  "This doesn't exist any more.",
  "This doesn't look like a normal PowerPoint file. Open it in PowerPoint and save it again as .pptx.",
  "This field doesn't exist: {name}",
@@ -4278,6 +4285,7 @@ const WORDS = [
  "What is open and who decides",
  "What is open, who decides, by when",
  "What is personal is one tap away",
+ "What is planned for 10:00 then stays at 10:00, by the new clock.",
  "What is sent",
  "What is shown",
  "What is still on your mind?",
@@ -4748,6 +4756,7 @@ const WORDS = [
  "Your day begins",
  "Your day begins at {time}.",
  "Your day ends",
+ "Your day goes by {place} now.",
  "Your day has more in it than work. Give it a beginning, an end and a few habits.",
  "Your day has moved on",
  "Your day is clear.",
@@ -5557,7 +5566,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "b05952c433";
+const BUILD = "7342e8cc3a";
 ;
 /* schema.js */
 "use strict";
@@ -6326,7 +6335,7 @@ function ahead() {
   if (told) items.unshift([t("What came of it? {step}", { step: told.text }), t("Write down the result while it's fresh, or leave it."), "evidence", { id: `from-${told.id}`, what: told.text, status: "applied", basis: "none", date: told.doneAt }]);
   return items;
 }
-const shift = (days, from = new Date()) => { const d = new Date(from); d.setDate(d.getDate() + days); return day(d); };
+const shift = (days) => Lead.plus(day(), days);
 ;
 /* notes.js */
 "use strict";
@@ -6393,7 +6402,7 @@ function profile() {
     ...(read ? [`- Your first impression at setup, a guess to correct as you learn more: ${read}`] : [])].join("\n");
 }
 function notesForCoach(mode) {
-  const lines = [`Today is ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} (${day()}).`];
+  const lines = [`Today is ${new Date(`${day()}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} (${day()}).`];
   const list = (title, items) => lines.push(`\n${title}:`, ...(items.length ? items : ["(none yet)"]));
   const write = {
     about: () => lines.push("\nAbout them:", profile() || "(none yet)"),
@@ -7125,7 +7134,7 @@ const ADVICE = {
   weekly: { days: 7, button: w("Write this week's review"), rule: "What moved this week, only from the counted record. If nothing was logged, say so kindly. One honest pattern with its evidence. Next week: the focus skill, why it comes first, how many sessions, where to use it, and one thing to stop, delay or hand over. End with one question. Under 270 words." },
   monthly: { days: 28, button: w("Write this month's review"), rule: "The strongest results of the past month, worded as evidence for a review or interview. A small table of each skill: practice score before the month and now, level needed, and work evidence, all taken from the notes. Keep practice, work they did, and results someone confirmed clearly apart. Whether the training is turning into higher scores or real results, and one change if not. How far they are from the goal. The month ahead: one outcome, how they will know it is done, and one bold move with its risk. Under 450 words." },
 };
-const overdue = (kind, latest) => !latest || latest.date <= day(new Date(Date.now() - ADVICE[kind].days * 864e5));
+const overdue = (kind, latest) => !latest || latest.date <= shift(-ADVICE[kind].days);
 function writeAdvice(pick) {
   return job(t("Writing your advice"), async () => {
     const answer = await sample.json(`You are this person's only career coach. Write their ${pick} advice for a phone screen, in simple Markdown, specific to their notes.
@@ -7298,15 +7307,11 @@ function drawLane(skill) {
 
 /* Training sessions in each of the last eight weeks, Monday to Sunday. */
 function drawWeeks() {
-  const monday = new Date();
-  monday.setHours(12, 0, 0, 0);
-  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  const monday = weekOf();
   const weeks = [];
   for (let back = 7; back >= 0; back--) {
-    const from = new Date(monday); from.setDate(from.getDate() - back * 7);
-    const to = new Date(from); to.setDate(to.getDate() + 6);
-    const total = data.sessions.filter((s) => s.date >= day(from) && s.date <= day(to)).length;
-    weeks.push({ from: day(from), total });
+    const from = Lead.plus(monday, -7 * back), to = Lead.plus(from, 6);
+    weeks.push({ from, total: data.sessions.filter((s) => s.date >= from && s.date <= to).length });
   }
   const most = Math.max(1, ...weeks.map((w) => w.total));
   $("weeks").replaceChildren(...weeks.map((week, i) => {
@@ -7389,7 +7394,7 @@ function drawSun(box) {
 
 /* Morning, day, evening or night: the top of the page and the coach take its colours. */
 function daylight() {
-  const hour = new Date().getHours();
+  const hour = hourNow();
   document.documentElement.dataset.light = hour < 5 || hour >= 21 ? "night" : hour < 11 ? "morning" : hour < 17 ? "day" : "evening";
 }
 ;
@@ -7511,7 +7516,8 @@ function el(tag, className, text) {
   return node;
 }
 const pad = (n) => String(n).padStart(2, "0");
-const day = (date = new Date()) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+/* One clock for the whole app: the day and the minute where the person's day goes by, as the settings say, whatever the device shows (lead-core.js, local). No other line asks the device for its hour. */
+const clockAt = (at = Date.now()) => Lead.local(at, leadRaw().settings.zone), day = (at) => clockAt(at).day, clockNow = () => clockAt().min, hourNow = () => Math.floor(clockNow() / 60);
 const niceBy = new Map(); // one maker for each way of writing a day: making one is slow, using it is not
 const nice = (value, options = { weekday: "short", day: "numeric", month: "short" }) => { if (!isDay(value)) return ""; const key = `${words.code} ${JSON.stringify(options)}`; if (!niceBy.has(key)) niceBy.set(key, new Intl.DateTimeFormat(words.code, options)); return niceBy.get(key).format(new Date(`${value}T12:00:00`)); };
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
@@ -7809,7 +7815,7 @@ function drawPlan() {
   const focus = focusSkill()?.[0];
   const skills = skillList().sort((a, b) => (b[0] === focus) - (a[0] === focus) || byPriority(a, b));
   const reached = skills.filter(([, s]) => s.score && !gapOf(s)).length;
-  const week = day(new Date(Date.now() - 6 * 864e5));
+  const week = shift(-6);
   const sessions = data.sessions.filter((s) => s.date >= week).length;
   $("plan-sum").textContent = skills.length ? t("{n} of {total} skills at the level you need. Training sessions in the last 7 days: {sessions}.", { n: reached, total: skills.length, sessions }) : "";
   $("remap").textContent = skills.length ? t("Rebuild the map for this goal") : t("Map my skills");
@@ -8794,13 +8800,13 @@ const panelNotes = (m) => (m.panel ? { panel: m.panel.answers.map((a) => `${LEAD
    that keeps what is worth keeping. A day is saved under its date. */
 const EVENING = 17; // from this hour the day is closed, and planning means tomorrow
 const dayOf = (date = day()) => data.days.find((d) => d.id === date);
-const planFor = () => (plan1.date > day() ? plan1.date : new Date().getHours() >= EVENING ? shift(1) : day());
+const planFor = () => (plan1.date > day() ? plan1.date : hourNow() >= EVENING ? shift(1) : day());
 const changeDay = (d, patch) => write(() => db.doc(`days/${d.id}`).update(patch));
 const longDay = { weekday: "long", day: "numeric", month: "long" };
 
 /* What the day asks for: a plan on workday mornings, a close in the evening. "Not now" rests it until the next day. */
 function dayMove() {
-  const hour = new Date().getHours(), week = new Date().getDay(), d = dayOf();
+  const hour = hourNow(), week = Lead.weekday(day()), d = dayOf();
   if (weekDue() && wcOn()) return wcAsk();
   if (weekDue()) return { title: t("Look back at your week"), text: t("What got done, what slipped, and what comes first next week. About five minutes."), button: t("Review my week"), run: () => openWeek(), second: [t("Not now"), () => keepAbout({ noWeek: day() }).then(drawToday)] };
   const close = readyClosing(), quiet = pgOn(); if (close) return quiet ? null : close; /* on My day it waits under More */
@@ -8855,7 +8861,7 @@ function drawDays(asked = false) {
 }
 /* The way to a plan, or to a new order of a day that has one. It is put together from the tasks (ready.js); without any, the coach is asked. */
 function drawDayGo(base = planBase(), day1 = dayHolds(planDate(), base), asked = !$("day-ask").hidden && !$("day-ask-text").className /* the real start asks for something else */) {
-  const go = $("day-go"), late = !(plan1.date > day()) && new Date().getHours() >= EVENING, target = base.ready && late ? nextWorkday(day()) : planFor(), fix = readyCan(base, day1); go.hidden = lead.demo || Boolean(ready1.plan) || (asked && (fix || target === day())) || (!fix && Boolean(dayOf(target)));
+  const go = $("day-go"), late = !(plan1.date > day()) && hourNow() >= EVENING, target = base.ready && late ? nextWorkday(day()) : planFor(), fix = readyCan(base, day1); go.hidden = lead.demo || Boolean(ready1.plan) || (asked && (fix || target === day())) || (!fix && Boolean(dayOf(target)));
   go.textContent = fix ? t("Fix my day") : target === day() ? t("Plan my day") : target === shift(1) ? t("Plan tomorrow") : t("Plan {day}", { day: nice(target, { weekday: "long" }) }); go.onclick = () => (fix ? readyOpen("fix", day()) : base.ready ? readyOpen("plan", target) : planDay());
 }
 
@@ -8863,7 +8869,7 @@ function drawDayGo(base = planBase(), day1 = dayHolds(planDate(), base), asked =
 function calendarOf(d) {
   const safeText = (text) => text.replace(/[\\;,]/g, "\\$&").replace(/\s*\n\s*/g, " "), stamp = (date) => date.toISOString().replace(/[-:]|\.\d+/g, "");
   const events = d.items.filter((item) => item.time).map((item, i) => {
-    const from = new Date(`${d.id}T${item.time}:00`), to = new Date(from.getTime() + (item.minutes || 30) * 60000);
+    const from = new Date(zoneMoment(d.id, planMinutes(item.time))), to = new Date(from.getTime() + (item.minutes || 30) * 60000);
     return ["BEGIN:VEVENT", `UID:${d.id}-${i}@career-coach`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(from)}`, `DTEND:${stamp(to)}`, `SUMMARY:${safeText(item.text)}`, ...(item.cue ? [`DESCRIPTION:${safeText(item.cue)}`] : []), "END:VEVENT"];
   });
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Career coach//EN", ...events.flat(), "END:VCALENDAR", ""].join("\r\n");
@@ -8888,11 +8894,11 @@ function closeDay(d) {
 }
 function dayRule(from) {
   const d = dayOf(from.day);
-  if (from.mode === "close") return `Close their day (${from.day}) in about two minutes. Its plan is in the notes, with what they ticked off. Now it is ${new Date().toTimeString().slice(0, 5)}.
+  if (from.mode === "close") return `Close their day (${from.day}) in about two minutes. Its plan is in the notes, with what they ticked off. Now it is ${Lead.clockText(clockNow())}.
 First message: one line on what the ticks show, then one short question about the most important thing that is open or what came of it. At most three short questions in all, one at a time: what happened; what went well or got in the way; the first move tomorrow. No guilt and no praise for its own sake. If something slipped, find the cause and make it smaller. If they are tired or say that is all, stop asking and close.
 Notice what is worth keeping: a decision they made, a result, feedback from someone. Offer it as evidence or a win, in their words, without names or confidential figures.
 Then end with one line of what the day taught and suggest saving: {"close":{"ticks":[1,3],"note":"what the day taught, in one line","next":"the first move tomorrow, small enough to start in two minutes"},"done":["step id"],"wins":["..."],"evidence":[...],"steps":[...]}. "ticks" are the numbers of the plan's items that are done, counting those already ticked. Leave out what is empty.`;
-  const plan = from.day === day() ? `today. Now it is ${new Date().toTimeString().slice(0, 5)}, so plan only the time that is left` : from.day;
+  const plan = from.day === day() ? `today. Now it is ${Lead.clockText(clockNow())}, so plan only the time that is left` : from.day;
   return `Plan one day with them: ${plan}.${d ? " There is already a plan for it in the notes: change it as they ask and keep the rest." : ""}
 Do the work first: your first reply holds a complete draft, even if they told you little. Never start with a question, and never invent a meeting or a deadline.
 - At most three priorities, best first. Take them from what they just told you, late and open steps, the next stop of a big moment, a waiting presentation or session, and what the last days left open. At least one must move their career goal; say in a few words how. The others may be plain work.
@@ -14560,7 +14566,7 @@ const brokenLog = () => (!diary.on && diary.bad ? liveLog() : []);
 function logBox(d) {
   const runs = data.logs.find((x) => x.id === d.id)?.runs || []; if (!runs.length) return []; const box = el("details"), all = runs.flatMap((x) => x.list), searches = all.filter((x) => x.phase === "search" && /https/.test(JSON.stringify(x.links || []))).length, pages = new Set(all.flatMap((x) => (x.links || []).map((y) => y.url))).size; box.id = "deck-log";
   const fill = () => { if (!box.open || box.querySelector(".log")) return; const inner = el("div", "log"), lists = []; inner.append(el("p", "soft", t("{time} of work, {s} searches with finds, {p} pages.", { time: tookText(runs.reduce((n, x) => n + x.secs, 0)), s: searches, p: pages })), filterRow("all", (id) => lists.forEach(([one, row]) => { row.hidden = !shownIn(one, id); })));
-    runs.forEach((run, i) => { const list = el("ol", "log-list"); if (runs.length > 1) inner.append(el("h4", "", `${i ? t("Changed") : t("Made")}: ${new Date(run.at).toLocaleString(words.code, { dateStyle: "medium", timeStyle: "short" })}`)); run.list.forEach((one) => { const row = logRow({ ...one, more: one.more || [], links: one.links || [] }); lists.push([one, row]); list.append(row); }); inner.append(list); }); inner.append(line(copyLog(() => all, d.title))); box.append(inner); };
+    runs.forEach((run, i) => { const list = el("ol", "log-list"); if (runs.length > 1) inner.append(el("h4", "", `${i ? t("Changed") : t("Made")}: ${new Date(run.at).toLocaleString(words.code, { dateStyle: "medium", timeStyle: "short", timeZone: leadRaw().settings.zone })}`)); run.list.forEach((one) => { const row = logRow({ ...one, more: one.more || [], links: one.links || [] }); lists.push([one, row]); list.append(row); }); inner.append(list); }); inner.append(line(copyLog(() => all, d.title))); box.append(inner); };
   box.append(el("summary", "", t("How I made this, step by step"))); box.open = stage.log === true; box.ontoggle = () => { stage.log = box.open; fill(); }; fill(); return [box];
 }
 
@@ -15778,7 +15784,7 @@ function stretch() {
 const firstName = () => string(data.about.name, 40).split(/\s+/)[0] || "";
 /* What the coach says first. Made from the notes in the page, so it is instant and never invented. */
 function greeting() {
-  const name = firstName(), hour = new Date().getHours(), scored = skillList().some(([, s]) => s.score);
+  const name = firstName(), hour = hourNow(), scored = skillList().some(([, s]) => s.score);
   const hello = hour < 12 ? t("Good morning") : hour < 18 ? t("Good afternoon") : t("Good evening");
   const hi = name ? `${hello}, ${name}.` : `${hello}.`;
   const lastDay = [...data.sessions.map((s) => s.date), ...Object.values(data.skills).map((s) => s?.date || "")].sort().at(-1) || "";
@@ -15819,7 +15825,7 @@ function drawTrail() {
   $("summit").textContent = data.about.goal || ""; $("path-goal").hidden = !data.about.goal;
 }
 document.querySelectorAll(".sun").forEach(drawSun);
-daylight();
+addEventListener("DOMContentLoaded", daylight); // it asks the clock, which is read further down the page
 $("coach-more").onclick = toCoachPage;
 $("sun-talk").onclick = () => { toCoachPage(); openTalk(); };
 ;
@@ -15861,6 +15867,8 @@ const Lead = (() => {
   const clockMin = (x, field = "from") => { const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(x ?? "")); if (m) return Number(m[1]) * 60 + Number(m[2]); if (Number.isInteger(x) && x >= 0 && x <= 1440) return x; return fail("wrong", w("This isn't a time of day."), {}, field); };
   const clockText = (n) => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
   const monday = (x) => plus(x, -((weekday(x) + 6) % 7)), addMonths = (x, n) => { const [y, m, d] = x.split("-").map(Number), at = y * 12 + m - 1 + n, year = Math.floor(at / 12), month = at % 12, last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate(); return `${year}-${String(month + 1).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`; };
+  /* The same day of a later month. nth: the day of the month that is meant, also where a month is too short for it: the 31st is the 28th in February and the 31st again in March. */
+  const monthOn = (x, n, nth = Number(x.slice(8))) => { const first = addMonths(`${x.slice(0, 7)}-01`, n); return plus(first, Math.min(nth, gap(first, addMonths(first, 1))) - 1); };
   /* The financial year is named after the year it ends in: with October as its start, FY27 begins on 1 October 2026. */
   function yearOf(date, start = 10) { const [y, m] = date.split("-").map(Number), first = m >= start ? y : y - 1, name = start === 1 ? y : first + 1, quarter = Math.floor(((m - start + 12) % 12) / 3); return { year: name, quarter: quarter + 1, from: `${first}-${String(start).padStart(2, "0")}-01` }; }
   function period(kind, date, start = 10) {
@@ -16085,9 +16093,11 @@ const Lead = (() => {
   function roundOld(d, round) { if (Object.keys(d.state.meetings).length > ROUND.many) for (const x of roundOf(d.state, round).slice(0, -1)) if (x.each && x.each !== "month" && x.date < plus(d.today, -ROUND.past)) { const kept = x.notes || x.private || Object.values(d.state.items).some((y) => live(y) && y.from?.id === x.id); if (!kept) d.put("meetings", x.id, null); } }
   /* What the next ones look like: as most of the last five do, so that one that was moved by itself is no pattern. */
   function roundForm(all) { const few = all.slice(-5), key = (x) => same([x.title, x.from, x.mins]), n = (x) => few.filter((y) => key(y) === key(x)).length; return few.reduce((best, x) => (n(x) >= n(best) ? x : best)); }
-  function roundOn(d, round, like = null) {
+  /* Which day of the month a round means. Each copy has the day it was made for in its name, also if it was moved since. The first one has none, so it counts where the others stand at the end of a shorter month. */
+  function roundNth(round, all) { const made = all.map((x) => (x.id.startsWith(`${round}-`) ? x.id.slice(round.length + 1) : "")).filter(isDay), top = made.sort((a, b) => a.slice(8).localeCompare(b.slice(8))).at(-1), own = Number(all[0].date.slice(8)); return !top ? own : plus(top, 1).slice(8) === "01" ? Math.max(own, Number(top.slice(8))) : Number(top.slice(8)); }
+  function roundOn(d, round, like = null, nth = 0) {
     roundOld(d, round); const all = roundOf(d.state, round), last = all.at(-1); if (!last?.each) return 0; const { each } = last, form = like || roundForm(all), until = all.map((x) => x.until || x.date).sort().at(-1); if (until >= plus(d.today, ROUND.soon)) return 0; const end = plus(until > d.today ? until : d.today, ROUND.ahead), room = Math.min(ROUND.most, MOST.meetings - 20 - Object.keys(d.state.meetings).length); let n = 0, done = until;
-    const first = all[0].date, days = each === "month" ? Array.from({ length: 400 }, (_, i) => addMonths(first, i + 1)).filter((x) => x > until && x <= end) : Array.from({ length: gap(until, end) }, (_, i) => plus(until, i + 1)).filter((x) => onRound(d.state, each, x));
+    const first = all[0].date, on = nth || (each === "month" ? roundNth(round, all) : 0), days = each === "month" ? Array.from({ length: 400 }, (_, i) => monthOn(first, i + 1, on)).filter((x) => x > until && x <= end) : Array.from({ length: gap(until, end) }, (_, i) => plus(until, i + 1)).filter((x) => onRound(d.state, each, x));
     for (const date of days) { if (n >= room) break; const id = `${round}-${date}`; done = date; if (date < d.today || has(d.state.meetings, id)) continue; d.put("meetings", id, { title: form.title, date, from: form.from ?? null, mins: form.mins ?? null, purpose: form.purpose || "", people: form.people || [], project: form.project || "", notes: "", private: "", ...(form.life && { life: true }), round, each, at: d.ctx.now }); n++; }
     d.edit("meetings", last.id, { until: done === until ? end : done }); return n;
   }
@@ -16189,9 +16199,10 @@ const Lead = (() => {
     closeRisk(d, { id, decided }) { const x = d.get("risks", id), say = texts(decided, 2000, "decided") || fail("empty", x.type === "decision" ? w("Write down what was decided.") : w("Write down how it was settled."), {}, "decided"); d.edit("risks", id, { state: "closed", decided: say, closedDay: d.today }); return id; }, openRisk(d, { id }) { d.edit("risks", id, { state: "open", closedDay: "" }); return id; },
     addEvidence(d, x) { const id = make(d, "evidence", EVIDENCE, x, { what: "", date: d.today, ability: "", state: "applied", basis: "unknown", part: "me", source: "", share: false }, "e"); proofOk(d.state.evidence[id]); return id; }, editEvidence(d, { id, set }) { proofOk(d.edit("evidence", id, patchOf(d, EVIDENCE, set))); return id; },
     /* A meeting is known by itself and its day, not by its title: the same round next month is another one. */
-    addMeeting(d, { actions = [], decisions = [], each = "", ...x }) { const id = make(d, "meetings", MEETING, x, { title: "", date: "", purpose: "", people: [], project: "", notes: "", private: "" }, "k"); if (actions.length || decisions.length) OPS.fromMeeting(d, { id, actions, decisions }); if (each) OPS.repeatMeeting(d, { id, each }); return id; }, editMeeting(d, { id, set }) { d.edit("meetings", id, patchOf(d, MEETING, set)); return id; },
+    addMeeting(d, { actions = [], decisions = [], each = "", dayOfMonth = 0, ...x }) { const id = make(d, "meetings", MEETING, x, { title: "", date: "", purpose: "", people: [], project: "", notes: "", private: "" }, "k"); if (actions.length || decisions.length) OPS.fromMeeting(d, { id, actions, decisions }); if (each) OPS.repeatMeeting(d, { id, each, dayOfMonth }); return id; }, editMeeting(d, { id, set }) { d.edit("meetings", id, patchOf(d, MEETING, set)); return id; },
     /* A meeting that comes back begins on the first day that belongs to its rhythm. Its copies are written some weeks ahead, and go on from there (runs). Each one is a meeting of its own, with its own notes. */
-    repeatMeeting(d, { id, each }) { const m = d.get("meetings", id); if (each && !EACH.test(each)) fail("wrong", w("This choice doesn't exist."), {}, "each"); const alone = each === "month" && roundOf(d.state, m.round).some((x) => x.date < m.date), round = (!alone && m.round) || d.mint("r"), first = each ? roundFirst(d.state, each, m.date) : m.date; roundOf(d.state, m.round || round).filter((x) => x.id !== id && x.date > m.date).forEach((x) => roundDrop(d, x)); roundOf(d.state, m.round).forEach((x) => d.edit("meetings", x.id, { each: alone ? "" : each, until: "" })); /* a date of the month counts from its first one, so that begins a round of its own */ d.edit("meetings", id, { round, each, date: first, until: first }); if (each) roundOn(d, round, d.get("meetings", id)); return id; },
+    /* dayOfMonth: the day somebody said, if the first month is too short for it. */
+    repeatMeeting(d, { id, each, dayOfMonth = 0 }) { const m = d.get("meetings", id); if (dayOfMonth && !(Number.isInteger(dayOfMonth) && dayOfMonth > 0 && dayOfMonth < 32)) fail("wrong", w("This choice doesn't exist."), {}, "dayOfMonth"); if (each && !EACH.test(each)) fail("wrong", w("This choice doesn't exist."), {}, "each"); const alone = each === "month" && roundOf(d.state, m.round).some((x) => x.date < m.date), round = (!alone && m.round) || d.mint("r"), first = each ? roundFirst(d.state, each, m.date) : m.date; roundOf(d.state, m.round || round).filter((x) => x.id !== id && x.date > m.date).forEach((x) => roundDrop(d, x)); roundOf(d.state, m.round).forEach((x) => d.edit("meetings", x.id, { each: alone ? "" : each, until: "" })); /* a date of the month counts from its first one, so that begins a round of its own */ d.edit("meetings", id, { round, each, date: first, until: first }); if (each) roundOn(d, round, d.get("meetings", id), each === "month" ? dayOfMonth : 0); return id; },
     /* A change for this one and those after it. The day of each stays. */
     editRound(d, { id, set }) { const m = d.get("meetings", id), { date: _, done: __, ...patch } = patchOf(d, MEETING, set); roundOf(d.state, m.round).filter((x) => x.date >= m.date).forEach((x) => d.edit("meetings", x.id, patch)); return id; },
     /* This one and those after it go. What was noted before stays. */
@@ -16205,13 +16216,13 @@ const Lead = (() => {
     asked(d, { ids = [], next }) { const day = dayIn(next, "next") || fail("empty", w("Choose a day."), {}, "next"); if (day <= d.today) fail("wrong", w("Choose a later day."), {}, "next"); ids.slice(0, 100).forEach((id) => { const x = d.get("items", id); if (!isOpen(x)) return; if (isMine(x)) d.edit("items", id, { follow: day, asks: (x.asks || 0) + 1 }); else OPS.checkIn(d, { id, next: day }); }); return ids.length; },
     /* The actions of a meeting become tasks that remember where they come from. The same line again makes nothing new. */
     fromMeeting(d, { id, actions = [], decisions = [], notes = [] }) { const m = d.get("meetings", id); let made = 0, known = 0; if (actions.length > 200 || decisions.length > 60) fail("full", w("That is too much at once. At most {n} lines fit; take the rest in a second step."), { n: actions.length > 200 ? 200 : 60 }); actions.forEach((a) => { const key = a.key || hash(words(a.title)); if (Object.values(d.state.items).some((y) => live(y) && y.from?.kind === "meeting" && y.from.id === id && y.from.key === key)) return void known++; const { key: _, line, ...rest } = a, more = { extra: { from: { kind: "meeting", id, key, ...(line && { line: texts(line, 400, "line") }) } } }, all = { project: m.project, ...(m.life && { life: true }), ...rest }; if (rest.agreed) { delete all.agreed; const got = d.get("items", OPS.promise(d, { ...all, said: m.title }, more)), who = isMine(got) ? got.to : got.owner, now = d.get("meetings", id).people || []; if (who && !now.includes(who)) d.edit("meetings", id, { people: [...now, who] }); } else addItem(d, { ...all, state: "inbox" }, more); made++; }); if (notes.length) { const was = m.notes ? m.notes.split("\n") : [], fresh = notes.map((x) => String(x).trim()).filter((x) => x && !was.includes(x)); if (fresh.length) d.edit("meetings", id, { notes: texts([...was, ...fresh].join("\n"), 20000, "notes") }); } decisions.forEach(({ decided, ...x }) => { const title = texts(x.title, 300, "title", true); if (Object.values(d.state.risks).some((y) => live(y) && y.meeting === id && words(y.title) === words(title))) return void known++; const r = OPS.addRisk(d, { type: "decision", project: m.project, ...x, title }); d.edit("risks", r, { meeting: id, ...(decided && { state: "closed", decided: texts(decided, 2000, "decided"), closedDay: m.date }) }); made++; }); if (known) d.said.push([w("{n} were here already and stay as they are."), { n: known }]); return made; },
-    addSeries(d, { title, every, anchor, weekend, end, effort, project, goal, prio, list, on, nth, from, mins, life }) { const id = d.mint("u"); d.put("series", id, { title: texts(title, 300, "title", true), every: pick(every, CADENCE, "every"), anchor: dayIn(anchor, "anchor") || fail("empty", w("Choose a day."), {}, "anchor"), weekend: pick(weekend || d.state.settings.weekend, WEEKEND, "weekend"), end: dayIn(end, "end"), effort: minutesIn(effort), project: linkIn(d, "projects", project, "project"), goal: linkIn(d, "goals", goal, "goal"), prio: ITEM.prio(d, prio), list: (Array.isArray(list) ? list : []).map((x) => ({ text: texts(x.text || x, 300, "list", true) })), ...(every === "days" && { on: daysIn(on) }), ...(nthIn(nth) && { nth }), ...timeOf(from, mins), ...(life && { life: true }), latest: "", paused: false, at: d.ctx.now }); runSeries(d, id); return id; },
+    addSeries(d, { title, every, anchor, weekend, end, effort, project, goal, prio, list, on, nth, from, mins, life, start = "" }) { const id = d.mint("u"); d.put("series", id, { title: texts(title, 300, "title", true), every: pick(every, CADENCE, "every"), anchor: dayIn(anchor, "anchor") || fail("empty", w("Choose a day."), {}, "anchor"), weekend: pick(weekend || d.state.settings.weekend, WEEKEND, "weekend"), end: dayIn(end, "end"), effort: minutesIn(effort), project: linkIn(d, "projects", project, "project"), goal: linkIn(d, "goals", goal, "goal"), prio: ITEM.prio(d, prio), list: (Array.isArray(list) ? list : []).map((x) => ({ text: texts(x.text || x, 300, "list", true) })), ...(every === "days" && { on: daysIn(on) }), ...(nthIn(nth) && { nth }), ...timeOf(from, mins), ...(life && { life: true }), latest: "", paused: false, at: d.ctx.now }); runSeries(d, id, dayIn(start, "start") && plus(start, -1)); return id; },
     /* Only what comes later follows the new rule. The run that stands there already stays as it is. */
     editSeries(d, { id, set }) { const old = d.get("series", id), next = {}; for (const [k, v] of Object.entries(set)) next[k] = k === "title" ? texts(v, 300, "title", true) : k === "every" ? pick(v, CADENCE, k) : k === "weekend" ? pick(v, WEEKEND, k) : k === "anchor" ? dayIn(v, k) || fail("empty", w("Choose a day."), {}, k) : k === "end" ? dayIn(v, k) : k === "effort" ? minutesIn(v) : k === "on" ? daysIn(v) : k === "nth" ? nthIn(v) : k === "from" ? timeOf(v).from ?? null : k === "mins" ? minutesIn(v) : k === "life" ? Boolean(v) : k === "paused" ? Boolean(v) : fail("unknown", w("This field doesn't exist: {name}"), { name: k }, k); d.edit("series", id, next); if (old.paused && next.paused === false) runSeries(d, id); return id; },
     /* A task that is there begins to come back: it is the first one itself, with all that hangs on it. */
-    repeatItem(d, { id, every, on, nth, anchor, from, mins }) {
-      const x = d.get("items", id); if (!isOpen(x)) fail("closed", w("This task is closed. Open it again first.")); if (x.parent) fail("deep", w("A subtask comes back together with its task.")); const day = dayIn(anchor, "anchor") || d.today, sid = d.mint("u");
-      d.put("series", sid, { title: x.title, every: pick(every, CADENCE, "every"), anchor: day, weekend: d.state.settings.weekend, end: "", effort: x.effort ?? null, project: x.project || "", goal: x.goal || "", prio: x.prio ?? null, list: (x.list || []).map(({ text }) => ({ text })), ...(every === "days" && { on: daysIn(on) }), ...(nthIn(nth) && { nth }), ...timeOf(from, mins), ...(x.life && { life: true }), latest: day, paused: false, at: d.ctx.now }); d.edit("items", id, { series: sid, run: day, kind: "routine" }); return id;
+    repeatItem(d, { id, every, on, nth, anchor, from, mins, start = "" }) {
+      const x = d.get("items", id); if (!isOpen(x)) fail("closed", w("This task is closed. Open it again first.")); if (x.parent) fail("deep", w("A subtask comes back together with its task.")); const day = dayIn(anchor, "anchor") || d.today, first = dayIn(start, "start") || day, sid = d.mint("u");
+      d.put("series", sid, { title: x.title, every: pick(every, CADENCE, "every"), anchor: day, weekend: d.state.settings.weekend, end: "", effort: x.effort ?? null, project: x.project || "", goal: x.goal || "", prio: x.prio ?? null, list: (x.list || []).map(({ text }) => ({ text })), ...(every === "days" && { on: daysIn(on) }), ...(nthIn(nth) && { nth }), ...timeOf(from, mins), ...(x.life && { life: true }), latest: first, paused: false, at: d.ctx.now }); d.edit("items", id, { series: sid, run: first, kind: "routine" }); return id;
     },
     /* It stays as a task that comes once. */
     unrepeat(d, { id }) { const x = d.get("items", id), sid = x.series; if (!sid) return id; d.edit("items", id, { series: "", run: "", kind: "" }); if (Object.values(d.state.items).some((y) => y.series === sid)) d.edit("series", sid, { paused: true }); else d.put("series", sid, null); return id; },
@@ -16268,7 +16279,7 @@ const Lead = (() => {
     const old = new Set(faults(state).map((x) => `${x.kind}/${x.id}/${x.code}`)), wrong = faults(next).filter((x) => !old.has(`${x.kind}/${x.id}/${x.code}`)); if (wrong.length) fail(wrong[0].code, FAULTS[wrong[0].code] || w("Something points to a thing that doesn't exist."));
     const changes = [["items", ids], ...["pins", "snooze"].map((kind) => [kind, Object.keys(next[kind]).filter((k) => next[kind][k] !== state[kind][k])])].flatMap(([kind, list]) => list.map((k) => ({ kind, id: k, before: state[kind][k] ?? null, after: next[kind][k] }))), key = `bin:${receipt.id}:${id}:${state.rev}`; return { state: { ...next, rev: state.rev + 1, keys: trimmed({ ...state.keys, [key]: [ctx.now, ""] }) }, receipt: { id: `x${hash(key)}`, key, at: ctx.now, by: "me", label: String(ctx.label || first.title).slice(0, 200), changes } };
   }
-  return { BIN, deleted, deletion, restore, VERSION, KINDS, STATES, LEVELS, ANSWERS, CADENCE, WEEKEND, PROOF, BASIS, ABILITIES, SETTINGS, OPS: Object.keys(OPS), MAY_SUGGEST, seal, fresh, apply, undo, faults, attention, topThree, ranked, propose, impact, candidates, loadOf, dayOf, need, dueOf, waitsFor, kidsOf, isGroup, isOpen, isLeaf, isMine, isCritical, canStart, live, goalOf, milestoneOf, weigh, prioOf, numIn, fortnight, nthOf, onRound, roundFirst, EACH, period, yearOf, local, todayOf, plus, gap, weekday, monday, addMonths, isDay, clockText, clockMin, nextRun, words, hash, same, fail, bookedOn };
+  return { BIN, deleted, deletion, restore, VERSION, KINDS, STATES, LEVELS, ANSWERS, CADENCE, WEEKEND, PROOF, BASIS, ABILITIES, SETTINGS, OPS: Object.keys(OPS), MAY_SUGGEST, seal, fresh, apply, undo, faults, attention, topThree, ranked, propose, impact, candidates, loadOf, dayOf, need, dueOf, waitsFor, kidsOf, isGroup, isOpen, isLeaf, isMine, isCritical, canStart, live, goalOf, milestoneOf, weigh, prioOf, numIn, fortnight, nthOf, onRound, roundFirst, EACH, period, yearOf, local, todayOf, plus, gap, weekday, monday, addMonths, monthOn, isDay, clockText, clockMin, nextRun, words, hash, same, fail, bookedOn };
 })();
 if (typeof module === "object") module.exports = Lead;
 ;
@@ -17434,7 +17445,7 @@ function drawNeeds(s, ctx) {
 function drawTime(s, ctx, into) {
   const today = leadToday(), d = Lead.dayOf(s, today, ctx), sessions = d.sessions, free = Math.max(0, d.left), box = el("section", "focus-time"), head = el("h2", "", d.off || d.total <= 0 ? t("My time") : t("My time: {free} free", { free: leadLong(free) }));
   box.append(el("p", "", d.off ? (d.leave ? t("You are on leave today.") : t("This isn't one of your working days.")) : d.total <= 0 ? t("Your working day is over.") : t("{free} free, {used} planned. {buffer}% stays open for what comes up.", { free: leadLong(free), used: leadLong(d.used), buffer: s.settings.buffer })));
-  if (!d.off) box.append(el("p", "soft", calOn() && calDays()[today] ? t("Meetings come from your Google Calendar, read at {time}.", { time: calNote().at ? calStamp(calNote().at) : "?" }) : d.told ? t("Meetings as you entered them on {day}.", { day: nice(day(new Date(d.at))) }) : t("I can't see your calendar, so meetings aren't counted. Enter them for a plan that holds."))); if (sessions.length) { const ul = box.appendChild(el("ul", "focus-hours")); sessions.forEach((x) => { const li = ul.appendChild(el("li")); li.append(el("span", "when", Lead.clockText(x.from))); const b = leadButton(`${s.items[x.item].title}, ${leadLong(x.mins)}`, () => leadItem(x.item), "link"); b.dataset.keep = `h${x.id}`; li.append(b); }); }
+  if (!d.off) box.append(el("p", "soft", calOn() && calDays()[today] ? t("Meetings come from your Google Calendar, read at {time}.", { time: calNote().at ? calStamp(calNote().at) : "?" }) : d.told ? t("Meetings as you entered them on {day}.", { day: nice(day(d.at)) }) : t("I can't see your calendar, so meetings aren't counted. Enter them for a plan that holds."))); if (sessions.length) { const ul = box.appendChild(el("ul", "focus-hours")); sessions.forEach((x) => { const li = ul.appendChild(el("li")); li.append(el("span", "when", Lead.clockText(x.from))); const b = leadButton(`${s.items[x.item].title}, ${leadLong(x.mins)}`, () => leadItem(x.item), "link"); b.dataset.keep = `h${x.id}`; li.append(b); }); }
   const row = box.appendChild(el("div", "row")), named = (id, text, run, look) => { const b = leadButton(text, run, look); b.id = id; b.dataset.keep = id; return b; }; row.append(named("focus-plan", t("Propose my day"), () => leadPlan("day"), "main"), named("focus-week", t("Plan my week"), () => leadPlan("week")), named("focus-meet", t("Meetings and leave"), () => leadDaySheet(today)), named("focus-cal", t("My calendar"), () => calSet()), named("focus-close", t("Close the day"), leadEvening)); leadKeep(into, () => [head, box]);
 }
 const leadCoachHas = () => LeadImport.coach({ steps: data.steps, milestones: data.milestones, evidence: data.evidence, handovers: data.handovers }, leadState(), leadCtx());
@@ -18184,7 +18195,7 @@ function leadHand(id) {
 function giveBox(s, x, act) {
   const g = x.give, box = el("section", "give"); if (Lead.isMine(x)) { box.append(el("p", "lead-note", t("Came back to you: {why}", { why: g.note || t("no reason noted") }))); return box; } box.append(el("h3", "", t("With {name}: {state}", { name: leadName(x.owner), state: t(Lead.ANSWERS[g.status]) }))); [[t("Result: {what}"), "outcome"], [t("Good means: {what}"), "criteria"], [t("They decide: {what}"), "authority"], [t("They come back when: {what}"), "support"], [t("They said: {what}"), "note"]].forEach(([text, k]) => { if (g[k]) box.append(el("p", "", text.replace("{what}", () => g[k]))); }); box.append(el("p", "soft", [t(Lead.LEVELS[g.level]), g.check && t("check in {day}", { day: leadDay(g.check) }), g.by && g.status !== "proposed" && t("told by {name}", { name: g.by })].filter(Boolean).join(" · ")));
   if (Lead.isOpen(x)) { const row = box.appendChild(el("div", "row")); if (g.status !== "accepted") row.append(leadButton(t("They accepted"), () => leadAnswer(x.id, "accepted"))); if (["proposed", "accepted"].includes(g.status)) row.append(leadButton(t("They said no"), () => leadAnswer(x.id, "declined"))); if (g.status === "accepted") row.append(leadButton(t("They say it's done"), () => leadAnswer(x.id, "reported")), leadButton(t("It came back"), () => leadAnswer(x.id, "returned"))); row.append(leadButton(t("I checked in"), () => leadCheck(x.id)), leadButton(t("Words for a message"), () => leadNudge(x.id)), leadButton(t("Take it back"), (b) => act(b, { op: "takeBack", id: x.id }, { said: t("It is yours again.") }))); }
-  if (g.history?.length) { const fold = box.appendChild(el("details", "lead-more")); fold.append(el("summary", "", t("What happened so far"))); const ul = fold.appendChild(el("ul", "list")), WHAT = { ...Lead.ANSWERS, check: w("Checked in"), "taken back": w("Taken back"), reopened: w("Opened again") }; g.history.forEach((h) => ul.appendChild(el("li")).append(el("div", "", [nice(day(new Date(h.at))), h.who && leadName(h.who), t(WHAT[h.what] || h.what), h.note].filter(Boolean).join(", ")))); } return box;
+  if (g.history?.length) { const fold = box.appendChild(el("details", "lead-more")); fold.append(el("summary", "", t("What happened so far"))); const ul = fold.appendChild(el("ul", "list")), WHAT = { ...Lead.ANSWERS, check: w("Checked in"), "taken back": w("Taken back"), reopened: w("Opened again") }; g.history.forEach((h) => ul.appendChild(el("li")).append(el("div", "", [nice(day(h.at)), h.who && leadName(h.who), t(WHAT[h.what] || h.what), h.note].filter(Boolean).join(", ")))); } return box;
 }
 function leadAnswer(id, status) { const x = leadState().items[id]; leadOpen({ accepted: t("They accepted"), declined: t("They said no"), reported: t("They say it's done"), returned: t("It came back") }[status], (body) => body.append(leadForm([["by", t("Who told you?"), "text"], ["source", t("Where, for example in our talk"), "text"], ["note", ["declined", "returned"].includes(status) ? t("What was the reason?") : t("What else did they say?"), "long", { rows: 2 }]], { by: leadName(x.owner) }, { go: t("Save"), note: t("The app can't ask them, so note only what they really said."), run: (v, key) => leadDo({ op: "answer", id, status, ...v }, { key, expect: leadMine(id), said: status === "reported" ? t("Look at the result, then close the task.") : t("Saved.") }) })), { back: () => leadItem(id) }); }
 function leadCheck(id) { leadOpen(t("I checked in"), (body) => body.append(leadForm([["note", t("How is it going?"), "long", { rows: 2 }], ["next", t("Next check-in"), "day"], ["stuck", t("If it is stuck: what is missing?"), "text"]], { next: "" }, { go: t("Save"), run: (v, key) => leadDo({ op: "checkIn", id, ...v }, { key, said: t("Saved.") }) })), { back: () => leadItem(id) }); }
@@ -18203,7 +18214,7 @@ function drawReach() {
     const aim = el("section"); aim.append(el("h2", "", s.settings.target ? t("On the way to: {role}", { role: s.settings.target }) : t("Which role do you prepare for?")), el("p", "soft", t("Evidence from real work counts here. The app never says that you are ready; people do."))); const r = aim.appendChild(el("div", "row")); r.append(leadButton(t("Add a goal"), () => leadGoal(), "main"), leadButton(t("Add evidence"), () => leadEvidence()), leadButton(t("Role, hours and year"), leadSettings), leadButton(t("Last changes"), leadLast), ...(lead.demo ? [] : [leadButton(t("Bring in what I have"), leadBring)]));
     const all = el("section"), list = el("div", "groups"); all.append(el("h2", "", t("What a broader role asks for")), list); for (const [id, name] of [...Object.entries(Lead.ABILITIES), ["", w("Not linked to one of these")]]) { const gs = goals.filter((x) => (x.ability || "") === id), es = proof.filter((x) => (x.ability || (s.goals[x.goal]?.ability ?? "")) === id), real = es.filter((x) => ["applied", "confirmed"].includes(x.state)); if (!id && !gs.length && !es.length) continue; const fold = list.appendChild(el("details", "group")), sum = fold.appendChild(el("summary")); sum.append(el("span", "", t(name)), el("span", "soft reach-sum", t("Goals: {n}, real examples: {m}, confirmed: {k}", { n: gs.length, m: real.length, k: es.filter((x) => x.state === "confirmed").length }))); fold.dataset.keep = id; fold.open = lead.reach === id; fold.ontoggle = () => { if (fold.open) lead.reach = id; else if (lead.reach === id) lead.reach = null; };
       if (!real.length) fold.append(el("p", "lead-note", t("Nothing from real work shows this yet. What could you take on that does?"))); const ul = fold.appendChild(el("ul", "work-list")); gs.forEach((g) => { const li = ul.appendChild(el("li")); li.append(leadButton(g.title, () => leadGoal(g.id), "focus-name")); const next = Lead.ranked(s, leadCtx(), (x) => Lead.goalOf(s, x) === g.id)[0]; li.append(el("p", "soft", next ? t("Next: {what}", { what: next.item.title }) : t("No open task serves this goal."))); if (!next) li.append(leadButton(t("Add the next step"), () => leadEdit("", { goal: g.id }))); }); es.sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 30).forEach((x) => ul.append(proofRow(x))); const row = fold.appendChild(el("div", "row")); row.append(leadButton(t("Add a goal"), () => leadGoal("", { ability: id })), leadButton(t("Add evidence"), () => leadEvidence("", { ability: id }))); }
-    const br = el("section"); br.append(el("h2", "", t("Prepare a talk or a review")), el("p", "soft", t("Put together from what you noted. What isn't known is said."))); const b2 = br.appendChild(el("div", "row")); [["day", t("Today in a minute")], ["week", t("This week")], ["month", t("This month")], ["quarter", t("This quarter")]].forEach(([k, text]) => { const b = leadButton(text, () => leadBrief({ kind: k })); b.dataset.keep = `b${k}`; b2.append(b); }); const kept = Object.values(s.briefs).filter(Lead.live).sort((a, b) => b.at - a.at); if (kept.length) { const ul = br.appendChild(el("ul", "work-list")); kept.slice(0, lead.allBriefs ? 200 : 6).forEach((x) => { const li = ul.appendChild(el("li")); li.append(leadButton(x.title, () => leadKept(x.id), "focus-name"), el("p", "soft", [x.state === "approved" ? t("approved") : t("draft"), x.audience === "share" ? t("made to share") : t("only for me"), nice(day(new Date(x.at)))].join(" · "))); }); if (kept.length > 6 && !lead.allBriefs) br.append(leadButton(t("Show all {n}", { n: kept.length }), () => { lead.allBriefs = true; drawReach(); }, "link")); } return [aim, all, br];
+    const br = el("section"); br.append(el("h2", "", t("Prepare a talk or a review")), el("p", "soft", t("Put together from what you noted. What isn't known is said."))); const b2 = br.appendChild(el("div", "row")); [["day", t("Today in a minute")], ["week", t("This week")], ["month", t("This month")], ["quarter", t("This quarter")]].forEach(([k, text]) => { const b = leadButton(text, () => leadBrief({ kind: k })); b.dataset.keep = `b${k}`; b2.append(b); }); const kept = Object.values(s.briefs).filter(Lead.live).sort((a, b) => b.at - a.at); if (kept.length) { const ul = br.appendChild(el("ul", "work-list")); kept.slice(0, lead.allBriefs ? 200 : 6).forEach((x) => { const li = ul.appendChild(el("li")); li.append(leadButton(x.title, () => leadKept(x.id), "focus-name"), el("p", "soft", [x.state === "approved" ? t("approved") : t("draft"), x.audience === "share" ? t("made to share") : t("only for me"), nice(day(x.at))].join(" · "))); }); if (kept.length > 6 && !lead.allBriefs) br.append(leadButton(t("Show all {n}", { n: kept.length }), () => { lead.allBriefs = true; drawReach(); }, "link")); } return [aim, all, br];
   });
 }
 function proofRow(x) { const li = el("li"); li.append(leadButton(x.what, () => leadEvidence(x.id), "focus-name"), el("p", "soft", [t(Lead.PROOF[x.state]), x.date && nice(x.date), x.result && `${x.result} (${t(Lead.BASIS[x.basis])})`, x.source ? t("source: {what}", { what: x.source }) : t("no source yet"), x.share ? t("may be shared") : t("only for me")].filter(Boolean).join(" · "))); return li; }
@@ -18484,11 +18495,11 @@ const boxFrom = () => { const slot = tab === "today" ? { ...(planDate() > leadTo
 "use strict";
 /* What slipped, and the one review of the week. The list is put together from the notes, so it costs nothing and never guesses.
    A date is only changed by the person's tap: keep it, move it, hand it over or let it go. */
-const weekOf = (date = day()) => { const [y, m, d] = date.split("-").map(Number), at = new Date(y, m - 1, d, 12); at.setDate(at.getDate() - ((at.getDay() + 6) % 7)); return day(at); }; // its Monday
+const weekOf = (date = day()) => Lead.monday(date); // its Monday
 /* From Friday noon until Sunday, once a week, and only if there is something to look back at. */
 function weekDue() {
   if (!lead.demo && !wc1.off && lifeNew()) return wcDue(); /* the check of the whole week, outside the hours of work (weekly.js) */
-  const now = new Date(), d = now.getDay(), about = data.about; if (!loaded || lead.demo || !((d === 5 && now.getHours() >= 12) || d === 6 || d === 0) || about.week === weekOf() || about.noWeek === day() || about.intake === day()) return false;
+  const d = Lead.weekday(day()), about = data.about; if (!loaded || lead.demo || !((d === 5 && hourNow() >= 12) || d === 6 || d === 0) || about.week === weekOf() || about.noWeek === day() || about.intake === day()) return false;
   return weekDone().length > 0 || weekOpen().length > 0 || slipped().length > 0;
 }
 /* The next day of work, from the hours the person gave. */
@@ -18585,7 +18596,7 @@ async function weekClose({ first, what, result }, next) {
   if (!work && was && !proof) await save(() => db.doc(`evidence/${was.id}`).delete(), () => { weekRun.proof = null; });
   if (old) await save(() => db.doc(`steps/${old.id}`).update({ due: before.due }), () => { weekRun.first = null; });
   if (step && step.due !== next) { const due = step.due ?? null; await save(() => db.doc(`steps/${id}`).update({ due: next }), () => { weekRun.first = { first, kind, id, due }; }); }
-  if (plan && !plan.closed && new Date().getHours() >= 12) await save(() => db.doc(`days/${plan.id}`).update({ closed: Date.now() }));
+  if (plan && !plan.closed && hourNow() >= 12) await save(() => db.doc(`days/${plan.id}`).update({ closed: Date.now() }));
   await save(() => merge("coach/about", { week: weekOf() }, data.hasAbout)); data.about.week = weekOf(); weekFresh(); toast(t("Your week is closed. Rest well.")); if (tab === "today") drawToday();
 }
 function weekTalk() { if (control) return show("coach"); const mode = MODES.find((m) => m.id === "review"); begin(mode); show("coach"); send(t(mode.say)); }
@@ -18770,7 +18781,7 @@ function openWhen(body, x, back) {
    It is put together from all the places something to do can stand in: tasks and their times, the plan of the day, steps with a date, meetings and big moments.
    Nothing here is a list of its own: every tick, time and change goes to the place where the thing belongs. */
 const plan1 = { date: "", first: "", all: false, done: false, begun: null }; // date: the day that is chosen, "" for today. first: what was put first while the example is open. begun: the first step of something that keeps none itself
-const planDate = () => (plan1.date > leadToday() ? plan1.date : leadToday()), planClock = () => { const now = new Date(); return now.getHours() * 60 + now.getMinutes(); };
+const planDate = () => (plan1.date > leadToday() ? plan1.date : leadToday()), planClock = () => clockNow();
 /* A long sentence as a title: its first part if that says enough, or as many words as fit. A tap shows all of it. */
 function planTitle(text, max = 68) {
   const whole = String(text || "").replace(/\s+/g, " ").trim(), first = whole.match(/^(.{14,}?)[.;:](?:\s|$)/)?.[1]; if (whole.length <= max) return whole.replace(/[.;:]$/, ""); if (first && first.length <= max) return first;
@@ -20040,7 +20051,7 @@ function readySpot(base, gaps, mins, tight = true) { const like = base.own && re
 /* Why it stands there, in a few words. The first reason that says something. */
 function readyWhy(x, date) {
   const due = x.due; if (x.learned) return x.learned; if (x.was !== undefined && x.was !== x.from) return t("was at {time}", { time: Lead.clockText(x.was) }); if (due && due < leadToday()) return t("was due {day}", { day: leadDay(due) }); if (due && due === date) return date === leadToday() ? t("due today") : t("due that day");
-  if (x.area) return t("nothing for {area} yet this week", { area: areaName(x.area) }); if (x.sleeps) return t("nothing moved in {name} for a week", { name: planTitle(x.sleeps, 40) }); if (x.kind === "day") return t("in your plan"); if (x.kind === "step") return t("growth step"); const why = (x.why || []).find(([text]) => !PLAN_DULL.includes(text)); if (why) return leadSay(why); if (x.chosen) return x.mine ? t("you chose it for this day") : t("from last evening"); if (x.set) return t("you set it for this day"); if (x.one && projFirst(x.one)) return t("next step for {name}", { name: planTitle(leadState().projects[x.one.project].name, 40) }); if (x.mins <= 15) return t("a short one"); const old = x.one.at && Lead.gap(day(new Date(x.one.at)), leadToday()); return old >= 14 ? t("waits for {n} days", { n: old }) : t("next in your backlog");
+  if (x.area) return t("nothing for {area} yet this week", { area: areaName(x.area) }); if (x.sleeps) return t("nothing moved in {name} for a week", { name: planTitle(x.sleeps, 40) }); if (x.kind === "day") return t("in your plan"); if (x.kind === "step") return t("growth step"); const why = (x.why || []).find(([text]) => !PLAN_DULL.includes(text)); if (why) return leadSay(why); if (x.chosen) return x.mine ? t("you chose it for this day") : t("from last evening"); if (x.set) return t("you set it for this day"); if (x.one && projFirst(x.one)) return t("next step for {name}", { name: planTitle(leadState().projects[x.one.project].name, 40) }); if (x.mins <= 15) return t("a short one"); const old = x.one.at && Lead.gap(day(x.one.at), leadToday()); return old >= 14 ? t("waits for {n} days", { n: old }) : t("next in your backlog");
 }
 /* What could be done on that day, the most important first. set: it belongs to that day already. moved: it has a time today that may change. */
 function readyPool(base, date, day1, fix) {
@@ -20508,7 +20519,7 @@ const shelfOrder = () => shelf1.order || "first";
 function shelfDraw(first = false) { if (first) for (const k of Object.keys(fit1.from)) if (k.startsWith("work/")) delete fit1.from[k]; drawBacklog(planBase()); fitSoon(); }
 
 /* ---- What is shown ---- */
-const shelfAll = (x) => (x.kids?.length ? x.kids : [x]), shelfAge = (x) => (x.one?.at ? Lead.gap(day(new Date(x.one.at)), leadToday()) : 0);
+const shelfAll = (x) => (x.kids?.length ? x.kids : [x]), shelfAge = (x) => (x.one?.at ? Lead.gap(day(x.one.at), leadToday()) : 0);
 const SHELF_IS = { all: () => true, quick: (x) => Boolean(deskMins(x)) && deskMins(x) <= SHELF_QUICK, unsized: (x) => x.kind === "item" && !deskMins(x), old: (x) => x.kind === "item" && shelfAge(x) >= BACK.old };
 const shelfWords = (text) => Lead.words(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 /* Every word that is written stands at the beginning of a word of the task, of its project or of the task above it. */
@@ -21926,23 +21937,25 @@ addEventListener("keydown", (event) => { if (!(event.ctrlKey || event.metaKey) |
    comes back as a task, and a meeting gets its copies some weeks ahead. The card says it in one line. Everything of one Save is one change with one Undo (packGo in make-room.js). */
 const OC = { name: 60, weeks: 12, daily: 8 };
 const ocWorkDays = () => { const all = [...(leadState().settings.days || [])].sort(); return all.length ? all : [1, 2, 3, 4, 5]; };
-/* How often, as one code: "" once, day, work, month, quarter, d and the days of the week, such as d135, e or o and a day for every second week, or n and which one of the month, such as n12 (lead-core.js). */
+/* How often, as one code: "" once, day, work, month, quarter, d and the days of the week, such as d135, e or o and a day for every second week, n and which one of the month, such as n12 (lead-core.js), or m29 to m31: that day of each month, and the last one where a month is shorter. The notes know no m: they keep the day itself (ocEach, ocRule). */
 const ocCode = (days) => (days.length === 7 ? "day" : String([...days].sort()) === String(ocWorkDays()) ? "work" : `d${[...days].sort().join("")}`), ocDays = (each) => (each === "day" ? [0, 1, 2, 3, 4, 5, 6] : each === "work" ? ocWorkDays() : /^[deo]/.test(each) ? [...each.slice(1)].map(Number) : each[0] === "n" ? [Number(each[2])] : []);
-const ocRare = (each) => /^(month|quarter|[eon]\d+)$/.test(each), ocOften = (each) => (each === "quarter" ? t(Lead.CADENCE[each]) : quickOften(each)), ocWeekly = (date) => `d${Lead.weekday(date)}`;
+const ocRare = (each) => /^(month|quarter|m\d\d|[eon]\d+)$/.test(each), ocOften = (each) => (each === "quarter" ? t(Lead.CADENCE[each]) : quickOften(each)), ocWeekly = (date) => `d${Lead.weekday(date)}`;
 /* Which one of its month a day is: n12 for the first Tuesday, n5 and the day for the last one. */
 const ocNth = (date) => `n${Lead.plus(date, 7).slice(0, 7) !== date.slice(0, 7) ? 5 : Lead.nthOf(date)}${Lead.weekday(date)}`;
+/* Said for the 31st and put on the 15th instead: then it is the 15th. */
+const ocLast = (date) => Lead.plus(date, 1).slice(8) === "01" && Number(date.slice(8)) < 31, ocMonth = (each, date) => (/^m\d/.test(each) && Lead.monthOn(date, 0, Number(each.slice(1))) !== date ? "month" : each), ocEach = (each) => (/^m\d/.test(each) ? { each: "month", dayOfMonth: Number(each.slice(1)) } : each ? { each } : {});
 /* The same rhythm, begun on another day: every Tuesday becomes every Wednesday. */
 function ocShift(each, from, to) { if (from === to || !/^[deon]\d/.test(each)) return each; if (/^[eo]/.test(each)) return Lead.fortnight(to); if (each[0] === "n") return ocNth(to); const days = ocDays(each); if (days.length === 1) return ocWeekly(to); return `d${[...new Set(days.map((n) => (n === Lead.weekday(from) ? Lead.weekday(to) : n)))].sort().join("")}`; }
 const ocSeries = (x) => (x?.kind === "item" && x.one.series ? leadState().series[x.one.series] : null);
 function ocRule(each, date) {
-  if (each === "work") return { every: "day", anchor: date }; if (/^[eo]\d/.test(each)) return { every: "fortnight", anchor: Lead.roundFirst(leadState(), each, date) }; if (/^n\d/.test(each)) return { every: "month", nth: each.slice(1), anchor: date }; if (ocRare(each)) return { every: each, nth: "", anchor: date }; const on = ocDays(each); if (on.length !== 1) return { every: "days", on, anchor: date };
+  if (each === "work") return { every: "day", anchor: date }; if (/^[eo]\d/.test(each)) return { every: "fortnight", anchor: Lead.roundFirst(leadState(), each, date) }; if (/^n\d/.test(each)) return { every: "month", nth: each.slice(1), anchor: date }; if (/^m\d/.test(each)) { const n = Number(each.slice(1)); let back = 0; while (Number(Lead.monthOn(date, back, n).slice(8)) !== n) back--; return { every: "month", nth: "", anchor: Lead.monthOn(date, back, n) }; } /* counted from the last month that has such a day */ if (ocRare(each)) return { every: each, nth: "", anchor: date }; const on = ocDays(each); if (on.length !== 1) return { every: "days", on, anchor: date };
   let anchor = date; while (Lead.weekday(anchor) !== on[0]) anchor = Lead.plus(anchor, 1); return { every: "week", anchor };
 }
 /* What stands there now. */
 function ocNow(x, life = false) {
   if (!x) return { name: "", life, each: "" }; const s = ocSeries(x), m = x.kind === "meet" && x.id && leadRaw().meetings[x.id];
   if (x.kind === "habit") return { name: x.h.name, life: !x.h.work, each: ocCode(x.h.days) }; if (x.kind === "meet") return { name: m ? m.title : x.title, life: Boolean(m ? m.life : x.life), each: m?.each || "" };
-  return { name: x.kind === "item" ? x.one.title : x.kind === "day" ? x.one.text : x.title, life: partLife(x), each: !s || s.paused ? "" : s.every === "day" ? "work" : s.every === "days" ? ocCode(s.on || []) : s.every === "week" ? ocWeekly(s.anchor) : s.every === "fortnight" ? Lead.fortnight(s.anchor) : s.nth ? `n${s.nth}` : s.every };
+  return { name: x.kind === "item" ? x.one.title : x.kind === "day" ? x.one.text : x.title, life: partLife(x), each: !s || s.paused ? "" : s.every === "day" ? "work" : s.every === "days" ? ocCode(s.on || []) : s.every === "week" ? ocWeekly(s.anchor) : s.every === "fortnight" ? Lead.fortnight(s.anchor) : s.nth ? `n${s.nth}` : s.every === "month" && Number(s.anchor.slice(8)) > 28 ? `m${s.anchor.slice(8)}` : s.every };
 }
 const ocKind = (x) => (x.kind === "habit" ? t("Habit") : x.kind === "meet" ? t("Meeting") : x.kind === "step" ? t("Growth step") : x.kind === "item" && x.one.parent ? t("Subtask") : t("Task"));
 /* What can be said about it on the card. */
@@ -21965,12 +21978,12 @@ function ocLine(form, label, id = "") { const box = el("div", "lead-field oc-fie
 function ocFields(form, now, x, draw) {
   const can = ocCan(x), was = ocNow(x, now.life), day = can.day && ocLine(form, t("Day"), "day"), often = can.each && ocLine(form, t("Repeat"), "each"), tells = el("p", "soft small-why"), scope = x && ocLine(form, t("The change counts for"), "for"), is = can.is && ocLine(form, t("It is"), "is"), put = (patch) => () => { Object.assign(now, patch); draw(); }, meetable = !x || (x.kind === "habit" ? true : x.kind === "item" && !x.one.parent && !ocRich(x.one)), follow = () => { if (!was.each || x.kind === "habit" || (now.moved ?? was.each) !== now.each) return; now.moved = now.each = now.scope === "every" ? ocShift(was.each, now.day0, now.date) : was.each; };
   let date = null, pick = null; if (day) { const other = el("label", "oc-other"); date = el("input"); date.type = "date"; date.id = "hour-day"; date.min = leadToday(); date.setAttribute("aria-label", t("Another day")); date.oninput = () => { if (isDay(date.value) && date.value >= leadToday()) go(date.value)(); }; other.append(date); day.box.append(other); }
-  const go = (d) => () => { if (!was.each && [ocWeekly(now.date), Lead.fortnight(now.date), ocNth(now.date)].includes(now.each)) now.each = ocShift(now.each, now.date, d); now.date = d; now.noday = false; follow(); draw(); };
+  const go = (d) => () => { if (!was.each && [ocWeekly(now.date), Lead.fortnight(now.date), ocNth(now.date)].includes(now.each)) now.each = ocShift(now.each, now.date, d); if (!was.each) now.each = ocMonth(now.each, d); now.date = d; now.noday = false; follow(); draw(); };
   if (often) { pick = el("div", "hour-long oc-week"); pick.setAttribute("role", "group"); pick.setAttribute("aria-label", t("On these days")); [1, 2, 3, 4, 5, 6, 0].forEach((n) => { const b = pick.appendChild(leadButton(nice(Lead.plus("2026-02-01", n), { weekday: "short" }), () => { const all = ocDays(now.each), next = all.includes(n) ? all.filter((y) => y !== n) : [...all, n]; if (!next.length) return toast(t("Choose at least one day.")); now.picks = true; now.each = `d${next.sort().join("")}`; draw(); })); b.dataset.n = n; b.setAttribute("aria-label", nice(Lead.plus("2026-02-01", n), { weekday: "long" })); }); often.box.append(pick, tells); }
   return () => {
     const way = ocWay(now, x), today = leadToday(), rows = [];
     if (day) { day.box.hidden = way === "habit"; [0, 1, 2].forEach((i) => { const d = Lead.plus(today, i); rows.push([d, i > 1 ? nice(d, { weekday: "short", day: "numeric" }) : i ? t("Tomorrow") : t("Today"), go(d)]); }); if (!rows.some(([d]) => d === now.date) && !now.noday) rows.push([now.date, nice(now.date, { weekday: "short", day: "numeric", month: "short" }), go(now.date)]); if (x?.kind === "item" && !now.each) rows.push(["", t("No day"), () => { now.noday = now.none = true; draw(); }]); day.set(rows, now.noday ? "" : now.date); if (document.activeElement !== date) date.value = now.noday ? "" : now.date; }
-    if (often) { const week = ocWeekly(now.date), two = Lead.fortnight(now.date), nth = ocNth(now.date), known = ["", "day", "work", week, two], list = [["", t("Never"), put({ each: "", picks: false })], ["day", t("Every day"), put({ each: "day", picks: false })], ["work", t("Working days"), put({ each: "work", picks: false })], [week, quickOften(week), put({ each: week, picks: false })], [two, t("Every two weeks"), put({ each: two, picks: false })]]; for (const y of [...new Set(["month", nth, ...(ocRare(was.each) && was.each !== two ? [was.each] : [])])]) { known.push(y); list.push([y, ocOften(y), put({ each: y, picks: false })]); } list.push(["pick", t("Choose days"), () => { now.picks = true; if (!ocDays(now.each).length) now.each = week; draw(); }]); const own = (now.picks && now.each[0] === "d") || !known.includes(now.each); often.set(list, own ? "pick" : now.each); pick.hidden = !own; if (own) pick.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(ocDays(now.each).includes(Number(b.dataset.n))))); tells.textContent = ocTells(now, x); tells.hidden = !tells.textContent; }
+    if (often) { const week = ocWeekly(now.date), two = Lead.fortnight(now.date), nth = ocNth(now.date), known = ["", "day", "work", week, two], list = [["", t("Never"), put({ each: "", picks: false })], ["day", t("Every day"), put({ each: "day", picks: false })], ["work", t("Working days"), put({ each: "work", picks: false })], [week, quickOften(week), put({ each: week, picks: false })], [two, t("Every two weeks"), put({ each: two, picks: false })]]; for (const y of [...new Set(["month", nth, ...(ocRare(was.each) && was.each !== two ? [was.each] : []), ...(/^m\d/.test(now.each) ? [now.each] : ocLast(now.date) ? ["m31"] : [])])]) { known.push(y); list.push([y, ocOften(y), put({ each: y, picks: false })]); } list.push(["pick", t("Choose days"), () => { now.picks = true; if (!ocDays(now.each).length) now.each = week; draw(); }]); const own = (now.picks && now.each[0] === "d") || !known.includes(now.each); often.set(list, own ? "pick" : now.each); pick.hidden = !own; if (own) pick.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(ocDays(now.each).includes(Number(b.dataset.n))))); tells.textContent = ocTells(now, x); tells.hidden = !tells.textContent; }
     if (scope) { scope.box.hidden = !was.each || now.each !== (now.moved ?? was.each) || (now.meet && x.kind !== "meet"); const one = x.kind === "habit" ? (now.day0 === today ? t("Only today") : t("Only {day}", { day: leadDay(now.day0) })) : t("Only this one"); scope.set([["once", one, () => { now.scope = "once"; follow(); draw(); }], ["every", x.kind === "habit" ? t("Every time") : t("This and the later ones"), () => { now.scope = "every"; follow(); draw(); }]], now.scope); }
     const talks = x?.kind === "meet"; if (is) is.set([["work", t("Work"), put({ life: false, meet: talks && now.meet, asked: true })], ["own", t("Personal"), put({ life: true, meet: talks && now.meet, asked: true })], ...(meetable && !talks ? [["meet", t("Meeting"), put({ life: false, meet: true, asked: true, none: false, noday: false })]] : [])], now.meet && !talks ? "meet" : now.life ? "own" : "work");
   };
@@ -22000,7 +22013,7 @@ function ocHabit(b, { id = newId(), name, days, life, from, mins, h = {} }) {
 /* The card as it stands becomes true. now: see hourOpen; see: what makes room for it. */
 async function ocSave(now, x, see, node) {
   const b = packNew(), was = ocNow(x, now.life), name = now.name.trim(), title = planTitle(name || was.name, 60), way = ocWay(now, x), day = now.date, old = now.day0, { mins } = now, from = now.none ? undefined : see.from, more = [], timed = from !== undefined, other = now.each !== was.each, span = timed ? hourSpan(from, mins) : "", rule = now.each && way === "series" ? ocRule(now.each, day) : null, once = now.scope === "once", stands = x && x.from !== undefined;
-  const session = timed ? { session: { date: day, from, mins, why: HOUR_HAND } } : {}, meets = { title: name, date: day, from, mins, ...(now.each && { each: now.each }), ...(x?.kind === "meet" && now.life && { life: true }) }, series = () => ({ op: "addSeries", title: name, ...rule, effort: mins, ...(timed && { from, mins }), ...(now.life && { life: true }) }), habit = (h) => ocHabit(b, { h, name, days: ocDays(now.each), life: now.life, from, mins });
+  const session = timed ? { session: { date: day, from, mins, why: HOUR_HAND } } : {}, meets = { title: name, date: day, from, mins, ...ocEach(now.each), ...(x?.kind === "meet" && now.life && { life: true }) }, series = () => ({ op: "addSeries", title: name, ...rule, start: day, effort: mins, ...(timed && { from, mins }), ...(now.life && { life: true }) }), habit = (h) => ocHabit(b, { h, name, days: ocDays(now.each), life: now.life, from, mins });
   if (!x) {
     if (way === "meet") b.ops.push({ op: "addMeeting", ...meets }); else if (way === "series") b.ops.push(series()); else if (way === "habit") { if (!habit()) return null; }
     else { const row = LeadText.one(boxTask(name), leadState(), leadCtx()), item = row.asks.length ? { title: name } : row.item; b.ops.push({ op: "addItem", ...item, effort: item.effort || mins, ...(now.life && { life: true }), ...session }); }
@@ -22010,7 +22023,7 @@ async function ocSave(now, x, see, node) {
     if (way !== "habit") { b.habits = packHabits(b).filter((h) => h.id !== x.id); b.ops.push(way === "series" ? series() : { op: "addItem", title: name, state: "backlog", effort: mins, ...(now.life && { life: true }), ...session }); if (way === "task" && !timed) b.ops[0].due = day; }
     else { packHabit(b, x.id, ({ work: _, ...h }) => ({ ...h, name: planTitle(name, OC.name), days: other ? ocDays(now.each) : h.days, ...(!now.life && { work: true }) })); if (!timed) { if (once) packTime(b, old, x.id, ""); else { packHabit(b, x.id, ({ at, ...h }) => h); packTime(b, old, x.id, null); } } else if (from !== x.from || mins !== hourLong(x) || !stands) { packMove(b, { ...x, from: once ? null : x.from }, old, from, mins, once && !other); if (once && !other && mins !== hourLong(x)) packHabit(b, x.id, (h) => ({ ...h, mins: Math.min(240, mins) })); } }
   } else if (x.kind === "meet" && x.id) {
-    const set = { ...(name !== was.name && { title: name }), ...(from !== x.from && { from }), ...(mins !== x.mins && { mins }), ...(now.life !== was.life && { life: now.life }) }; b.expect[`meetings/${x.id}`] = leadRaw().meetings[x.id]?.rev || 0; if (Object.keys(set).length || day !== old) b.ops.push({ op: "editMeeting", id: x.id, set: { ...set, date: day } }); if (other) b.ops.push({ op: "repeatMeeting", id: x.id, each: now.each }); else if (was.each && !once && Object.keys(set).length) b.ops.push({ op: "editRound", id: x.id, set });
+    const set = { ...(name !== was.name && { title: name }), ...(from !== x.from && { from }), ...(mins !== x.mins && { mins }), ...(now.life !== was.life && { life: now.life }) }; b.expect[`meetings/${x.id}`] = leadRaw().meetings[x.id]?.rev || 0; if (Object.keys(set).length || day !== old) b.ops.push({ op: "editMeeting", id: x.id, set: { ...set, date: day } }); if (other) b.ops.push({ op: "repeatMeeting", id: x.id, each: "", ...ocEach(now.each) }); else if (was.each && !once && Object.keys(set).length) b.ops.push({ op: "editRound", id: x.id, set });
   } else if (x.kind === "meet") {
     if (day !== old || now.each) { if (!ocBusy(b, x, old, () => null)) return null; b.ops.push({ op: "addMeeting", ...meets }); } else if (!ocBusy(b, x, old, ({ life: _, ...y }) => ({ ...y, from, to: from + mins, title: name, ...(now.life && { life: true }) }))) return null;
   } else if (x.kind === "day") {
@@ -22023,7 +22036,7 @@ async function ocSave(now, x, see, node) {
       const set = { ...(name !== one.title && { title: name }), ...(now.life !== was.life && { life: now.life }) }; if (Object.keys(set).length) b.ops.push({ op: "editItem", id: one.id, set }); if (now.life !== was.life && (now.life ? own(areaPicks(), one.id) === "none" : privIds().has(one.id))) { const pick = own(areaPicks(), one.id) || null; more.push(async () => (await vKeep({ of: { [one.id]: now.life ? null : "none" } }, "areas")) && (() => vKeep({ of: { [one.id]: pick } }, "areas"))); }
       if (timed) { if (!stands || from !== x.from || mins !== x.mins || day !== old) packMove(b, { ...x, from: stands ? x.from : undefined }, day, from, mins); }
       else if (now.noday) b.ops.push(...ocNoDay(s, one)); else if (stands) packLoose(b, x, day); else if (day !== old || now.wasNoday) b.ops.push(...whenOps(s, one, day));
-      if (other) { const sid = one.series && !s.series[one.series]?.paused ? one.series : ""; b.ops.push(!now.each ? { op: "unrepeat", id: one.id } : sid ? { op: "editSeries", id: sid, set: { ...rule, title: name, life: now.life, ...(timed && { from, mins }) } } : { op: "repeatItem", id: one.id, ...rule, ...(timed && { from, mins }) }); }
+      if (other) { const sid = one.series && !s.series[one.series]?.paused ? one.series : ""; b.ops.push(!now.each ? { op: "unrepeat", id: one.id } : sid ? { op: "editSeries", id: sid, set: { ...rule, title: name, life: now.life, ...(timed && { from, mins }) } } : { op: "repeatItem", id: one.id, ...rule, start: day, ...(timed && { from, mins }) }); }
       else if (one.series && was.each && !once) b.ops.push({ op: "editSeries", id: one.series, set: { title: name, life: now.life, ...(timed ? { from, mins } : { from: null }) } });
     }
   }
@@ -22142,7 +22155,7 @@ function dcLay(room = 0) {
   for (const [box, c] of cals) { box.style.height = `${dcHigh(c, rate)}px`; dcRules(box, c); dcPlace(c, size.block); }
 }
 function dcRules(box, c) {
-  const rules = box.firstChild, out = [], other = zoneOther(), line = (min, y, says) => { const x = el("span", "", says ? hourText(min) : ""); if (says && other) x.append(el("em", "", hourText(zoneTo(c.date, min, other).min))); x.style.top = `${y}px`; out.push(x); }; let last = -99; box.classList.toggle("is-two", Boolean(other)); if (c.hours) { const x = el("u"), a = dcY(c, Math.max(c.lo, c.hours[0])); x.style.top = `${a}px`; x.style.height = `${dcY(c, Math.min(c.hi, c.hours[1])) - a}px`; out.push(x); } /* the hours of work have a ground of their own */
+  const rules = box.firstChild, out = [], other = zoneSide(), line = (min, y, says) => { const x = el("span", "", says ? hourText(min) : ""); if (says && other) x.append(el("em", "", hourText(zoneTo(c.date, min, other).min))); x.style.top = `${y}px`; out.push(x); }; let last = -99; box.classList.toggle("is-two", Boolean(other)); if (c.hours) { const x = el("u"), a = dcY(c, Math.max(c.lo, c.hours[0])); x.style.top = `${a}px`; x.style.height = `${dcY(c, Math.min(c.hi, c.hours[1])) - a}px`; out.push(x); } /* the hours of work have a ground of their own */
   for (const g of c.segs) { if (g.a % 60) continue; const y = dcY(c, g.a), says = y - last >= 15; if (says) last = y; line(g.a, y, says); } if (c.hi % 60 === 0) line(c.hi, dcY(c, c.hi), true); rules.replaceChildren(...out); dcNow(box, c);
 }
 /* The line of now, which moves on by itself. */
@@ -22244,10 +22257,10 @@ function lookSwitch(way, key = "dl") {
   const pick = el("div", "day-look"); pick.setAttribute("role", "group"); pick.setAttribute("aria-label", t("What is shown")); for (const [id, name] of DAY_LOOKS) { const b = vKept(leadButton(t(name), () => { lookPick(id); if (tab === "work") { drawWork(); fitWindow(); } }), `${key}${id}`); b.setAttribute("aria-pressed", String(id === way)); if (id !== "work" && privHidden()) b.title = t("Private until {time}. A tap shows it for five minutes.", { time: privOver() }); pick.append(b); } return pick;
 }
 function dayBar(date) {
-  const box = $("dc-bar"), way = dayLook(date), other = zoneOther(); box.hidden = false; leadKeep(box, () => {
+  const box = $("dc-bar"), way = dayLook(date), here = lead.demo ? "" : zoneHere(), other = zoneSide(); box.hidden = false; leadKeep(box, () => {
     const pick = lookSwitch(way);
-    if (!other) return [pick]; const clocks = vKept(leadButton("", () => zoneSheet(), "day-zones"), "dz"); clocks.setAttribute("aria-label", t("Two time zones")); for (const zone of [zoneHome(), other]) { const x = clocks.appendChild(el("span")); x.dataset.zone = zone; x.append(el("small", "", zoneName(zone)), el("b")); } return [clocks, pick];
-  }); zoneTick();
+    if (!other) return [pick]; const clocks = vKept(leadButton("", () => zoneSheet(), "day-zones"), "dz"); clocks.setAttribute("aria-label", t("Two time zones")); for (const zone of [zoneHome(), other]) { const x = clocks.appendChild(el("span")); x.dataset.zone = zone; x.append(el("small", "", zone === here ? t("This device") : zoneName(zone)), el("b")); } return [clocks, pick];
+  }); zoneTick(); zoneTell();
 }
 
 /* ---- Now and next ---- */
@@ -22273,18 +22286,27 @@ function meetTick(x, date, on, node = null) {
 const ZONES = [["Asia/Kolkata", w("India")], ["Australia/Sydney", w("Sydney")], ["Australia/Melbourne", w("Melbourne")], ["Australia/Brisbane", w("Brisbane")], ["Australia/Adelaide", w("Adelaide")], ["Australia/Perth", w("Perth")], ["Pacific/Auckland", w("New Zealand")], ["Asia/Singapore", w("Singapore")], ["Asia/Dubai", w("Dubai")], ["Europe/London", w("London")], ["Europe/Berlin", w("Berlin")], ["America/New_York", w("New York")], ["America/Chicago", w("Chicago")], ["America/Los_Angeles", w("Los Angeles")]];
 const zoneSame = (zone) => (zone === "Asia/Calcutta" ? "Asia/Kolkata" : zone), zoneHome = () => zoneSame(leadState().settings.zone), zoneName = (zone) => { const had = ZONES.find(([id]) => id === zone); return had ? t(had[1]) : zone.split("/").at(-1).replace(/_/g, " "); };
 /* Somebody in India sees Sydney until they say otherwise. */
-function zoneOther() { const own1 = data.views?.zone2, home = zoneHome(), zone = own1 || (home === "Asia/Kolkata" ? "Australia/Sydney" : ""); return zone === "none" || zone === home ? "" : zone; }
+function zoneOther() { const own1 = data.views?.zone2, home = zoneHome(), zone = (own1 !== home && own1) || (home === "Asia/Kolkata" ? "Australia/Sydney" : ""); return zone === "none" || zone === home ? "" : zone; }
 /* A time of a day in one place, as it is in another. Summer time is in it, because the browser knows the rules of each place. */
-function zoneTo(date, min, to, from = zoneHome()) {
-  const [y, m, d] = date.split("-").map(Number); let at = Date.UTC(y, m - 1, d, 0, min); for (let i = 0; i < 3; i++) { const x = Lead.local(at, from), off = Lead.gap(x.day, date) * 1440 + min - x.min; if (!off) break; at += off * 60000; } const x = Lead.local(at, to); return { day: x.day, min: x.min };
+function zoneMoment(date, min, from = zoneHome()) {
+  const [y, m, d] = date.split("-").map(Number); let at = Date.UTC(y, m - 1, d, 0, min); for (let i = 0; i < 3; i++) { const x = Lead.local(at, from), off = Lead.gap(x.day, date) * 1440 + min - x.min; if (!off) break; at += off * 60000; } return at;
 }
+function zoneTo(date, min, to, from = zoneHome()) { const x = Lead.local(zoneMoment(date, min, from), to); return { day: x.day, min: x.min }; }
+/* The day goes by the place in the settings, also on a device that shows another time. Then the page says so, and nothing moves by itself. "" while both show the same. */
+function zoneHere() { let here = ""; try { here = zoneSame(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch { return ""; } if (!here || here === zoneHome()) return ""; try { const a = Lead.local(Date.now(), here), b = Lead.local(Date.now(), zoneHome()); return a.day === b.day && a.min === b.min ? "" : here; } catch { return ""; } }
+/* What stands beside the own time on the page: the device, if it shows another time, else the place somebody chose. */
+const zoneSide = () => (lead.demo ? "" : zoneHere()) || zoneOther();
+const ZONE_TOLD = "my-day-zone-told";
+function zoneTell() { if (lead.demo || !loaded || !workReady()) return; const here = zoneHere(), pair = here && `${here} ${zoneHome()}`; if (drKept(ZONE_TOLD) === pair) return; drKept(ZONE_TOLD, pair || null); if (here) toast(t("This device shows the time of {here}. Your day still goes by {home}.", { here: zoneName(here), home: zoneName(zoneHome()) }), null, 12000, { text: t("Change"), run: () => zoneSheet() }); }
+async function zoneMove(to, node) { const was = zoneHome(), two = data.views?.zone2 || null, next = !two || two === to ? was : two; if (!(await leadTry(node, { op: "settings", set: { zone: to } }, { said: t("Your day goes by {place} now.", { place: zoneName(to) }) }))) return; leadClose(true); if (next !== two) await vKeep({ zone2: next }); drawPlanDay(); }
 const zoneDay = (day, date) => (day === date ? "" : day > date ? t("the next day") : t("the day before"));
 /* From and to in the other place, for the card. */
 function zoneSays(date, from, mins) { const to = zoneOther(); if (!to) return ""; const a = zoneTo(date, from, to), b = zoneTo(date, from + mins, to), day = zoneDay(a.day, date); return [t("{place}: {span}", { place: zoneName(to), span: `${hourText(a.min)}\u2013${hourText(b.min)}` }), day].filter(Boolean).join(", "); }
 function zoneTick() { for (const x of document.querySelectorAll("#dc-bar [data-zone]")) { const { min } = Lead.local(Date.now(), x.dataset.zone), text = hourText(min), b = x.querySelector("b"); if (b.textContent !== text) b.textContent = text; } }
 function zoneSheet() {
   leadOpen(t("Two time zones"), (body) => {
-    const home = zoneHome(), now = zoneOther(), box = body.appendChild(el("div", "ai-picks pt-ways day-zone-list")), row = el("div", "row"), add = (id, name) => { const b = box.appendChild(leadButton("", async () => { const was = data.views?.zone2 || null; leadClose(true); if (id !== now && (await vKeep({ zone2: id || "none" }))) { drawPlanDay(); toast(id ? t("{place} stands beside your own time.", { place: name }) : t("Only your own time."), async () => { await vKeep({ zone2: was }); drawPlanDay(); }); } })); b.append(el("b", "", name), el("span", "soft", id ? `${hourText(Lead.local(Date.now(), id).min)}` : "")); b.setAttribute("aria-pressed", String(id === now)); };
+    const home = zoneHome(), here = zoneHere(), now = zoneOther(), box = body.appendChild(el("div", "ai-picks pt-ways day-zone-list")), row = el("div", "row"), add = (id, name) => { const b = box.appendChild(leadButton("", async () => { const was = data.views?.zone2 || null; leadClose(true); if (id !== now && (await vKeep({ zone2: id || "none" }))) { drawPlanDay(); toast(id ? t("{place} stands beside your own time.", { place: name }) : t("Only your own time."), async () => { await vKeep({ zone2: was }); drawPlanDay(); }); } })); b.append(el("b", "", name), el("span", "soft", id ? `${hourText(Lead.local(Date.now(), id).min)}` : "")); b.setAttribute("aria-pressed", String(id === now)); };
+    if (here) body.append(el("p", "", t("This device shows the time of {here}. Your day still goes by {home}, so nothing moves while you travel.", { here: zoneName(here), home: zoneName(home) })), leadButton(t("Let my day go by {here}", { here: zoneName(here) }), (n) => zoneMove(here, n), "main"), el("p", "soft", t("What is planned for 10:00 then stays at 10:00, by the new clock.")));
     body.append(el("p", "soft", t("Your own time is {place}. Which other place do you want to see beside it?", { place: zoneName(home) })), box); add("", t("None")); for (const [id, name] of ZONES) if (id !== home) add(id, t(name)); row.append(leadButton(t("Change my own time zone"), () => leadSettings(), "link")); body.append(row);
   });
 }
@@ -23133,7 +23155,7 @@ $("box-yes").onclick = () => $("box-form").requestSubmit(); $("box-ai").onclick 
    and how often; what is still open can be tapped on the card above the line. What was tapped counts more than what was read. A time somebody names stands where they
    put it, also before and after work. Nothing is saved before the yes, and the card says what would be. */
 const QUICK_T = "(?:\\d{1,2}(?:[:.]\\d{2})?\\s?(?:[ap]\\.?m\\b\\.?)?|noon)", QUICK_N = "(?:half an hour|an hour and a half|(?:an|one) hour|\\d+(?:\\.\\d+)?\\s?(?:hours?|hrs?|h|minutes?|mins?|m)(?:\\s?\\d{1,2}\\s?(?:minutes?|mins?|m))?)", QUICK_NAME = "(?:mon|tues|wednes|thurs|fri|satur|sun)days?";
-const QUICK_NTH = "(first|1st|second|2nd|third|3rd|fourth|4th|last)", QUICK_FEW = `(?:(?:every|each) (?:2|two|second|other) weeks?|fortnightly|bi-?weekly)(?:,? (?:on )?(?:a )?${QUICK_NAME})?|(?:every|each) (?:other|second|2nd) ${QUICK_NAME}|(?:(?:on|every) )?(?:the )?${QUICK_NTH} ${QUICK_NAME} (?:of|in) (?:the|each|every) month|(?:every|each) month on the (?:\\d{1,2}(?:st|nd|rd|th)?|${QUICK_NTH} ${QUICK_NAME})|on the \\d{1,2}(?:st|nd|rd|th) of (?:each|every|the) month|weekly|monthly`.replace(/\((?=first)/g, "(?:");
+const QUICK_NTH = "(first|1st|second|2nd|third|3rd|fourth|4th|last)", QUICK_FEW = `(?:(?:every|each) (?:2|two|second|other) weeks?|fortnightly|bi-?weekly)(?:,? (?:on )?(?:a )?${QUICK_NAME})?|(?:every|each) (?:other|second|2nd) ${QUICK_NAME}|(?:(?:on|every) )?(?:the )?${QUICK_NTH} ${QUICK_NAME} (?:of|in) (?:the|each|every) month|(?:(?:every|each) month|monthly) on the (?:\\d{1,2}(?:st|nd|rd|th)?|last day|${QUICK_NTH} ${QUICK_NAME})|on the (?:\\d{1,2}(?:st|nd|rd|th)|last day) of (?:each|every|the) month|weekly|monthly`.replace(/\((?=first)/g, "(?:");
 const QUICK_EACH = `(?:${QUICK_FEW}|every ?day|each day|daily|(?:every|each) (?:week ?day|work ?day|working day)|(?:on )?(?:week|work|working )days|(?:every|on) week ?ends?|(?:every|each) (?:morning|afternoon|evening|night|month|week)|(?:from )?mon(?:day)? ?(?:to|-|–|until) ?fri(?:day)?|(?:every|each) ${QUICK_NAME}(?:(?:,| and|, and) ?(?:every )?${QUICK_NAME})*|on (?:mon|tues|wednes|thurs|fri|satur|sun)days(?:(?:,| and|, and) ?(?:mon|tues|wednes|thurs|fri|satur|sun)days)*)`;
 /* What people do for themselves, and the usual hour of a meal. */
 const QUICK_THING = "(?:breakfast|brunch|lunch|dinner|supper|snack|tea|coffee|gym|yoga|work ?out|exercise|walk|run|jog|swim|swimming|nap|break|rest|meditation|prayers?|stretching|cycling|football|cricket|tennis|badminton)", QUICK_OWN = new RegExp(`^(?:(?:a|an|the|my|some|quick|short|long|early|late|morning|evening|afternoon|family)\\s+)*${QUICK_THING}(?=$|\\s+(?:with|at|in|and|time|before|after|together|on|alone|outside)\\b)`, "i");
@@ -23160,7 +23182,7 @@ function quickEach(text, today) {
   const x = text.toLowerCase(), named = x.match(new RegExp(QUICK_NAME, "i"))?.[0].replace(/s$/, ""), nth = x.match(new RegExp(`${QUICK_NTH} ${QUICK_NAME}`, "i"))?.[1];
   if (nth && /month/.test(x)) return { each: `n${/^last/.test(nth) ? 5 : /^(?:first|1)/.test(nth) ? 1 : /^(?:second|2)/.test(nth) ? 2 : /^(?:third|3)/.test(nth) ? 3 : 4}${Lead.weekday(LeadText.readDay(named, today))}` };
   if (/fortnight|bi-?weekly|(?:2|two|second|2nd|other) /.test(x) && !/month/.test(x)) return { each: "fortnight", ...(named && { on: LeadText.readDay(named, today) }) }; if (x === "weekly") return { each: "week" };
-  if (/month/.test(x)) { const n = Number(x.match(/\d{1,2}/)?.[0] || 0); if (n < 1 || n > 31) return { each: "month" }; const last = Lead.gap(`${today.slice(0, 7)}-01`, Lead.addMonths(`${today.slice(0, 7)}-01`, 1)), day = `${today.slice(0, 7)}-${String(Math.min(n, last)).padStart(2, "0")}`; return { each: "month", on: day < today ? Lead.addMonths(day, 1) : day }; } if (/week ?end/.test(x)) return { each: "d06" }; if (/^(?:every|each) week$/.test(x)) return { each: "week" }; if (/week ?day|work ?day|working day|fri(?:day)?$/.test(x) && !/(?:every|each|on) (?:fri|mon|tue|wed|thu|sat|sun)/.test(x)) return { each: "work" };
+  if (/month/.test(x)) { const n = /last day/.test(x) ? 31 : Number(x.match(/\d{1,2}/)?.[0] || 0); if (n < 1 || n > 31) return { each: "month" }; const on = Lead.monthOn(today, 0, n); return { each: n > 28 ? `m${n}` : "month", on: on < today ? Lead.monthOn(today, 1, n) : on }; } if (/week ?end/.test(x)) return { each: "d06" }; if (/^(?:every|each) week$/.test(x)) return { each: "week" }; if (/week ?day|work ?day|working day|fri(?:day)?$/.test(x) && !/(?:every|each|on) (?:fri|mon|tue|wed|thu|sat|sun)/.test(x)) return { each: "work" };
   const names = x.match(/(?:mon|tues|wednes|thurs|fri|satur|sun)day/g); if (names) return { each: quickNamed([...new Set(names.map((n) => Lead.weekday(LeadText.readDay(n, today))))]) }; const part = x.match(/morning|afternoon|evening|night/)?.[0]; return { each: "day", ...(part && { part: part === "night" ? "evening" : part }) };
 }
 /* { title, date, from, mins, part, each, last }: only what the words say. null: there is nothing to add in them. */
@@ -23204,14 +23226,14 @@ function quickNow(text) {
   const usual = !none && at === undefined && !r.part && !q.last && !QUICK_WORK.test(title) && QUICK_OWN.test(title) && QUICK_USUAL.find(([x]) => x.test(title))?.[1]; if (usual) { const { hours } = dayHolds(date || today), up = planMinutes(ryFrame()?.up || "06:30"); at = usual === 480 && !hours.off ? Math.max(Math.min(480, hours.from - 30), up + 15) : usual; part = ""; q.note = t("The usual time. You can change it below."); }
   if (none && p.from === null) at = undefined; if (p.date === "" && p.from === undefined) { at = undefined; part = ""; } if (none) part = "";
   if (/^d\d\d/.test(q.each) && at === undefined) q.life = true; // several days of a week without a time are only possible for a habit
-  if (q.each) { const begin = date || (q.meet && at !== undefined && at < now ? Lead.plus(today, 1) : today); if (q.each === "week") q.each = `d${Lead.weekday(begin)}`; if (/^[eo]\d$|^fortnight$/.test(q.each)) q.each = Lead.fortnight(begin); if (q.each === "day" && !q.life) q.each = "work"; if (at === undefined && part) { const s = quickSpot({ date: date || today, part, mins: q.mins, life: q.life }); q.part = part; if (r.part === undefined && s.from !== undefined) at = s.from; } q.kind = q.meet ? "meet" : !ocRare(q.each) && (q.life || at !== undefined) ? "habit" : "series"; q.date = Lead.roundFirst(leadState(), q.each, begin); if (at !== undefined) q.from = at; return q; }
+  if (q.each) { const begin = date || (q.meet && at !== undefined && at < now ? Lead.plus(today, 1) : today); if (q.each === "week") q.each = `d${Lead.weekday(begin)}`; if (/^[eo]\d$|^fortnight$/.test(q.each)) q.each = Lead.fortnight(begin); q.each = ocMonth(q.each, begin); if (q.each === "day" && !q.life) q.each = "work"; if (at === undefined && part) { const s = quickSpot({ date: date || today, part, mins: q.mins, life: q.life }); q.part = part; if (r.part === undefined && s.from !== undefined) at = s.from; } q.kind = q.meet ? "meet" : !ocRare(q.each) && (q.life || at !== undefined) ? "habit" : "series"; q.date = Lead.roundFirst(leadState(), q.each, begin); if (at !== undefined) q.from = at; return q; }
   if (at !== undefined && !date) { date = at < now ? Lead.plus(today, 1) : today; if (at < now && !usual) q.note = t("{time} has passed today.", { time: hourText(at) }); } if (part && !date) date = today;
   /* a visit to the dentist can't simply be later: what stands there is said, and the person decides */
   if (at !== undefined || part) { const hand = p.from !== undefined || (slot.from !== undefined && at === slot.from), mins = q.mins, found = hand ? { from: at } : quickSpot({ date, at, part, mins, life: q.life }), spot = at !== undefined && at >= (date === today ? now : 0) && (found.full || (found.moved && (q.life || found.from - at > 60 || (r.from !== undefined && r.mins)))) ? { from: at } : found;  if (spot.from === undefined) q.note = t("No free time fits, so it stands there without one."); else {
     q.from = spot.from; if (spot.moved) q.note = date === today && at < now ? t("{time} has passed today.", { time: hourText(at) }) : t("The first free time after the one you named."); const see = mkSee(null, date, q.from, mins), moves = see.moves.length, says = hourSays({ date, from: q.from, mins, life: q.life, ...(moves && { skip: new Set(see.moves.map((y) => mkId(y.r.x))) }) }); if (moves) { q.see = see; q.note = mkSays(see); } if (says.clash || says.no) { q.clash = true; q.note = says.text; q.no = says.no; } } if (q.from + mins > 1440) { q.clash = true; q.no = true; q.note = t("It has to end on the same day."); } }
   q.date = date; q.kind = q.meet && q.from !== undefined ? "meet" : "task"; q.long = Boolean(known); const size = known && !plain0.effort ? ` ${q.mins}m` : ""; q.plain = q.from !== undefined ? `${title}${size}` : date && (date > today || slot.due || r.date || p.date || plain0.due || part) ? `${title}${size} due ${date}` : `${title}${size}`; q.slot = q.from === undefined ? null : { date, from: q.from, mins: q.mins, room: q.mins, why: HOUR_HAND }; return q;
 }
-const QUICK_WORDS = { day: w("Every day"), work: w("Every working day"), month: w("Every month") };
+const QUICK_WORDS = { day: w("Every day"), work: w("Every working day"), month: w("Every month"), m29: w("Every month on the 29th, or the last day"), m30: w("Every month on the 30th, or the last day"), m31: w("Every month on the last day") };
 const QUICK_WHICH = [w("First {day} of the month"), w("Second {day} of the month"), w("Third {day} of the month"), w("Fourth {day} of the month"), w("Last {day} of the month")];
 function quickOften(each) { if (!each) return t("Once"); if (/^[eon]\d/.test(each)) { const day = nice(Lead.plus("2026-02-01", Number(each.at(-1))), { weekday: "long" }); return each[0] === "n" ? t(QUICK_WHICH[each[1] - 1], { day }) : t("Every two weeks on {day}", { day }); } if (QUICK_WORDS[each]) return t(QUICK_WORDS[each]); const day = (n, long) => nice(Lead.plus("2026-02-01", Number(n)), { weekday: long }), list = [...each.slice(1)].map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)); return list.length === 1 ? t("Every {day}", { day: day(list[0], "long") }) : list.map((n) => day(n, "short")).join(", "); }
 const quickHabitOf = (q) => (vPad().habits || []).find((h) => bare(h.name) === bare(q.title));
@@ -23230,7 +23252,7 @@ async function quickHabit(q, box) {
   if (!(await vKeep({ habits: old ? was.map((h) => (h.id === old.id ? habit : h)) : [...was, habit], ...(!frame && { frame: { up: "06:30", bed: "22:30" } }) }, "pad"))) return false; leadTook(box, sent);
   toast([`${quickOften(q.each)}${habit.at ? `, ${habit.at}` : ""}: ${habit.name}`, privHidden() && q.life ? t("It is private and shows after {time}.", { time: privOver() }) : ""].filter(Boolean).join(". "), () => vKeep({ habits: was }, "pad")); return true;
 }
-async function quickSeries(q, box) { const sent = box.value; try { await leadDo({ op: "addSeries", title: q.title, ...ocRule(q.each, q.date), ...(q.life && { life: true }), ...((box1.picked.mins || q.from !== undefined) && { effort: q.mins }), ...(q.from !== undefined && { from: q.from, mins: q.mins }) }, { said: `${quickOften(q.each)}: ${planTitle(q.title, 60)}` }); } catch (e) { toast(leadError(e)); return false; } leadTook(box, sent); return true; }
+async function quickSeries(q, box) { const sent = box.value; try { await leadDo({ op: "addSeries", title: q.title, ...ocRule(q.each, q.date), start: q.date, ...(q.life && { life: true }), ...((box1.picked.mins || q.from !== undefined) && { effort: q.mins }), ...(q.from !== undefined && { from: q.from, mins: q.mins }) }, { said: `${quickOften(q.each)}: ${planTitle(q.title, 60)}` }); } catch (e) { toast(leadError(e)); return false; } leadTook(box, sent); return true; }
 /* A time somebody named, where something stands that can move: both in one change. */
 async function quickRoom(q, box) {
   const sent = box.value, b = packNew(), item = LeadText.one(boxTask(q.plain), leadState(), leadCtx()).item; b.ops.push({ op: "addItem", ...item, ...(q.life && { life: true }), session: { date: q.date, from: q.from, mins: q.mins, why: HOUR_HAND } }); packRoom(b, q.date, q.see);
@@ -23238,7 +23260,7 @@ async function quickRoom(q, box) {
 }
 /* A meeting, once or with its copies, and what makes room for it. */
 async function quickMeeting(q, box) {
-  const sent = box.value, b = packNew(); b.ops.push({ op: "addMeeting", title: q.title, date: q.date, from: q.from, mins: q.mins, ...(q.each && { each: q.each }) }); if (q.see) packRoom(b, q.date, q.see); const when = q.each ? quickOften(q.each) : q.date === leadToday() ? t("Today") : planBig(leadDay(q.date));
+  const sent = box.value, b = packNew(); b.ops.push({ op: "addMeeting", title: q.title, date: q.date, from: q.from, mins: q.mins, ...ocEach(q.each) }); if (q.see) packRoom(b, q.date, q.see); const when = q.each ? quickOften(q.each) : q.date === leadToday() ? t("Today") : planBig(leadDay(q.date));
   if (!(await packGo(b, [`${when}, ${hourSpan(q.from, q.mins)}: ${planTitle(q.title, 60)}`, q.see && mkSays(q.see)].filter(Boolean).join(". ")))) return false; leadTook(box, sent); return true;
 }
 /* After the yes, for one line that is something to do. true: this has taken care of it. */
