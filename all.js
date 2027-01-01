@@ -6,6 +6,7 @@ const WORDS = [
  "\"{what}\" was planned for {time} and is still open.",
  "\"{what}\" was planned for {when}. Now {meeting} is there.",
  ", as pictures",
+ "1 added.",
  "1 change is in your plan",
  "1 chosen",
  "1 day",
@@ -18,6 +19,7 @@ const WORDS = [
  "1 meeting is in {day}.",
  "1 more waits or is with somebody else",
  "1 personal entry is left out. Take it in",
+ "1 project",
  "1 slide",
  "1 task",
  "1 task is put off to a later day, so it isn't planned.",
@@ -74,6 +76,7 @@ const WORDS = [
  "A good week",
  "A growth step only has a day. Open it to change more.",
  "A habit",
+ "A habit has this name here.",
  "A key for this place only",
  "A lesson",
  "A line has no title. Write one, or leave the line out.",
@@ -87,6 +90,7 @@ const WORDS = [
  "A material risk is open",
  "A meeting",
  "A meeting came in between",
+ "A meeting has this name here.",
  "A meeting has to end after it begins.",
  "A meeting stands where \"{what}\" was planned, {day} at {time}.",
  "A meeting that comes back",
@@ -115,6 +119,7 @@ const WORDS = [
  "A project and the decision it needs",
  "A project for it is made: {name}",
  "A public case",
+ "A question",
  "A question can hold parts of your notes. For the questions under Ask ChatGPT you see the whole text first. Leave out what your employer keeps secret.",
  "A quiet minute, breathing or prayer",
  "A raise this year",
@@ -149,6 +154,7 @@ const WORDS = [
  "A task comes back with its subtasks, and with its time if that is still free. It stays here for up to 30 days.",
  "A task for {area}",
  "A task has no words. Write some, or take its tick off.",
+ "A task has this name here.",
  "A task in this file has no title.",
  "A task that comes back",
  "A task waits for something that isn't in the file: {name}",
@@ -159,6 +165,7 @@ const WORDS = [
  "A weekly look at risks, a monthly talk with each person: write it down once. One at a time stands in your list.",
  "About 1 more minute.",
  "About this app",
+ "About you",
  "About {n} more minutes.",
  "About {n} seconds to say",
  "About {time} in all.",
@@ -209,6 +216,7 @@ const WORDS = [
  "Add something",
  "Add something for {day}",
  "Add something that repeats",
+ "Add something, or ask anything",
  "Add step",
  "Add the first number",
  "Add the first step",
@@ -221,9 +229,11 @@ const WORDS = [
  "Add your answer",
  "Add your meetings, so the free time is right",
  "Add your resume and answer some questions about your work, your goal and what's in the way. Then I make your plan again to fit you. Your scores stay.",
+ "Add {n}",
  "Added",
  "Added a step to follow up in a week",
  "Added: {name}",
+ "Adds: {list}",
  "Adelaide",
  "Advice",
  "Advice so far",
@@ -277,6 +287,7 @@ const WORDS = [
  "All tools",
  "All {n}",
  "Also noted as: {title}",
+ "Also suggested",
  "Also today",
  "Always everything",
  "Always personal",
@@ -352,7 +363,6 @@ const WORDS = [
  "Ask again: {title}",
  "Ask for the time",
  "Ask from here",
- "Ask further, or say what should be different",
  "Ask me hard questions",
  "Ask me hard questions about this: {what}.",
  "Ask me questions so I find the answer",
@@ -360,6 +370,7 @@ const WORDS = [
  "Ask my coach",
  "Ask my own question",
  "Ask on",
+ "Ask on, or say what should change",
  "Ask once more",
  "Ask yourself before you show it",
  "Ask {name}",
@@ -417,6 +428,7 @@ const WORDS = [
  "Back to the backlog",
  "Back to the day",
  "Back to the desk",
+ "Back to the last answer",
  "Back to the usual versions.",
  "Back to the week",
  "Back to today",
@@ -481,6 +493,7 @@ const WORDS = [
  "Brief you approved for sharing",
  "Briefing",
  "Briefing style: white cards, a label above each headline, and the talk's name at the foot",
+ "Briefs",
  "Bring back",
  "Bring back a copy",
  "Bring back the one before",
@@ -586,6 +599,7 @@ const WORDS = [
  "Chat works when you open this page in Claude while signed in.",
  "ChatGPT answers directly",
  "ChatGPT's first choice",
+ "Chats",
  "Check a job advert",
  "Check and improve all slides",
  "Check before saving",
@@ -742,15 +756,18 @@ const WORDS = [
  "Copies, the Home Screen and new versions",
  "Copy",
  "Copy a sentence from below into the box on the side. Look at each change before you go on.",
+ "Copy and ask on",
  "Copy and open {name}",
  "Copy for ChatGPT",
  "Copy my notes",
+ "Copy of your notes",
  "Copy the address of the page that opens.",
  "Copy the code",
  "Copy the code there and send it to yourself, for example by email.",
  "Copy the link",
  "Copy the link.",
  "Copy the log",
+ "Copy the marked text yourself and paste it into {name}. Then bring the whole answer back.",
  "Copy the message",
  "Copy the prompt.",
  "Copy the question",
@@ -801,6 +818,8 @@ const WORDS = [
  "Days from request to result",
  "Days in the picture",
  "Days next to each other, also with subjects or results",
+ "Days off and busy times",
+ "Days on which habits were done",
  "Decide",
  "Decide, try, understand or change something.",
  "Decided: {what}",
@@ -850,6 +869,7 @@ const WORDS = [
  "Did this happen? {what}",
  "Did you get what you wanted?",
  "Did {time} fit for \"{what}\"?",
+ "Different in the copy. Tick to take it",
  "Different ones",
  "Direction and understanding customer needs",
  "Do first",
@@ -1003,6 +1023,7 @@ const WORDS = [
  "Everything else is decided.",
  "Everything in it is here already.",
  "Everything in one tab",
+ "Everything in this copy is here already.",
  "Everything is cleared. Let's begin.",
  "Everything is decided",
  "Everything is shown",
@@ -1020,6 +1041,7 @@ const WORDS = [
  "Evidence",
  "Evidence from real work counts here. The app never says that you are ready; people do.",
  "Evidence from work",
+ "Evidence of your skills",
  "Exact drawings of parts and connections",
  "Exactly this text goes to OpenAI, and you can change it. It counts towards your ChatGPT plan. Take out what your employer keeps secret.",
  "Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.",
@@ -1083,6 +1105,7 @@ const WORDS = [
  "Finish my week",
  "Finish the subtask",
  "Finished",
+ "Finished tasks",
  "First",
  "First I get to know you: your resume if you have one, then some questions about your goal, your work and what's in the way. It takes about ten minutes, you can skip any question, and every answer is saved. Then I make your own plan.",
  "First move tomorrow: {what}",
@@ -1206,6 +1229,7 @@ const WORDS = [
  "Give me a mock interview for my target role.",
  "Give me a mock interview for this job: {job}.",
  "Give me a topic. Claude gets a complete brief from here and makes the PowerPoint file.",
+ "Give me an example",
  "Give stronger business reasons",
  "Give this look a name, such as the name of the organisation.",
  "Go on",
@@ -1314,9 +1338,11 @@ const WORDS = [
  "Help me rehearse a difficult conversation.",
  "Help needed",
  "Helpful",
+ "Here already, but the copy has more",
  "Here is your day. Does it fit?",
  "Here is {day}. Does it fit?",
  "Here you copy the question over. ChatGPT can answer directly only in My day on your own computer. Open My day in a browser there: Settings, Which AI answers.",
+ "Here {a}. In the copy {b}.",
  "Hi {name},",
  "Hi,",
  "Hide",
@@ -1335,6 +1361,7 @@ const WORDS = [
  "How I planned this talk",
  "How anybody will see it",
  "How bad",
+ "How can tomorrow be lighter?",
  "How did it go? {what}",
  "How do you both see that it is good?",
  "How do you want to see your plan?",
@@ -1392,6 +1419,7 @@ const WORDS = [
  "How will it be used?",
  "How will you see it?",
  "How you begin",
+ "How your days were",
  "I am drawing. This can take two or three minutes",
  "I am looking through your slides",
  "I am making your first draft",
@@ -1479,6 +1507,7 @@ const WORDS = [
  "I measured all slides: everything fits, the sums are right and the figures have their source.",
  "I measured the outline. This isn't right yet:",
  "I measured the space, the sums and the sources: {k} faults on {n} slides.",
+ "I only have 1 hour",
  "I opened the finished file again and compared it with your slides: {n} slides, all {words} texts, {notes} with notes, {charts} charts with their data sheets, and every link. That isn't a test in PowerPoint itself, so look through it once there.",
  "I opened the finished file again, and it wasn't the same as your slides. So I didn't save it. Try another template file, or take the normal PowerPoint file.",
  "I owe",
@@ -1661,6 +1690,7 @@ const WORDS = [
  "It is due {day}, so it stays urgent. Give it another day to change that.",
  "It is due {day}, so it still shows up for that day.",
  "It is due {day}. A day after that moves the due date as well.",
+ "It is in the copy twice.",
  "It is in your calendar too.",
  "It is in your calendar, but the page couldn't note that. If you change it here, change it there as well.",
  "It is in your calendar, with a reminder.",
@@ -1732,11 +1762,13 @@ const WORDS = [
  "Its day has passed. Tick what is done, and decide once for the rest.",
  "Its day was {day}",
  "Its own colours, shapes and opening slide",
+ "Its suggestions are in your plan.",
  "Its tasks count the same, unless you say something else for one of them.",
  "Its time is free again. It is still due {day}.",
  "Its {n} example slides are left out.",
  "Jack Dorsey ran two companies this way: each day of the week has one subject.",
  "Job: {stage}",
+ "Jobs",
  "Join them",
  "Joined with: {title}",
  "Joined, the first one stays and takes over what the second one says.",
@@ -1830,6 +1862,7 @@ const WORDS = [
  "Learned: {what}",
  "Learners",
  "Learning",
+ "Learning paths",
  "Leave it",
  "Leave it empty",
  "Leave it empty and I take the first free time.",
@@ -1902,6 +1935,7 @@ const WORDS = [
  "Line",
  "Line {n}",
  "Lines",
+ "Lines written for a day",
  "Link copied. Paste it into Chrome or Safari.",
  "Link of this page",
  "Link to where it is kept officially",
@@ -1954,6 +1988,7 @@ const WORDS = [
  "Look: {name}",
  "Looking",
  "Looking for material",
+ "Looks for slides",
  "Looks of this app",
  "Los Angeles",
  "Low",
@@ -2086,6 +2121,7 @@ const WORDS = [
  "More for top leaders",
  "More freedom",
  "More ideas",
+ "More questions",
  "More technical detail",
  "More than {m} are started. Finish one before the next.",
  "More visual",
@@ -2111,6 +2147,8 @@ const WORDS = [
  "Move {n} tasks",
  "Move, protect or delete this slide",
  "Move: {title}",
+ "Moved from {time}, which is over.",
+ "Moved from {time}: {title} is there.",
  "Moved to {day}, and the due date with it.",
  "Moved to {day}.",
  "Moved: {name}",
@@ -2183,9 +2221,11 @@ const WORDS = [
  "New milestone",
  "New presentations use the look {name}.",
  "New project",
+ "New question",
  "New questions found.",
  "New slide {n}",
  "New slides made.",
+ "New step",
  "New task",
  "New tasks",
  "New value plan",
@@ -2232,6 +2272,7 @@ const WORDS = [
  "No figure stands only in your notes.",
  "No finished task is recorded",
  "No free time fits, so it stands there without one.",
+ "No free time is left for it that day.",
  "No free time is left in these days.",
  "No free time is left today.",
  "No free time of {time} is left that day.",
@@ -2298,6 +2339,7 @@ const WORDS = [
  "Normal",
  "Not accepted yet",
  "Not all your notes could be read, so no copy was made. Check your connection and try again.",
+ "Not all your notes could be read. Check your connection and try again.",
  "Not assessed",
  "Not assessed, needs {need}",
  "Not better than last time.",
@@ -2346,6 +2388,7 @@ const WORDS = [
  "Noted: {title}, due {day}",
  "Notes",
  "Notes are missing in your place on GitHub, or it went back to an earlier state. Nothing was changed here.",
+ "Notes of single days",
  "Notes of the round",
  "Notes of today",
  "Notes only for you",
@@ -2387,6 +2430,7 @@ const WORDS = [
  "Nothing is left to plan today.",
  "Nothing is left to plan: everything has its time.",
  "Nothing is made yet. Change what isn't right, or go on.",
+ "Nothing is missing here. Only this is different.",
  "Nothing is noted as done",
  "Nothing is noted as done.",
  "Nothing is noted as done. If something is missing here, write it down below.",
@@ -2460,6 +2504,7 @@ const WORDS = [
  "On a hard day: {what}",
  "On another day",
  "On chosen days",
+ "On hard days",
  "On its way",
  "On that day: {title}",
  "On the device that is connected already, open Phone and computer, Add another device.",
@@ -2515,6 +2560,7 @@ const WORDS = [
  "One page to read",
  "One person has to do it, or nobody will.",
  "One person's day",
+ "One personal thing waits until {time}.",
  "One place down",
  "One place up",
  "One point is still open.",
@@ -2531,6 +2577,7 @@ const WORDS = [
  "One step follows the other",
  "One stretch",
  "One task",
+ "One task came without its time, because something stands there.",
  "One task is done.",
  "One task isn't here yet: its length, or what it brings, isn't known.",
  "One task isn't sorted yet",
@@ -2541,6 +2588,7 @@ const WORDS = [
  "One thought fills the slide",
  "One thought on a slide, and much empty space",
  "One to three results with their next steps",
+ "One with this name is finished here.",
  "Only a checklist",
  "Only a note",
  "Only a part was saved: some tasks have their time already. Look at your day once more.",
@@ -2680,6 +2728,7 @@ const WORDS = [
  "Parts that don't add up to 100, on slides: {list}",
  "Past",
  "Past chats",
+ "Past meetings with notes",
  "Paste",
  "Paste a list",
  "Paste it here and type your password.",
@@ -2724,6 +2773,7 @@ const WORDS = [
  "Picture with the one thing",
  "Picture {n} of your calendar",
  "Pictures couldn't be sent, so the reader got only the words on the slides, not how they look. It was Claude and not a person.",
+ "Pictures on slides aren't in a copy.",
  "Pictures on slides aren't in a copy: {n}. Keep those files yourself.",
  "Pilot begins",
  "Place in the order",
@@ -2837,6 +2887,7 @@ const WORDS = [
  "Put it at {time}: {title}",
  "Put it back as it was made",
  "Put it back in the calendar",
+ "Put it in my day",
  "Put it into my calendar",
  "Put it into my calendar too, with a reminder",
  "Put it into our template",
@@ -2851,6 +2902,7 @@ const WORDS = [
  "Put off until",
  "Put the slides into our template",
  "Put them into my calendar",
+ "Put these in my day",
  "Put together from what you noted. What isn't known is said.",
  "Put together from your notes",
  "Put tomorrow on paper, then let go",
@@ -2930,6 +2982,7 @@ const WORDS = [
  "Repeat",
  "Repeat the weak answer",
  "Repeats",
+ "Replace everything here instead",
  "Replace my notes",
  "Report",
  "Report progress",
@@ -3077,6 +3130,7 @@ const WORDS = [
  "See all steps",
  "See and change what is copied",
  "See how far you've come",
+ "See what goes along",
  "See what the market pays",
  "See what's next",
  "See your meetings in your day",
@@ -3242,10 +3296,12 @@ const WORDS = [
  "Something of your own",
  "Something personal",
  "Something points to a thing that doesn't exist.",
+ "Something private",
  "Something real is coming up. Let's make it count.",
  "Something serves it: {list}. Change that first.",
  "Something that happens every day anyway. It reminds you better than a plan to do it some time.",
  "Something that repeats",
+ "Something that repeats has this name here.",
  "Something that was said before comes back on slides: {list}",
  "Something to tick off",
  "Something urgent",
@@ -3315,6 +3371,7 @@ const WORDS = [
  "Step done",
  "Step {n} of 3",
  "Step {n} of {all}",
+ "Steps",
  "Steps and branches become SmartArt, so that you can edit them as a list. They then look a little different from here",
  "Steps of a change",
  "Steps to show the value",
@@ -3468,10 +3525,13 @@ const WORDS = [
  "Text and button size on a computer",
  "Text to copy",
  "That brief is deleted. The slides stay as they are.",
+ "That day has no room for it.",
  "That day is still to come. Choose \"Planned\" or an earlier day.",
  "That didn't come back complete. Please try again.",
  "That didn't save. Try again.",
  "That didn't work out. Try it again, or use one line for each task.",
+ "That didn't work, and nothing was changed.",
+ "That didn't work, and nothing was changed. Try again, or tick less.",
  "That didn't work, so your notes were put back as they were.",
  "That didn't work. Please try again.",
  "That didn't work. Try again.",
@@ -3479,8 +3539,11 @@ const WORDS = [
  "That file is too big. The limit is 60 MB.",
  "That file is too big. The limit is 8 MB.",
  "That fits.",
+ "That is a day off.",
+ "That is after its due date.",
  "That is before the first number. Change that one instead.",
  "That is more than fits into this day with your buffer.",
+ "That is outside your hours of work.",
  "That is outside your working hours, {span}.",
  "That is outside your working hours.",
  "That is too much at once. At most {n} lines fit; take the rest in a second step.",
@@ -3510,6 +3573,7 @@ const WORDS = [
  "The answer couldn't be used. Try once more.",
  "The answer first",
  "The answer first, then one reason",
+ "The answer is cut off. Ask for the rest.",
  "The answer is on your card.",
  "The answer of this search couldn't be read, so nothing from it is used.",
  "The answer of your calendar can't be read here.",
@@ -3627,6 +3691,7 @@ const WORDS = [
  "The next role",
  "The next thing you can do yourself.",
  "The notes here were saved by a newer version of the app. Open the newest version first, then bring the copy back. Nothing was changed.",
+ "The notes here were saved by a newer version of the app. Open the newest version first. Nothing was changed.",
  "The number",
  "The number of slides fits the time.",
  "The number, in {unit}",
@@ -3647,6 +3712,7 @@ const WORDS = [
  "The part before",
  "The parts add up to {n}, not to 100",
  "The password and the code don't fit together. Look at both once more.",
+ "The people they name came along.",
  "The photo is a little slanted, so please check the times. A screenshot is exact.",
  "The photos above, and:",
  "The picture says {day}, so I chose that day.",
@@ -3663,6 +3729,7 @@ const WORDS = [
  "The project is made: {name}",
  "The project with its tasks",
  "The prompt is empty. Write what the presentation should cover.",
+ "The question is copied. Paste it into {name}, then bring the whole answer back.",
  "The questions below help, but none of them is needed.",
  "The reader said: {what}",
  "The reader saw only pictures of the slides. It was Claude and not a person, so ask one colleague to read them too.",
@@ -3776,6 +3843,7 @@ const WORDS = [
  "There is no other open task yet.",
  "There is no project yet.",
  "There is no room for more. Archive or delete something first.",
+ "There is no room for that much. Tick less. Nothing was changed.",
  "There is nothing to change.",
  "There is nothing to decide",
  "There is nothing to plan yet. Add something first.",
@@ -3889,6 +3957,7 @@ const WORDS = [
  "This is closed by now. Choose something else, or leave it open.",
  "This is for a computer with a mouse. Phones and tablets keep the size for a finger.",
  "This is here already.",
+ "This is in the copy and not here. Only what is ticked comes in, and nothing here is deleted.",
  "This is long. Claude can turn it into tasks, and you approve them.",
  "This is my best match from the web, not an official template. Compare it with slides you know, and correct a colour if it is off.",
  "This is my own opinion in the role of your listeners, not a measurement. The weakest point stands first.",
@@ -3953,6 +4022,7 @@ const WORDS = [
  "This takes me about 6 to 15 minutes.",
  "This takes one to three minutes. Your saved slides stay as they are.",
  "This takes several minutes. You can close this and use the app meanwhile, but leave this page open and the screen on.",
+ "This talk holds something personal. It is there again after work.",
  "This talk is no longer in your notes.",
  "This talk is too big for one note, so I had to shorten the ends of the speaker notes on slides: {list}",
  "This talk is too big for one note, so I left out finds that no slide uses.",
@@ -4000,6 +4070,7 @@ const WORDS = [
  "Time",
  "Time each week",
  "Time for a new copy",
+ "Time for {title}",
  "Time is up. Take a short break.",
  "Time with my family, phone away",
  "Time zone",
@@ -4068,6 +4139,7 @@ const WORDS = [
  "Train my biggest gap",
  "Train your biggest gap",
  "Trained: {title}",
+ "Training sessions",
  "Tree",
  "Tried so far",
  "True and supported",
@@ -4182,6 +4254,7 @@ const WORDS = [
  "Week of {day}",
  "Week on one page",
  "Weekly",
+ "Weekly checks",
  "Weekly round",
  "Weekly, monthly, each quarter",
  "Welcome back",
@@ -4217,6 +4290,8 @@ const WORDS = [
  "What can I hand over?",
  "What can go wrong",
  "What can wait",
+ "What can wait this week?",
+ "What can wait?",
  "What changes",
  "What changes in our work",
  "What changes, line by line",
@@ -4333,6 +4408,8 @@ const WORDS = [
  "What really matters, and what to drop",
  "What repeats",
  "What should I call you?",
+ "What should I do first today?",
+ "What should I do first tomorrow?",
  "What should I help with?",
  "What should be different afterwards?",
  "What should be different?",
@@ -4353,7 +4430,6 @@ const WORDS = [
  "What support do I need from you?",
  "What tasks bring",
  "What tasks bring, and the time they take",
- "What the answer would change",
  "What the coach is told",
  "What the marked ones have in common",
  "What the meeting is for isn't recorded",
@@ -4378,6 +4454,7 @@ const WORDS = [
  "What was done",
  "What was done, what slipped and why, what next",
  "What was measured",
+ "What was sent",
  "What was the problem, what did you do, what changed? No confidential figures",
  "What was the reason?",
  "What we decide",
@@ -4565,9 +4642,11 @@ const WORDS = [
  "Why, how, what",
  "Why: {why}",
  "Win",
+ "Wins",
  "With Claude: at most three priorities",
  "With a due date, a later day moves that date as well.",
  "With much room",
+ "With my tasks and my day",
  "With my tasks of work",
  "With others",
  "With others ({n})",
@@ -4575,9 +4654,11 @@ const WORDS = [
  "With them now",
  "With where they come from. If you have none, I look for public ones.",
  "With whom?",
+ "With your day",
  "With your own ChatGPT account, free or paid. You copy the question and paste the answer back.",
  "With your own Copilot account, free or paid. You copy the question and paste the answer back.",
  "With your tasks and your week beside it",
+ "With {list}",
  "With {name}: {state}",
  "Without Claude a photo can't be read. Write a few lines, or turn it into tasks.",
  "Without a day",
@@ -4586,6 +4667,8 @@ const WORDS = [
  "Without a project",
  "Without a time",
  "Without a time: {title}",
+ "Without your notes",
+ "Without your notes.",
  "Words",
  "Words at the foot of every slide",
  "Words for a message",
@@ -4609,6 +4692,7 @@ const WORDS = [
  "Worked out from the time: {what}",
  "Working",
  "Working days",
+ "Working hours",
  "Working. Keep this page open.",
  "Works without any AI",
  "Worth knowing",
@@ -4678,6 +4762,7 @@ const WORDS = [
  "You changed this after you asked.",
  "You choose the day next.",
  "You copy the question over and paste the answer back. Nothing is saved before you approve it.",
+ "You deleted it here.",
  "You didn't name this day: {day}",
  "You don't work that day.",
  "You felt it was better.",
@@ -4756,6 +4841,8 @@ const WORDS = [
  "Your coach needs permission to use Claude. Reload the page and choose Allow.",
  "Your coach reads exactly these words. Leave out names, customers and confidential figures.",
  "Your coach tried to save something, but it didn't come through properly. Nothing was saved. Ask it to try again.",
+ "Your copy",
+ "Your copy of {day}",
  "Your cue card",
  "Your day",
  "Your day begins",
@@ -4803,6 +4890,7 @@ const WORDS = [
  "Your notes are then kept in this browser, on this device. Bring in the copy you saved as a file, and everything is there again.",
  "Your notes can't be reached. Reload the page to try again.",
  "Your notes couldn't be opened. Nothing is lost by loading the page again.",
+ "Your notes from before",
  "Your notes haven't come after ten seconds. Your connection may be slow, or this app doesn't let the page reach them.",
  "Your notes haven't loaded yet. Try again in a moment.",
  "Your notes stay here and on your other device. They no longer update each other.",
@@ -4832,6 +4920,7 @@ const WORDS = [
  "Your results for this week are set.",
  "Your resume",
  "Your role, the kind of employer, and for how long",
+ "Your settings stay as they are here.",
  "Your slides are being made on another page or device.",
  "Your slides are ready. You find them under Slides.",
  "Your slides stopped halfway. {n} of {total} are kept. Go on here.",
@@ -5092,6 +5181,7 @@ const WORDS = [
  "real cases",
  "rehearsed",
  "rehearsed {n} times",
+ "repeats, {n} dates",
  "resume",
  "sentence to picture",
  "serves your goal: {name}",
@@ -5187,6 +5277,7 @@ const WORDS = [
  "work",
  "work evidence, milestones and handovers",
  "worked out from your figures",
+ "working days",
  "works here",
  "yes",
  "yesterday",
@@ -5262,6 +5353,7 @@ const WORDS = [
  "{name}, your goal is",
  "{name}: {n} results handed in, {m} owned within clear limits",
  "{n} accepted, {m} offered",
+ "{n} added.",
  "{n} answers to repeat",
  "{n} are decided",
  "{n} are here with other words. Yours stay: {names}",
@@ -5288,6 +5380,7 @@ const WORDS = [
  "{n} h",
  "{n} h free",
  "{n} habits",
+ "{n} habits didn't fit.",
  "{n} hidden ones stay out.",
  "{n} hours",
  "{n} hours ago",
@@ -5355,8 +5448,10 @@ const WORDS = [
  "{n} others stay where they are, beside it.",
  "{n} overdue",
  "{n} personal entries are left out. Take them in",
+ "{n} personal things wait until {time}.",
  "{n} points are still open.",
  "{n} private ones are shown after work.",
+ "{n} projects",
  "{n} questions answered",
  "{n} records",
  "{n} records are here now.",
@@ -5388,6 +5483,7 @@ const WORDS = [
  "{n} tasks bring a lot and take half an hour at most.",
  "{n} tasks bring a lot but have no day. Such things get pushed back by smaller ones that have one.",
  "{n} tasks bring little and nothing presses. Hand them over or let them go.",
+ "{n} tasks came without their time, because something stands there.",
  "{n} tasks come next already. Which one can wait?",
  "{n} tasks come next.",
  "{n} tasks don't fit. See where they go",
@@ -5446,6 +5542,7 @@ const WORDS = [
  "{time} are missing",
  "{time} free",
  "{time} free from {from}. Add something here",
+ "{time} free today",
  "{time} free until {when}",
  "{time} has passed today.",
  "{time} is free on all of the next days.",
@@ -5462,7 +5559,6 @@ const WORDS = [
  "{time}: about {n} slides, with time left for questions.",
  "{time}: {title}",
  "{title} has to end after it begins.",
- "{title} is there at that time.",
  "{title} moves to {time}.",
  "{title} needs a beginning and an end.",
  "{title} on {day} morning",
@@ -5573,7 +5669,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "77eee29469";
+const BUILD = "8b8ebf1e0a";
 ;
 /* schema.js */
 "use strict";
@@ -6785,7 +6881,7 @@ function readBackup(raw) {
 /* Makes the notes exactly these, then reads them back to be sure. The app on its own address does that in one piece (store.js), so closing it in the middle leaves the old notes or the new ones.
    The store of Claude has no all-or-nothing: there the browser asks before the page is closed, and if a part fails the old notes are put back and checked too. Answers "done", "undone" or "broken", with the old notes. */
 const stayHere = (event) => { event.preventDefault(); event.returnValue = ""; };
-async function replaceNotes(notes) { await syncHold(true); if (!db.all) addEventListener("beforeunload", stayHere); try { return await replaceAll(notes); } finally { removeEventListener("beforeunload", stayHere); syncHold(false); } }
+async function replaceNotes(notes) { await syncHold(true); view1.sent = []; /* a choice made a moment ago is saved by now; laid over the new notes it would hide them, and go out with the next change (views.js) */ if (!db.all) addEventListener("beforeunload", stayHere); try { return await replaceAll(notes); } finally { removeEventListener("beforeunload", stayHere); syncHold(false); } }
 async function replaceAll(notes) {
   let before;
   try { before = await allNotes(); } catch { return { state: "undone" }; }
@@ -6852,8 +6948,7 @@ $("backup").onclick = async () => {
 $("restore").onclick = () => {
   const found = readBackup($("restore-text").value);
   if (!found) return toast(copyWrong($("restore-text").value));
-  ask([t("This copy{made} has {what}. It replaces all the notes here now.", { made: found.made ? ` (${nice(found.made)})` : "", what: countNotes(found.notes) }), copyLeft(found), syncLink() && t("Your other devices get the same.")].filter(Boolean).join(" "), t("Replace my notes"),
-    async () => { $("restore-text").value = ""; await swap(found.notes, copyBack(found)); });
+  copyOpen(found); // what is missing here, or everything replaced (move.js)
 };
 $("wipe").onclick = () => ask(t("This deletes your profile, skills, resume, chats, steps, wins, evidence and jobs from this app. Make a copy first if you may want them again. Photos on your slides are deleted for good."), t("Delete everything"), async () => {
   await swap({}, t("Everything was deleted."));
@@ -17023,7 +17118,7 @@ const LeadShare = (() => {
     { id: "meet", name: w("Get ready for a meeting"), about: w("The aim, what to raise and what may come up"), needs: ["meeting"], pick: "meeting", ask: "Help me get ready for this meeting in one minute. First say in one sentence what should be different when it ends. Then give me the three points to raise, the most important first, the two hardest questions I may get with a short honest answer, and what should be agreed at the end, each with who and by when. If a message would do instead of the meeting, say so." },
     { id: "review", name: w("Review my week"), about: w("What was done, what slipped and why, what next"), needs: ["past", "tasks"], ask: "Review my week. What was finished and what did it bring? What slipped, and is there a pattern in it? Then name one thing to stop, one to keep and one to try next week, and the three tasks to begin with." },
     { id: "write", name: w("Write it for me"), about: w("A message, an agenda or a short update"), needs: ["task"], pick: "task", words: true, ask: "Write a short text for this task. First ask me who reads it and what they should do afterwards, unless I have said so. Plain words, the request in the first sentence, at most 120 words." },
-    { id: "own", name: w("Ask my own question"), about: w("With your tasks and your week beside it"), needs: ["tasks", "week"], words: true, ask: "" },
+    { id: "own", name: w("Ask my own question"), about: w("With your tasks and your week beside it"), needs: ["tasks", "week", "projects", "goals"], words: true, ask: "", then: "If this is about what to do, or when: name at most three priorities, the most important first. Say for each in one sentence why it comes then, and put its day and time into the changes, in the same order. Weigh what is due, what each brings, what waits for it, my projects and the time that is really free. If it is about something else, simply answer it, and leave the changes out unless I ask for a plan or for tasks." },
   ];
 
   /* ---- Short names for things ---- */
@@ -17054,6 +17149,15 @@ worth: 3 brings a lot, 2 useful, 1 a little. These names are only examples. Use 
 - In your sentences call a task by its title, not by its short name.
 - You can't see my app and you change nothing in it. I decide what I take over.`;
   /* What somebody keeps in a project of ChatGPT, once. */
+  /* A question that needs nothing of the notes. The only change that can come back is a new task. */
+  const ALONE = `Rules:
+- Begin with the answer, then the reasons. Short sentences, plain words, no praise, at most 200 words unless I ask for more.
+- Say so where you aren't sure; never invent a figure, a name or a source.
+- I ask from my planner app, and none of my notes stand here. If you need something about my tasks or my day, say what.
+- Only if I ask for steps, a plan or tasks, end with one code block in this form:
+\`\`\`json
+{"changes":[{"new":"Title of a new task","minutes":30,"due":"2027-02-01"}]}
+\`\`\``;
   const SETUP = `You are my planning partner. I bring you a part of my notes from my own planner app, "My day", and one question. You help me with priorities, time, projects and handing work over.
 
 ${RULES}
@@ -17080,12 +17184,18 @@ ${FORM}`;
     if (needs.includes("people")) part("People who could take something", m.all.slice(0, 25).map((p) => { const l = Lead.loadOf(s, p.id, today, ctx); return `- ${who(p.id)}: skills ${(p.skills || []).map((x) => clean(x, 60)).join(", ") || "not known"}; ${l.open === null ? "free time not known" : `about ${Math.max(0, l.open)} min free this week`}, ${l.count} open tasks`; }), "- nobody is in my list yet");
     if (needs.includes("past")) { const from = plus(today, -14), done = Object.values(s.items).filter((x) => live(x) && x.state === "done" && x.doneDay >= from && okay(x) && isMine(x)), slip = Object.values(s.items).filter((x) => isOpen(x) && isMine(x) && okay(x) && ((dueOf(s, x) && dueOf(s, x) < today) || (x.sessions || []).some((y) => !y.done && y.date < today && y.date >= from))), meet = {}; for (let i = 14; i > 0; i--) { const d = plus(today, -i), mins = [...(s.days[d]?.busy || []).filter((x) => !x.priv && (own || !x.life)).map((x) => x.to - x.from), ...Object.values(s.meetings).filter((x) => live(x) && x.date === d && (own || !x.life)).map((x) => x.mins || 30)]; if (mins.length) meet[d] = [mins.length, mins.reduce((a, b) => a + b, 0)]; }
       part("Meetings of the last two weeks", Object.entries(meet).map(([d, [n, mins]]) => `- ${d}: ${n} meetings, ${mins} min`), "- none are noted"); part("Finished in the last two weeks", done.slice(-30).map((x) => `- ${titles ? clean(x.title) : "a task"} [${[x.doneDay, x.effort && `${x.effort} min`, x.worth ? `worth ${x.worth}` : "worth unknown"].filter(Boolean).join(", ")}]`), "- nothing is noted"); part("Planned but not done", slip.slice(0, 20).map((x) => row(x)), "- nothing"); }
-    return { text: lines.join("\n").trim(), hide: known ? (x) => x : m.hide, today, at: ctx.now, one: other && needs.includes("today") ? { ...one, ask: one.ask.replace("Plan my day.", `Plan ${that.date} for me, not today.`) } : one };
+    return { text: lines.join("\n").trim(), n: { tasks: needs.includes("tasks") ? lines.filter((x) => /^- task:/.test(x)).length : 0, projects: needs.includes("projects") ? lines.filter((x) => /^- project:/.test(x)).length : 0 }, hide: known ? (x) => x : m.hide, today, at: ctx.now, one: other && needs.includes("today") ? { ...one, ask: one.ask.replace("Plan my day.", `Plan ${that.date} for me, not today.`) } : one };
   }
   /* Every question carries the time it was asked, and the answer brings it back. So the app sees what has changed in between. */
   const stamp = (at) => `q${Math.floor(at / 1000).toString(36)}`, askedAt = (text) => { const all = [...String(text || "").matchAll(/["\u201c\u201d]question["\u201c\u201d]\s*:\s*["\u201c\u201d]q([a-z0-9]{6})["\u201c\u201d]/gi)], n = all.length ? parseInt(all.at(-1)[1], 36) * 1000 : 0; return n > 1.5e12 && n < 2.2e12 ? n : 0; };
   /* The whole text that is copied. set: the rules are kept over there already, so only the form is repeated. */
-  function question(mat, { words = "", language = "", now = "" } = {}) { const say = mat.hide(words.trim()); return `${mat.one.ask}${say ? `${mat.one.ask ? "\n\n" : ""}${mat.one.ask ? "What I want to add: " : ""}${say}` : ""}\n\nToday is ${mat.today}${now ? `, ${now}` : ""}.${language ? ` Answer in ${language}.` : ""}\n\nMy notes:\n${mat.text}\n\nRules:\n${RULES}\n\n${FORM.replace("\n]}\n", `\n],"question":"${stamp(mat.at)}"}\n`)}\nKeep the "question" part exactly as it is.`; }
+  function question(mat, { words = "", language = "", now = "" } = {}) { const say = mat.hide(words.trim()); return `${mat.one.ask}${say ? `${mat.one.ask ? "\n\n" : ""}${mat.one.ask ? "What I want to add: " : ""}${say}` : ""}${mat.one.then ? `${say ? "\n\n" : ""}${mat.one.then}` : ""}\n\nToday is ${mat.today}${now ? `, ${now}` : ""}.${language ? ` Answer in ${language}.` : ""}\n\nMy notes:\n${mat.text}\n\nRules:\n${RULES}\n\n${FORM.replace("\n]}\n", `\n],"question":"${stamp(mat.at)}"}\n`)}\nKeep the "question" part exactly as it is.`; }
+
+  /* The words alone, without any note. */
+  const bareQuestion = (words, { language = "", now = "", today = "", at = 0 } = {}) => `${words.trim()}\n\nToday is ${today}${now ? `, ${now}` : ""}.${language ? ` Answer in ${language}.` : ""}\n\n${ALONE.replace("]}\n", `],"question":"${stamp(at)}"}\n`)}`;
+  /* Does a question need the notes? Only a guess: the person sees it beside the question and can change it. */
+  const ABOUT = /\b(?:today|tonight|tomorrow|(?:this|next) (?:week|month|morning|afternoon|evening)|(?:mon|tues|wednes|thurs|fri|satur|sun)day|my (?:\w+ )?(?:day|week|month|tasks?|projects?|meetings?|backlog|priorit\w+|list|time|calendar|schedule|plan|team|work|workload|goals?|to-?dos?)|tasks?|projects|backlog|overdue|deadlines?|free (?:time|hours?)|prioriti[sz]e|priorit(?:y|ies)|what(?:'s| is) next|what (?:first|next|now)|what (?:should|shall|can|do|must) i (?:\w+ )?(?:do|start|begin|finish|focus|drop|skip|stop|delegate|hand|move|postpone)|(?:should|shall) i (?:do|start|begin|finish|focus|drop|skip|move|postpone|work)|when (?:can|should|shall|do|could) i|(?:do|will) i have (?:time|room)|can wait|too (?:much|full)|who owes)\b/i;
+  const about = (words, s) => { const x = String(words || "").replace(/’/g, "'"), low = ` ${Lead.words(x)} `; return ABOUT.test(x) || [...Object.values(s.projects).map((p) => p.name), ...Object.values(s.people).map((p) => p.name), ...Object.values(s.items).filter(isOpen).map((y) => y.title)].some((name) => { const y = Lead.words(name || ""); return y.length > 3 && low.includes(` ${y} `); }); };
 
   /* ---- What comes back ---- */
   /* The list of changes, wherever it stands in the answer, and also if a curly quote or a comma too many got into it. */
@@ -17106,6 +17216,22 @@ ${FORM}`;
       if (day && isMine(x)) { put({ ...base, kind: from === null ? "day" : "time", day, from, mins }); some = true; } if ([1, 2, 3].includes(c.worth)) { if (x.worth !== c.worth) put({ ...base, kind: "worth", worth: c.worth }); some = true; } if (due) { if (x.due !== due) put({ ...base, kind: "due", due }); some = true; } if (mins && !day) { if (x.effort !== mins) put({ ...base, kind: "length", mins }); some = true; } if (!some && rows.length === before) lost++;
     } return { rows, lost, asked: since, talk: mat.show(String(text).replace(/```(?:json)?\s*[\s\S]*?```/gi, "").trim()) };
   }
+  /* Another AI can weigh things, but it errs with times. So each time is checked against the day as it really is: what lies on something else, or is over, goes to the next free time of that day, and the row
+     says so. Where nothing is free it isn't ticked. Nothing that stands there already is moved. space(date): { off, from, to, up, bed, now, busy: [{ from, to, title, id }] }.
+     want is the time that was asked for, by the answer or by hand. first: the rows are new, so what needs a look isn't ticked. */
+  function fit(rows, s, { space, own = (x) => Boolean(x?.life), first = false }) {
+    const plan = rows.filter((r) => ["time", "day", "new"].includes(r.kind) && r.day && !r.past), moved = new Set(plan.filter((r) => r.id && (first || r.on)).map((r) => r.id)), put = [], days = {}, clear = (r) => { const at = r.want ?? r.from ?? null, d = (days[r.day] ||= space(r.day)), x = r.id && s.items[r.id], mins = Math.min(480, r.mins || (x ? Lead.need(s, x).mins : 30)); return at !== null && at >= d.now && !d.busy.some((y) => !(y.id && moved.has(y.id)) && y.from < at + mins && y.to > at); };
+    for (const r of [...plan.filter(clear), ...plan.filter((x) => !clear(x))]) { // what can have its time keeps it; the others go around it
+      const x = r.id ? s.items[r.id] : null, mins = Math.min(480, r.mins || (x ? Lead.need(s, x).mins : 30)), due = x ? dueOf(s, x) : r.due, d = (days[r.day] ||= space(r.day)), held = [...d.busy.filter((y) => !(y.id && moved.has(y.id))), ...put.filter((y) => y.day === r.day)], hit = (a) => held.find((y) => y.from < a + mins && y.to > a), mine = own(x);
+      const off = r.on; Object.assign(r, { long: mins, shift: null, full: false, off: d.off && !mine, out: false, late: Boolean(due && r.day > due) }); if (r.want === undefined) r.want = r.from ?? null;
+      const [lo, hi] = mine || d.off ? [d.up, d.bed] : [d.from, d.to], low = Math.max(lo, d.now), seek = (a, b) => { for (let at = Math.ceil(a / 5) * 5; at + mins <= b; at += 5) { const y = hit(at); if (!y) return at; at = Math.ceil(y.to / 5) * 5 - 5; } return null; };
+      if (r.want === null || r.kind === "day") { r.full = seek(low, hi) === null; } else {
+        const wall = hit(r.want), over = r.want < d.now; r.from = r.want; if (wall || over || r.want + mins > 1440) { const at = seek(Math.max(r.want, low), Math.max(hi, r.want >= hi ? d.bed : hi)) ?? seek(low, Math.min(hi, r.want + mins)); if (at === null) r.full = true; else { r.from = at; r.shift = { from: r.want, title: wall?.title || "" }; } }
+        r.out = !r.full && !r.off && !mine && (r.from < d.from || r.from + mins > d.to);
+      }
+      if (r.full) r.on = false; else if (first && ((r.off && !d.now) || r.late)) r.on = false; /* who asks on a day off about that very day means it */ else r.on = off; if (r.on && r.from !== null && r.from !== undefined && !r.full && r.kind !== "day") put.push({ day: r.day, from: r.from, to: r.from + mins, title: r.title });
+    } return rows;
+  }
   /* One change of all that is ticked. ways: how the page puts a task on a day without a time. */
   function ops(rows, s, { dayOps, why = "" }) {
     return rows.filter((r) => r.on).flatMap((r) => { const x = r.id ? s.items[r.id] : null, open = (x?.sessions || []).filter((y) => !y.done && y.date >= r.day);
@@ -17113,7 +17239,7 @@ ${FORM}`;
       if (r.kind === "time") return [...open.map((y) => ({ op: "dropSession", id: r.id, session: y.id })), { op: "addSession", id: r.id, date: r.day, from: r.from, mins: r.mins || Math.min(480, Lead.need(s, x).mins), why }]; if (r.kind === "day") return dayOps(x, r.day); if (r.kind === "worth") return [{ op: "editItem", id: r.id, set: { worth: r.worth } }]; if (r.kind === "due") return [{ op: "editItem", id: r.id, set: { due: r.due } }]; if (r.kind === "length") return [{ op: "editItem", id: r.id, set: { effort: r.mins } }];
       if (r.kind === "give") return [{ op: "delegate", id: r.id, to: r.to, outcome: r.outcome, ...(r.check && { check: r.check }), ...(r.why && { why: r.why }) }]; return [{ op: "state", id: r.id, to: "cancelled" }]; });
   }
-  return { ASKS, stamp, askedAt, FORM, RULES, SETUP, REMIND, code, names, material, question, find, read, ops };
+  return { ASKS, bareQuestion, about, fit, stamp, askedAt, FORM, RULES, SETUP, REMIND, code, names, material, question, find, read, ops };
 })();
 if (typeof module === "object") module.exports = LeadShare;
 ;
@@ -18452,21 +18578,21 @@ function boxRoute(text) {
   if (BOX_DO.test(x) || /^(do|i (need|have) to|i must)\b/.test(x) || due || /(^|\s)(![0-4]|[@#][\p{L}\p{N}]|\d+\s?(m|min|h|hours?)$)/u.test(x)) return x.length <= 300 ? "task" : "";
   return "";
 }
-const BOX_GOES = { task: w("Goes to your tasks"), coach: w("Goes to your coach"), meeting: w("Goes to your meetings"), day: w("Plans the day with this"), week: w("Opens the review of your week"), photo: w("Reads your meetings from a picture") };
+const BOX_GOES = { ask: w("A question"), task: w("Goes to your tasks"), coach: w("Goes to your coach"), meeting: w("Goes to your meetings"), day: w("Plans the day with this"), week: w("Opens the review of your week"), photo: w("Reads your meetings from a picture") };
 /* Words that ask for slides are kept as a task, and the person hears where slides are made. */
 const boxSlides = (text) => { const x = text.trim().toLowerCase().replace(/^(please|pls)\s+/, ""); return !/\n/.test(x) && (BOX_MAKE.test(x) || BOX_NAMED.test(x)); };
 const box1 = { ask: false, wait: false, slot: null, wish: null, picked: {} }; // slot: the free time or the day it was opened from. ask: they tapped the arrow and it wasn't clear where to. wait: the last spoken words are still arriving. picked: what was tapped on the card (quick.js)
 /* One short line that isn't plainly for another place is something to add: it is shown first, and the other places stay one tap away. */
 const boxLine = (text) => { const x = text.trim(); return Boolean(x) && x.length <= 160 && !/\n|\?$/.test(x) && /\p{L}/u.test(x) && workReady(); };
 /* A meeting with its time goes into the calendar at once (quick.js); without one the form asks for it. */
-const boxNow = (text) => !/\n/.test(text) && quickNow(text)?.kind === "meet", boxTo = (text = $("box-text").value) => { const to = boxRoute(text); return to === "meeting" && boxNow(text) ? "task" : to || boxLines(text); }, boxLines = (text) => (text.trim() && (box1.slot || boxLine(text)) ? "task" : "");
-function openBox(slot = null) { const add = $("add"); box1.slot = slot; box1.picked = {}; $("box-ask").textContent = !slot ? t("What do you want to do?") : slot.life ? t("What do you want to do for yourself?") : slot.from !== undefined ? t("What will you do at {time}?", { time: Lead.clockText(slot.from) }) : slot.date === leadToday() ? t("What has to be done today?") : t("What has to be done on {day}?", { day: nice(slot.date, { weekday: "long" }) }); $("box-life").checked = Boolean(slot?.life); if (!add.open) { add.showModal(); add.append($("toast")); } drawBox(); fit($("box-text")); $("box-text").focus(); }
+const boxNow = (text) => !/\n/.test(text) && quickNow(text)?.kind === "meet", boxTo = (text = $("box-text").value) => { const to = boxRoute(text); return qaHere() && text.trim() && (to === "coach" || box1.picked.to === "ask") ? "ask" : to === "meeting" && boxNow(text) ? "task" : to || boxLines(text); }, boxLines = (text) => (text.trim() && (box1.slot || boxLine(text)) ? "task" : "");
+function openBox(slot = null) { const add = $("add"); box1.slot = slot; box1.picked = {}; $("box-ask").textContent = !slot ? (qaHere() ? t("Add something, or ask anything") : t("What do you want to do?")) : slot.life ? t("What do you want to do for yourself?") : slot.from !== undefined ? t("What will you do at {time}?", { time: Lead.clockText(slot.from) }) : slot.date === leadToday() ? t("What has to be done today?") : t("What has to be done on {day}?", { day: nice(slot.date, { weekday: "long" }) }); $("box-life").checked = Boolean(slot?.life); if (!add.open) { add.showModal(); add.append($("toast")); } drawBox(); fit($("box-text")); $("box-text").focus(); }
 /* What was typed stays in the box until something has taken it. */
 function closeBox() { const add = $("add"); if (!add.open) return; boxQuiet(); add.close(); document.body.append($("toast")); box1.slot = null; box1.picked = {}; }
 function drawBox() {
   const text = $("box-text").value, to = boxTo(text), says = !loaded ? "" : box1.ask && !to && text.trim() ? t("Where should this go? Tap one.") : to ? t(BOX_GOES[to]) : ""; if ($("box-goes").textContent !== says) $("box-goes").textContent = says;
-  $("box-to").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.to === to))); $("box-to").classList.toggle("asks", says !== "" && !to); $("box-to").querySelector('[data-to="coach"]').hidden = !text.trim() || !["", "coach"].includes(boxRoute(text)); // the coach is offered for words that may be a question
- 
+  $("box-to").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.to === to))); $("box-to").classList.toggle("asks", says !== "" && !to); $("box-to").querySelector('[data-to="coach"]').hidden = qaHere() || !text.trim() || !["", "coach"].includes(boxRoute(text)); // the coach is offered for words that may be a question
+  { const b = $("box-to").querySelector('[data-to="ask"]'); b.hidden = !qaHere(); b.textContent = t("Ask {name}", { name: qaName() }); }
   if (ears && !refused.ears && !$("box-mic").childElementCount) $("box-mic").append(...micFor($("box-text"), "box-speak", { look: "round quiet", icon: "i-mic" })); if (refused.ears) $("box-mic").replaceChildren(); drawWish();
 }
 /* Once, for somebody who knows the app as it was: where things are now. */
@@ -18490,6 +18616,7 @@ async function boxGo(to) {
   if (to === "meeting") return leadMeeting("", { ...(text ? boxMeeting(text) : {}), ...(box1.slot && { date: box1.slot.date, ...(box1.slot.from !== undefined && { from: box1.slot.from }) }) }, text ? box : null);
   if (to === "week") { openWeek(); return boxEmpty(); } if (to === "photo") { snapOpen(); return boxEmpty(); }
   if (to === "day") return boxDay();
+  if (to === "ask") { if (!text) { closeBox(); return shareOpen(); } if (boxTo(text) !== "ask") { box1.picked.to = "ask"; return drawBox(); } if (!qaLive()) return boxCopyGo(); boxEmpty(); closeBox(); return qaBox(text); } // what goes along is seen first (ask.js)
   const why = text ? boxStays() : ""; if (why) return toast(why); if (text) { boxEmpty(); chat = null; $("web").checked = false; drawQuery(""); drawChat(); show("coach"); return send(text); } show("coach");
 }
 /* "Remind me to call the bank tomorrow": the task without what leads to it, and a clear day at its end as its due date. The note that it is saved names the day.
@@ -18507,10 +18634,11 @@ function boxMeeting(text) {
   const bare1 = (read ? text.replace(found[0], " ") : text).replace(/^\s*(add|note)\s+/i, "").replace(/\s+/g, " ").replace(/\s+([,.])/g, "$1").trim() || text.trim(), title = bare1[0].toUpperCase() + bare1.slice(1);
   return title.length > 200 ? { title: `${title.slice(0, 190).replace(/\s+\S*$/, "")}…`, date, notes: text } : { title, date };
 }
-$("box-form").onsubmit = async (event) => { event.preventDefault(); if (box1.wait) return; box1.wait = true; try { await boxQuiet(); } finally { box1.wait = false; } const text = $("box-text").value, to = boxTo(text); if (!text.trim()) return $("box-text").focus(); if (box1.wish) { const first = $("box-picks").querySelector("button"); return first ? first.focus() : void wishRun(box1.wish.run, $("box-yes")); } if (to) return void boxGo(to); box1.ask = true; drawBox(); $("box-to").querySelector("button").focus(); };
+$("box-form").onsubmit = async (event) => { event.preventDefault(); if (box1.wait) return; if (!ears?.active() && !qaLive() && boxTo() === "ask") return void boxCopyGo(); /* a new page opens only straight from the tap */ box1.wait = true; try { await boxQuiet(); } finally { box1.wait = false; } const text = $("box-text").value, to = boxTo(text); if (!text.trim()) return $("box-text").focus(); if (box1.wish) { const first = $("box-picks").querySelector("button"); return first ? first.focus() : void wishRun(box1.wish.run, $("box-yes")); } if (to) return void boxGo(to); box1.ask = true; drawBox(); $("box-to").querySelector("button").focus(); };
 $("box-text").oninput = () => { if (!$("box-text").value.trim()) { box1.ask = false; box1.picked = {}; } fit($("box-text")); drawBox(); };
 $("box-text").onkeydown = (event) => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing && matchMedia("(pointer:fine)").matches) { event.preventDefault(); $("box-form").requestSubmit(); } };
 $("box-to").onclick = (event) => { const b = event.target.closest("[data-to]"); if (b) boxGo(b.dataset.to); }; $("box-life").onchange = () => { box1.picked.life = $("box-life").checked; drawBox(); };
+const boxCopyGo = () => $("box-copy").querySelector("a, button")?.click();
 const boxFrom = () => { const slot = tab === "today" ? { ...(planDate() > leadToday() && { date: planDate() }), ...(dcOn() && dayLook(pgDate()) === "own" && { life: true }) } : {}; return Object.keys(slot).length ? slot : null; }; /* on Personal, what is added is personal */ $("nav-add").onclick = () => openBox(boxFrom()); $("bar-mic").onclick = () => { openBox(boxFrom()); $("box-mic").querySelector("button")?.click(); }; $("add-close").onclick = closeBox; $("add").addEventListener("cancel", (event) => { event.preventDefault(); closeBox(); }); $("add").onclick = (event) => { if (event.target === $("add")) closeBox(); };
 ;
 /* week.js */
@@ -20143,7 +20271,7 @@ function readyOther(base, x, date, taken) {
 /* By itself once a day, on a day of work with nothing planned yet, and with at least two things to do. Otherwise with a tap on "Plan my day". */
 function readyAuto(base, day1) { const now = planClock(), { hours } = day1; return base.own && data.about.noDay !== base.today && !hours.off && now >= 240 && now < hours.to - 60 && !day1.list.some((x) => x.from !== undefined) && !day1.plan && !day1.closed.length; }
 function readyNow(base, date, day1) {
-  ready1.plan = null; if (!base.ready || !vPlain(vNow())) return null; if (ready1.on && ready1.on < base.today) readyClear(); const open = ready1.on === date, auto = !open && !ready1.on && date === base.today && dc1.hand !== date && readyAuto(base, day1) && !realNeeds(base); if (!open && !auto) return null;
+  ready1.plan = null; if (qaShows()) return null; if (!base.ready || !vPlain(vNow())) return null; if (ready1.on && ready1.on < base.today) readyClear(); const open = ready1.on === date, auto = !open && !ready1.on && date === base.today && dc1.hand !== date && readyAuto(base, day1) && !realNeeds(base); if (!open && !auto) return null;
   const plan = readyPlan(base, date, open && ready1.mode === "fix"); if (auto && plan.rows.length < 2) return null; if (!plan.rows.length && !plan.left.length && !ready1.out.size) { readyClear(); return null; } if (auto) Object.assign(ready1, { on: date, mode: "plan" }); ready1.held = { date, fix: plan.fix, at: new Map(plan.rows.filter((x) => x.piece === undefined).map((x) => [x.key, x.from])) }; return (ready1.plan = plan);
 }
 /* Asked for with a tap. Without anything to plan the coach is asked, as before. */
@@ -21558,8 +21686,8 @@ function partPlace(x, times) { if (x.from !== undefined) return x.from < times.f
 /* All lines of the day: tasks and meetings, whom to ask again, habits, and what is done. */
 function partRows(base, day0, day1, times) {
   const { today, s } = base, now = planClock(), rows = [], seen = new Set(), add = (x, more = {}) => { const key = `${x.key} ${x.from ?? ""}`; if (seen.has(key)) return; seen.add(key); rows.push({ x, part: more.part || partPlace(x, times), from: x.from ?? null, done: false, ...more }); };
-  for (const x of [...day1.list, ...day1.meets]) add(x, x.kind === "meet" ? meetHow(x, x.from !== undefined && x.from + (x.mins || 30) <= now) : {});
-  if (day0.main?.idea && !ready1.plan && !times.off) add(day0.main); /* nothing is fixed, so this could come next */
+  for (const x of [...day1.list.filter((y) => !qaMoved(y)), ...day1.meets, ...qaBlocks(today)]) add(x, x.kind === "meet" ? meetHow(x, x.from !== undefined && x.from + (x.mins || 30) <= now) : {});
+  if (day0.main?.idea && !qaShows() && !ready1.plan && !times.off) add(day0.main); /* nothing is fixed, so this could come next */
   for (const y of projAsks(base, today)) add({ kind: "ask", key: `item:${y.id}`, id: y.id, title: y.title, one: y }, { part: times.off ? "work" : "day" });
   const all = areaDay(base, day0); for (const h of all.habits) { const at = ryAt(h, today), x = { kind: "habit", key: `habit:${h.id}`, id: h.id, title: ryName(h, today), h, ...(at && { from: planMinutes(at) }), mins: h.mins || null }; add(x, { part: at ? partPlace(x, times) : h.part, done: ryDone(h, today) }); }
   const had = new Set(), gone = new Set(); for (const x of deskDone(day0, base)) { if (privHidden() && privRow(x)) continue; had.add(bare(x.title)); if (x.kind === "item") gone.add(x.id); add({ ...x, key: `done:${x.key}` }, { done: true, back: x.kind === "day" ? () => tickDay(x.plan, x.at, false) : planBack({ id: x.id, title: x.title }, base) }); }
@@ -21601,7 +21729,7 @@ const partSign = (x) => (x.priv ? "lock" : x.kind === "ask" ? "wait" : x.kind ==
 function partRow(r, n, s, next) {
   const { x } = r, on = n.date || leadToday(), li = el("li", `pt-row${r.done ? " is-done" : ""}${r.over ? " is-over" : ""}${r === n.row ? " is-now" : ""}${x.offer ? " is-offer" : ""}`), note = partNote(r, n, s, next), kind = partSign(x), key = `${x.key}${x.session || x.piece || ""}`, can = r.done ? (x.kind === "habit" ? () => ryTick(x.h, on, false) : x.kind === "meet" ? (b) => meetTick(x, on, false, b) : r.back) : x.kind === "habit" ? (on > leadToday() ? null : () => ryTick(x.h, on, true)) : x.kind === "meet" ? (pgOn() && dcOwn(x) && on <= leadToday() ? (b) => meetTick(x, on, true, b) : null) : ["item", "step", "day"].includes(x.kind) && (!x.offer || x.late) && (x.kind !== "item" || Lead.isMine(x.one)) ? (b) => planDone(x, b) : null;
   const sign = can ? vSmall("", can, `ps${key}`, "pt-sign is-tap") : el("span", "pt-sign"), pic = vIcon(r.done ? "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8 12.200l2.800 2.800L16 9.500" : PART_SIGNS[kind]); li.dataset.kind = x.kind; li.dataset.sign = r.done ? "done" : kind; sign.append(pic); if (can) { sign.setAttribute("aria-label", t(r.done ? "Not done yet: {title}" : "Done: {title}", { title: x.title })); sign.setAttribute("aria-pressed", String(r.done)); }
-  const open = pgOn() && dcCan(r, on) ? () => dcOpen(r, on) : x.kind === "habit" ? () => ryEdit(x.h) : x.kind === "ask" ? () => leadItem(x.id) : x.offer ? () => readySheet(x.key) : x.kind === "past" ? (x.one ? () => leadItem(x.one.id) : null) : r.done && x.kind === "item" ? () => leadItem(x.id) : r.done && x.kind !== "meet" ? null : () => planOpen(x), name = open ? vSmall(planTitle(x.title, PLAN_LONG), open, `pn${key}`, "plan-name") : el("span", "plan-name", planTitle(x.title, PLAN_LONG)); if (x.offer) name.setAttribute("aria-label", t("Proposed: {title}", { title: x.title }));
+  const open = pgOn() && dcCan(r, on) ? () => dcOpen(r, on) : x.kind === "habit" ? () => ryEdit(x.h) : x.kind === "ask" ? () => leadItem(x.id) : x.ask ? () => qaLook(x.ask) : x.offer ? () => readySheet(x.key) : x.kind === "past" ? (x.one ? () => leadItem(x.one.id) : null) : r.done && x.kind === "item" ? () => leadItem(x.id) : r.done && x.kind !== "meet" ? null : () => planOpen(x), name = open ? vSmall(planTitle(x.title, PLAN_LONG), open, `pn${key}`, "plan-name") : el("span", "plan-name", planTitle(x.title, PLAN_LONG)); if (x.offer) name.setAttribute("aria-label", t("Proposed: {title}", { title: x.title }));
   li.append(el("time", "", r.from === null ? "" : Lead.clockText(r.from)), sign, name, el("small", note === t("late") ? "is-late" : "", note)); return li;
 }
 /* What a closed part says of itself. In the hours of work the private ones say only that. */
@@ -21648,7 +21776,7 @@ function partSheet() {
 }
 async function partApart(on) { const was = lifeNote().apart ?? null, go = () => { life1.open = ""; plan1.tab = "day"; show("today"); }; if (!(await vKeep({ apart: on || null }, "life"))) return toast(t("That didn't save. Try again.")); part1.pick = null; go(); toast(on ? t("Plan and Life have a tab each, as before.") : t("Everything of your day is in one tab."), async () => { await vKeep({ apart: was }, "life"); go(); }); }
 /* The clock moves on: another part of the day, or another thing. What was opened by hand goes with the part it was opened in. */
-setInterval(() => { if (document.hidden || !partsOn() || pgWeek() || pgDate() !== leadToday() || $("lead-sheet").open || $("add").open || $("pt-more").open || ready1.plan) return; const base = planBase(), day0 = dayHolds(base.today, base), times = ryTimes(base); if (partSeen(partNow(base, day0, partRows(base, day0, day0, times), times)) !== part1.seen) drawPlanDay(); }, 30000);
+setInterval(() => { if (document.hidden || !partsOn() || pgWeek() || pgDate() !== leadToday() || $("lead-sheet").open || $("add").open || $("pt-more").open || ready1.plan || qaShows()) return; const base = planBase(), day0 = dayHolds(base.today, base), times = ryTimes(base); if (partSeen(partNow(base, day0, partRows(base, day0, day0, times), times)) !== part1.seen) drawPlanDay(); }, 30000);
 /* On a phone the menu lies over everything below it, and never ends outside the window. */
 $("pt-more").addEventListener("toggle", () => { const list = $("pt-more").querySelector(".pop-list"), tall = $("pt-more").open && vPlace() !== "wide"; list.style.top = list.style.maxHeight = ""; if (tall) { const top = Math.round($("pt-more").getBoundingClientRect().bottom); list.style.top = `${top}px`; list.style.maxHeight = `${innerHeight - top - 12}px`; } });
 { const door = (id, run) => { $(id).onclick = run; }; door("pt-hours", () => partShow("hours")); door("pt-pick", () => $("day-pick").click()); door("pt-meet", () => snapOpen(planDate())); door("pt-go", () => $("day-go").click()); door("pt-whole", () => ryDoor()); door("pt-times", () => leadDaySheet(planDate())); door("pt-ways", () => partSheet()); door("day-list", () => partShow("")); door("life-apart", () => partApart(!lifeNote().apart)); }
@@ -21672,7 +21800,7 @@ const pgTimes = (base, one) => ryTimes({ ...base, all: { day1: one } });
 /* Its lines, in the same form as those of today (partRows). */
 function pgRows(base, date, one, times) {
   const { today, s } = base, rows = [], seen = new Set(), gone = date < today, add = (x, more = {}) => { const key = `${x.key} ${x.from ?? ""}`; if (seen.has(key)) return; seen.add(key); rows.push({ x, part: partPlace(x, times), from: x.from ?? null, done: false, ...more }); };
-  for (const x of [...one.list, ...one.rows.filter((y) => y.offer || y.no), ...one.meets]) add(x, x.kind === "meet" ? meetHow(x, gone) : {}); if (!gone) for (const y of projAsks(base, date)) add({ kind: "ask", key: `item:${y.id}`, id: y.id, title: y.title, one: y }, { part: times.off ? "work" : "day" });
+  for (const x of [...one.list.filter((y) => !qaMoved(y)), ...one.rows.filter((y) => y.offer || y.no), ...one.meets, ...qaBlocks(date)]) add(x, x.kind === "meet" ? meetHow(x, gone) : {}); if (!gone) for (const y of projAsks(base, date)) add({ kind: "ask", key: `item:${y.id}`, id: y.id, title: y.title, one: y }, { part: times.off ? "work" : "day" });
   if (ryFrame()) for (const h of rySeen().filter((y) => ryOn(y, date) && !ryOff(y, date))) { const at = ryAt(h, date), x = { kind: "habit", key: `habit:${h.id}`, id: h.id, title: ryName(h, date), h, ...(at && { from: planMinutes(at) }), mins: h.mins || null }; add(x, { part: at ? partPlace(x, times) : h.part, done: ryDone(h, date) }); }
   if (gone) for (const { title, id } of doneOn(date, date)) { if (rows.some((r) => !r.done && (id && r.x.kind === "item" ? r.x.id === id : r.x.kind !== "habit" && bare(r.x.title) === bare(title)))) continue; const item = s.items[id], at = item?.sessions?.find((y) => y.date === date)?.from, x = { kind: "past", key: `done:${id || bare(title)}`, title, one: item, ...(at !== undefined && { from: at }) }, life = item ? areaOf(item, s).id : areaSign(title); add(x, { part: at !== undefined ? partPlace(x, times) : life ? (times.off ? "day" : "evening") : times.off ? "work" : "day", done: true }); }
   return rows.map((r, i) => ({ r, i })).sort((a, b) => (a.r.from ?? 2000) - (b.r.from ?? 2000) || a.i - b.i).map(({ r }) => r);
@@ -22140,8 +22268,8 @@ function dcRow(r, c) {
   return li;
 }
 function dcBlock(r, c) {
-  const li = dcRow(r, c), { x } = r, [a, z] = dcSpan(r), time = li.querySelector("time"), can = dcCan(r, c.date), free = can || (x.offer && ready1.plan); li.classList.add("dc-ev"); time.textContent = hourText(a); if (x.mins) time.append(el("span", "", `\u2013${hourText(z)}`)); time.setAttribute("aria-label", x.mins ? hourSpan(a, z - a) : hourText(a)); li.title = `${time.textContent} ${x.title}`;
-  if (x.offer && !x.late) { const cut = vMini("M8 8l8 8M16 8l-8 8", t("Not on this day: {title}", { title: x.title }), () => readyOut(x.key), `o${x.key}${x.piece || ""}`); cut.classList.add("dc-cut"); li.append(cut); }
+  const li = dcRow(r, c), { x } = r, [a, z] = dcSpan(r), time = li.querySelector("time"), can = dcCan(r, c.date), free = can || (x.offer && !x.ask && ready1.plan); li.classList.add("dc-ev"); time.textContent = hourText(a); if (x.mins) time.append(el("span", "", `\u2013${hourText(z)}`)); time.setAttribute("aria-label", x.mins ? hourSpan(a, z - a) : hourText(a)); li.title = `${time.textContent} ${x.title}`;
+  if (x.offer && !x.late) { const cut = vMini("M8 8l8 8M16 8l-8 8", t("Not on this day: {title}", { title: x.title }), () => (x.ask ? qaOut1(x.ask) : readyOut(x.key)), `o${x.key}${x.piece || ""}`); cut.classList.add("dc-cut"); li.append(cut); }
   li.addEventListener("click", (event) => { if (dc1.moved || event.target.closest("button,i")) return; li.querySelector("button.plan-name")?.click(); }); dc1.rows.set(li, r); if (free) { li.classList.add("can-move"); dcHold(li, r, c); } if (can) dcGrips(li, r, c); return li;
 }
 /* What has no time: a tap gives it one, and the next free time is one tap away. */
@@ -22159,7 +22287,7 @@ function dcFill(sec, id, mine, c) {
 }
 /* Beside the calendar on a computer: what is now, what the page asks, and the backlog (day-side.js). On a phone one line opens it. */
 function dcSide(home, c, main, turn) {
-  if (vPlace() !== "wide") { sideOff(); home.append(sideDoor(), main, turn); return; } $("dc-door")?.remove(); let side = $("dc-side"); if (!side) { side = el("div"); side.id = "dc-side"; } if (side.parentNode !== home) home.append(side); const parts = [main, turn, $("backlog")]; if (parts.some((x, i) => side.children[i] !== x)) side.append(...parts); sideAny(c); // moving the list would send it back to its top
+  if (vPlace() !== "wide") { sideOff(); home.append(sideDoor(), main, turn); return; } $("dc-door")?.remove(); let side = $("dc-side"); if (!side) { side = el("div"); side.id = "dc-side"; } if (side.parentNode !== home) home.append(side); const parts = [main, turn, $("backlog")]; if (parts.some((x, i) => side.children[i] !== x)) side.prepend(...parts); sideAny(c); qaPut(); // moving the list would send it back to its top
 }
 /* On a computer the button of now stands apart from its block, so it says what it is for. */
 function dcNamed(n) { if (vPlace() !== "wide" || !n.row || !["task", "habit"].includes(n.kind) || $("ready-use")) return; const { x } = n.row, now = planClock(), from = n.row.from, p = el("p", "dc-when", from === null ? t("Now") : from > now + 5 ? t("At {time}", { time: hourText(from) }) : x.mins && from + x.mins > now ? t("Now, until {time}", { time: hourText(from + x.mins) }) : t("Now")); $("main-box").prepend(p, el("h3", "dc-what", planTitle(x.title, 90))); }
@@ -22352,7 +22480,7 @@ function sidePut() {
   const box = $("backlog"), on = sideOn() && Boolean($("dc-side")), home = on ? $("dc-side") : $("work-back"); if (box.parentNode !== home) { home.append(box); $("back-list").style.maxHeight = ""; } if (!on) $("dc-any")?.remove(); $("back-name").tabIndex = -1; const back = $("back-day"); back.hidden = on || !pgOn(); if (!back.hidden && !back.childElementCount) { back.append(vIcon("M14 6l-6 6 6 6"), t("My day")); back.setAttribute("aria-label", t("Back to My day")); }
 }
 /* The column goes, the list stays. */
-function sideOff() { if (!$("dc-side")) return; $("work-back").append($("backlog")); $("dc-any")?.remove(); $("back-list").style.maxHeight = ""; $("dc-side").remove(); }
+function sideOff() { if (!$("dc-side")) return; $("work-back").append($("backlog")); $("dc-any")?.remove(); $("back-list").style.maxHeight = ""; $("dc-side").remove(); qaPut(); }
 /* What belongs to the day but has no time. The switch above the calendar counts for the backlog too. */
 function sideAny(c) {
   let any = $("dc-any"); if (!any) { any = el("section"); any.id = "dc-any"; } if (any.parentNode !== $("back-list")) $("back-list").prepend(any);
@@ -22478,7 +22606,7 @@ const shareSet = () => ({ ai: aiPick() === "copilot" ? "copilot" : "chatgpt", ti
 const shareKeep = (patch) => vKeep({ ask: { ...(data.views?.ask || {}), ...patch } });
 function shareCopy(text, box = null) { return navigator.clipboard.writeText(text).then(() => { toast(t("Copied. Paste it into {name}.", { name: shareName() })); return true; }, () => { if (box) { box.focus(); box.select(); } toast(t("Copying isn't allowed here. Mark the text and copy it yourself.")); return false; }); }
 /* A link, because a browser opens a new page only from a real tap. */
-function shareGo(text, box) { const [, name, url] = shareAi(); if (!url) return leadButton(t("Copy the question"), () => shareCopy(text(), box), "main"); const a = el("a", "button main", t("Copy and open {name}", { name })); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.addEventListener("click", () => shareCopy(text(), box)); return a; }
+function shareGo(text, box, done = () => {}) { const [, name, url] = shareAi(); if (!url) return leadButton(t("Copy the question"), () => shareCopy(text(), box).then(done), "main"); const a = el("a", "button main", t("Copy and open {name}", { name })); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.addEventListener("click", () => shareCopy(text(), box).then(done)); return a; }
 
 /* ---- The questions ---- */
 function shareOpen() {
@@ -22506,21 +22634,23 @@ const shareDayOf = (days) => (days.find((d) => d.date === (tab === "today" ? pla
 function shareDirect() {
   if (shareSet().ai !== "chatgpt" || !OWN_APP || drOn() || phoneKind()) return null; const box = el("p", "row"), here = drHere() && dr1.state, go = leadButton(here ? t("Continue with ChatGPT") : t("Show me how"), () => (here ? drSignIn(go) : leadOpen(t("ChatGPT answers directly"), (body) => body.append(drHere() ? drCard() : drHow()))), here ? "" : "link"); go.id = "dr-way"; box.append(el("span", "soft", here ? t("Sign in once, and the answer comes straight back here.") : t("Tired of copying? ChatGPT can answer right here, with a small program on this computer.")), go); return box;
 }
-function shareAsk(ask, id = "", words = "") {
-  const x = LeadShare.ASKS.find((y) => y.id === ask), things = x.pick ? shareThings(x.pick) : []; if (x.pick && !things.length) return toast({ project: t("There is no project yet."), person: t("Nobody is in your people list yet."), task: t("There is no open task yet."), meeting: t("No meeting has a page yet. Tap one in your day and choose Get ready.") }[x.pick]); Object.assign(share1, { ask, id: things.some(([y]) => y === id) ? id : things[0]?.[0] || "", words }); const days = x.needs?.includes("today") ? shareDays(planBase(), shareSet().own && !privHidden()) : []; share1.day = days.some((d) => d.date === share1.day) && share1.kept ? share1.day : shareDayOf(days); share1.kept = false;
+/* live: it comes from the box, so whoever answers there answers this too. */
+function shareAsk(ask, id = "", words = "", live = false) {
+  const x = LeadShare.ASKS.find((y) => y.id === ask), things = x.pick ? shareThings(x.pick) : []; if (x.pick && !things.length) return toast({ project: t("There is no project yet."), person: t("Nobody is in your people list yet."), task: t("There is no open task yet."), meeting: t("No meeting has a page yet. Tap one in your day and choose Get ready.") }[x.pick]); Object.assign(share1, { live, ask, id: things.some(([y]) => y === id) ? id : things[0]?.[0] || "", words }); const days = x.needs?.includes("today") ? shareDays(planBase(), shareSet().own && !privHidden()) : []; share1.day = days.some((d) => d.date === share1.day) && share1.kept ? share1.day : shareDayOf(days); share1.kept = false;
   leadOpen(t(x.name), (body) => {
-    const text = el("textarea"), say = el("textarea"), go = el("div", "row"), direct = drOn() && shareSet().ai === "chatgpt", part = (title, ...nodes) => { const sec = el("section", "share-part"); sec.append(el("h3", "", title), ...nodes); body.append(sec); return sec; }, fill = () => { text.value = LeadShare.question(shareStuff(ask, share1.id), { words: say.value, language: words.language || "", now: `${nice(leadToday(), { weekday: "long" })}, ${hourText(planClock())}` }); }, first = [];
+    const text = el("textarea"), say = el("textarea"), go = el("div", "row"), direct = live ? qaLive() : drOn() && shareSet().ai === "chatgpt", part = (title, ...nodes) => { const sec = el("section", "share-part"); sec.append(el("h3", "", title), ...nodes); body.append(sec); return sec; }, fill = () => { text.value = LeadShare.question(shareStuff(ask, share1.id), { words: say.value, language: words.language || "", now: `${nice(leadToday(), { weekday: "long" })}, ${hourText(planClock())}` }); }, first = [];
     if (x.pick) { const label = el("label", "share-pick", { project: t("Which project?"), person: t("With whom?"), task: t("Which task?"), meeting: t("Which meeting?") }[x.pick]), pick = label.appendChild(el("select")); pick.id = "share-pick"; things.forEach(([y, name]) => { const o = pick.appendChild(el("option", "", planTitle(name, 70))); o.value = y; }); pick.value = share1.id; pick.onchange = (event) => { event.stopPropagation(); share1.id = pick.value; fill(); }; first.push(label); }
     if (days.length > 1) { const label = el("label", "share-pick", t("Which day?")), pick = label.appendChild(el("select")); pick.id = "share-day"; days.forEach((d) => { const o = pick.appendChild(el("option", "", `${d.date === leadToday() ? t("Today") : nice(d.date, { weekday: "long" })}${d.free.length ? "" : `, ${t("no free time left")}`}`)); o.value = d.date; }); pick.value = share1.day; pick.onchange = (event) => { event.stopPropagation(); share1.day = pick.value; fill(); }; first.push(label); }
     say.id = "share-words"; say.rows = 2; say.maxLength = 2000; say.value = words; say.placeholder = x.id === "own" ? t("Your question") : t("Anything to add? For example what worries you"); say.setAttribute("aria-label", say.placeholder); say.oninput = (event) => { event.stopPropagation(); share1.words = say.value; fill(); }; first.push(say); part(x.id === "own" ? t("Your question") : t("Your question, ready to go"), ...(x.ask ? [el("p", "soft", t(x.about))] : []), ...first);
     const marks = el("div", "share-marks"), mark = (key, name, off = false) => { const label = marks.appendChild(el("label")), box = label.appendChild(el("input")); box.type = "checkbox"; box.checked = !off && shareSet()[key]; box.disabled = off; box.dataset.mark = key; box.onchange = async (event) => { event.stopPropagation(); await shareKeep({ [key]: box.checked }); fill(); }; label.append(name); }; mark("titles", t("The words of titles")); mark("names", t("Names of colleagues")); mark("own", t("Personal things"), privHidden());
-    text.id = "share-text"; text.rows = innerWidth < 600 ? 7 : 9; text.setAttribute("aria-label", direct ? t("What is sent") : t("What is copied")); text.oninput = (event) => event.stopPropagation(); fill(); const run = leadButton(t("Ask {name}", { name: shareName() }), () => (text.value.trim() ? drRun(t(x.name), [{ role: "user", content: text.value }]) : text.focus()), "main"); run.id = "dr-ask"; const out = () => { share1.asked = LeadShare.askedAt(text.value) || Date.now(); return text.value; }; go.append(direct ? run : shareGo(out, text), leadButton(t("Only copy"), () => shareCopy(out(), text), "link")); part(t("What goes with it"), marks, text, el("p", "soft", direct ? t("Exactly this text goes to OpenAI, and you can change it. It counts towards your ChatGPT plan. Take out what your employer keeps secret.") : t("Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.")), go, ...[shareDirect()].filter(Boolean));
+    text.id = "share-text"; text.rows = innerWidth < 600 ? 7 : 9; text.setAttribute("aria-label", direct ? t("What is sent") : t("What is copied")); text.oninput = (event) => event.stopPropagation(); fill(); const run = leadButton(t("Ask {name}", { name: live ? qaName() : shareName() }), () => { const sent = text.value.trim(); if (!sent) return text.focus(); qaBegin(x.id === "own" ? say.value.trim() : [t(x.name), say.value.trim()].filter(Boolean).join(": "), true, drBackTo); qaRun(sent); }, "main"); run.id = "dr-ask"; const out = () => { share1.asked = LeadShare.askedAt(text.value) || Date.now(); return text.value; }; go.append(direct ? run : shareGo(out, text), leadButton(t("Only copy"), () => shareCopy(out(), text), "link")); part(t("What goes with it"), marks, text, el("p", "soft", direct ? t("Exactly this text goes to OpenAI, and you can change it. It counts towards your ChatGPT plan. Take out what your employer keeps secret.") : t("Exactly this text is copied, and you can change it. What you paste there leaves this app, so take out what your employer keeps secret.")), go, ...[shareDirect()].filter(Boolean));
     if (!direct) part(t("Bring the answer back"), ...shareAnswer());
-  }, { again: () => { share1.kept = true; shareAsk(ask, share1.id, share1.words); } });
+  }, { again: () => { share1.kept = true; shareAsk(ask, share1.id, share1.words, live); } });
 }
 /* ---- The answer ---- */
-function shareAnswer() {
-  const box = el("textarea"), wrong = el("p", "lead-wrong"), row = el("div", "row"), use = leadButton(t("Look at the changes"), () => { const got = box.value.trim(); if (!got) return box.focus(); share1.answer = got; if (!shareRows(got)) { wrong.replaceChildren(t("There are no changes in this answer that the app can read. Copy the whole answer, or make tasks of its words."), " ", leadButton(t("Make tasks of it"), () => { leadClose(true); openDump(got.replace(/[*#`]/g, "").slice(0, 8000), false); }, "link")); wrong.hidden = false; } }); box.id = "share-answer"; box.rows = 4; box.value = share1.answer; box.placeholder = t("Paste the whole answer here"); box.setAttribute("aria-label", box.placeholder); box.oninput = (event) => { event.stopPropagation(); wrong.hidden = true; share1.answer = box.value; }; wrong.hidden = true; wrong.setAttribute("role", "alert"); use.id = "share-use";
+/* take: what is done with the whole answer, if it isn't only looked at for changes. */
+function shareAnswer(take = null) {
+  const box = el("textarea"), wrong = el("p", "lead-wrong"), row = el("div", "row"), use = leadButton(take ? t("Use this answer") : t("Look at the changes"), () => { const got = box.value.trim(); if (!got) return box.focus(); share1.answer = got; if (take) return take(got); if (!shareRows(got)) { wrong.replaceChildren(t("There are no changes in this answer that the app can read. Copy the whole answer, or make tasks of its words."), " ", leadButton(t("Make tasks of it"), () => { leadClose(true); openDump(got.replace(/[*#`]/g, "").slice(0, 8000), false); }, "link")); wrong.hidden = false; } }); box.id = "share-answer"; box.rows = 4; box.value = share1.answer; box.placeholder = t("Paste the whole answer here"); box.setAttribute("aria-label", box.placeholder); box.oninput = (event) => { event.stopPropagation(); wrong.hidden = true; share1.answer = box.value; }; wrong.hidden = true; wrong.setAttribute("role", "alert"); use.id = "share-use";
   if (navigator.clipboard?.readText) { const paste = leadButton(t("Paste"), async () => { try { box.value = share1.answer = await navigator.clipboard.readText(); } catch { box.focus(); } }); paste.id = "share-paste"; row.append(paste); } row.append(use); return [box, wrong, row];
 }
 function shareBack() { leadOpen(t("Bring the answer back"), (body) => body.append(el("p", "soft", t("Copy the whole answer in {name}, with the block at its end.", { name: shareName() })), ...shareAnswer())); }
@@ -22528,19 +22658,6 @@ const shareLine = (r) => ({ new: () => [r.under && t("step"), r.day && `${leadDa
 const SHARE_PARTS = [["time", w("Gets a time")], ["day", w("Gets a day")], ["new", w("New tasks")], ["worth", w("What it brings")], ["due", w("Another due date")], ["length", w("How long it takes")], ["give", w("Hand over")], ["drop", w("Let go")]];
 /* Marks for bold words and headings mean nothing here. */
 const sharePlain = (text) => text.replace(/^#{1,6}\s+/gm, "").replace(/\*{2,3}/g, "").trim();
-/* Is something there already? Then it isn't ticked, and says so. */
-function shareClash(rows) {
-  const base = planBase(), moved = new Set(rows.filter((r) => r.kind === "time").map((r) => r.id)), put = []; for (const r of rows) { if (!r.day || r.from === null || r.from === undefined) continue; const mins = r.mins || (r.id ? Math.min(480, Lead.need(base.s, base.s.items[r.id]).mins) : 30), day1 = dayHolds(r.day, base), hit = [...day1.meets, ...day1.list.filter((x) => x.kind === "item" && !moved.has(x.id)), ...put.filter((x) => x.day === r.day)].find((x) => x.from !== undefined && x.from < r.from + mins && x.from + (x.mins || 30) > r.from); r.clash = hit ? planTitle(hit.title, 50) : ""; if (hit) r.on = false; else put.push({ day: r.day, from: r.from, mins, title: r.title }); } return rows;
-}
-function shareRows(answer) {
-  const got = LeadShare.read(answer, leadState(), leadToday(), { asked: share1.asked }); if (got && privHidden()) got.rows = got.rows.filter((r) => { const hide = r.id && lookOwn({ kind: "item", one: leadState().items[r.id] }); if (hide) got.lost++; return !hide; }); if (!got || (!got.rows.length && !got.lost)) return false; const rows = shareClash(got.rows);
-  leadOpen(t("What the answer would change"), (body) => {
-    const save = leadButton("", async (b) => { const list = LeadShare.ops(rows, leadState(), { dayOps: (x, d) => whenOps(leadState(), x, d), why: HOUR_HAND }); if (!list.length) return; const n = rows.filter((r) => r.on).length; if (await leadTry(b, list, { expect: Object.fromEntries(rows.filter((r) => r.on && r.id).map((r) => [`items/${r.id}`, r.rev])), said: n === 1 ? t("1 change is in your plan") : t("{n} changes are in your plan", { n }) })) { share1.answer = ""; leadClose(true); drawToday(); } else if (rows.some((r) => r.id && (leadState().items[r.id]?.rev || 0) !== r.rev)) shareRows(answer); /* something came in meanwhile: the list is read anew and says where */ }, "main"), count = () => { const n = rows.filter((r) => r.on).length; save.textContent = !n ? t("Nothing is ticked") : n === 1 ? t("Take over 1 change") : t("Take over {n} changes", { n }); save.disabled = !n; }, foot = el("div", "row lead-foot"); save.id = "share-save";
-    if (got.talk) { const talk = el("p", "share-talk", sharePlain(got.talk)); body.append(talk); } if (!rows.length) body.append(el("p", "", t("Nothing in it would change your list.")));
-    for (const [kind, name] of SHARE_PARTS) { const here = rows.filter((r) => r.kind === kind); if (!here.length) continue; const ul = el("ul", "share-rows"); for (const r of here) { const li = ul.appendChild(el("li")), label = li.appendChild(el("label")), box = label.appendChild(el("input")), text = label.appendChild(el("span")); box.type = "checkbox"; box.checked = r.on; box.disabled = r.past; box.onchange = (event) => { event.stopPropagation(); r.on = box.checked; count(); }; text.append(el("b", "", r.title), el("span", "", planBig(shareLine(r)))); const more = r.past ? t("This day is over.") : r.changed ? t("You changed this after you asked.") : r.clash ? t("{title} is there at that time.", { title: r.clash }) : r.why; if (more) text.append(el("small", r.past || r.changed || r.clash ? "is-late" : "", planBig(more))); } body.append(el("h3", "", t(name)), ul); }
-    if (!got.asked && rows.some((r) => r.id)) body.append(el("p", "soft", t("This answer doesn't say when it was asked. Look whether you have changed something since."))); if (got.lost) body.append(el("p", "soft", got.lost === 1 ? t("One line of it couldn't be read and is left out.") : t("{n} lines of it couldn't be read and are left out.", { n: got.lost }))); count(); if (drTalks(answer)) body.append(drMore(drTitle())); foot.append(save, leadButton(t("Back"), () => (share1.ask ? shareAsk(share1.ask, share1.id, share1.words) : shareBack()), "link")); body.append(foot);
-  }); return true;
-}
 
 /* ---- Once, for good ---- */
 function shareSetup() {
@@ -22552,8 +22669,156 @@ function shareSetup() {
     const row = el("div", "row"); if (url) { const a = el("a", "button main", t("Open {name}", { name: shareName() })); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; row.append(a); } row.append(leadButton(t("To the questions"), () => shareOpen(), url ? "link" : "main")); body.append(row, el("p", "soft", t("Menus over there change now and then, so a button may have another name.")));
   }, { again: () => shareSetup() });
 }
-$("pt-share").onclick = () => { $("pt-more").open = false; shareOpen(); };
-$("pt-more").addEventListener("toggle", () => { $("pt-share").hidden = !leadOnly(); $("pt-share").textContent = t("Ask {name}", { name: shareName() }); });
+;
+/* ask.js */
+"use strict";
+/* One box for adding and for asking (box.js): a question goes to ChatGPT from there, and the answer stands beside the day, on a phone on a sheet. At most three things come first, each with its reason and
+   a time; the times lie in the calendar as dashed blocks. This app checks every time itself (LeadShare.fit), and nothing changes before a yes. One can ask on for as long as one likes.
+   Where ChatGPT can't be reached directly (direct.js), the same question is copied with one tap and the answer pasted back. The talk is kept nowhere: it is gone when the page is closed. */
+const qa1 = { on: false, state: "", turns: [], talk: [], rows: [], got: null, words: "", notes: "", own: false, asked: 0, back: null, run: null, stop: null, clock: 0, fault: null, out: "", bad: false, count: { at: 0, key: "", n: null } };
+const qaLive = () => drOn() || (!aiHand() && Boolean(sample)), qaName = () => (qaLive() ? aiName() : shareName());
+/* Under Growth a question goes to the coach, everywhere else here. */
+const qaHere = () => loaded && workReady() && !lead.demo && !["growth", "coach", "life"].includes(tab);
+/* What was asked with personal things in it isn't shown in the hours of work. */
+const qaShut = () => qa1.own && privHidden(), qaSideOn = () => qa1.on && sideOn() && Boolean($("dc-side")) && !qaShut();
+const qaNow = () => `${nice(leadToday(), { weekday: "long" })}, ${hourText(planClock())}`, qaNotes = (text) => LeadShare.about(text, leadState());
+
+/* ---- What goes along ---- */
+/* How much it is, in one line. Counted anew only when something may have changed, because it stands below every letter that is typed. */
+function qaCount() {
+  const c = qa1.count, key = `${shareSet().own} ${privHidden()}`; if (c.n && c.key === key && Date.now() - c.at < 3000) return c.n; const own = shareSet().own && !privHidden(), first = shareDays(planBase(), own)[0], n = { ...shareStuff("own").n, free: first?.date === leadToday() && !first.off ? first.free.reduce((sum, x) => sum + x.mins, 0) : 0 }; Object.assign(c, { at: Date.now(), key, n }); return n;
+}
+function qaWith() { const n = qaCount(), list = [n.tasks && (n.tasks === 1 ? t("1 task") : t("{n} tasks", { n: n.tasks })), n.projects && (n.projects === 1 ? t("1 project") : t("{n} projects", { n: n.projects })), n.free && t("{time} free today", { time: leadLong(n.free) })].filter(Boolean); return list.length ? t("With {list}", { list: new Intl.ListFormat(words.code).format(list) }) : t("With your day"); }
+const qaHide = () => (shareSet().names ? (x) => x : LeadShare.names(leadState()).hide);
+function qaText(said, notes) { const o = { language: words.language || "", now: qaNow() }; return notes ? LeadShare.question(shareStuff("own"), { ...o, words: said }) : LeadShare.bareQuestion(qaHide()(said), { ...o, today: leadToday(), at: Date.now() }); }
+/* The notes without the clock, to see whether something else has changed since. */
+const qaMark = () => { const today = leadToday(); return shareStuff("own").text.split("\n").filter((x) => !x.startsWith(`- ${today} (`)).join("\n"); };
+
+/* ---- In the box ---- */
+const qaPicked = (text) => box1.picked.notes ?? qaNotes(text);
+function qaRow(text) {
+  const row = $("box-ask-row"), on = Boolean(text); row.hidden = !on; if (!on) return; const notes = qaPicked(text), box = el("input"), label = el("label", "check"); box.type = "checkbox"; box.id = "box-notes"; box.checked = notes; box.onchange = () => { box1.picked.notes = box.checked; drawBox(); $("box-notes")?.focus(); }; label.append(box, t("With my tasks and my day"));
+  row.replaceChildren(label, notes ? leadButton(t("See what goes along"), () => { const said = $("box-text").value.trim(); closeBox(); shareAsk("own", "", said, true); }, "link") : ""); const go = $("box-copy"), copy = !qaLive(); go.hidden = !copy; if (copy) { const said = text.trim(); go.replaceChildren(shareGo(() => { const out = qaText(said, notes); setTimeout(() => qaOut(said, out, notes), 0); return out; }, null, qaCopied)); } else go.replaceChildren();
+}
+const qaPlace = (text) => ({ title: "", detail: qaPicked(text) ? `${qaWith()}.` : t("Without your notes."), yes: qaLive() ? t("Ask {name}", { name: qaName() }) : "", ask: text });
+/* What one could ask now. */
+function qaHints() { const over = planClock() >= dayHolds(leadToday()).hours.to, list = over ? [t("What should I do first tomorrow?"), t("How can tomorrow be lighter?")] : [t("What should I do first today?"), t("What can wait this week?")]; return [...list.map((x) => leadButton(x, () => { $("box-text").value = x; box1.ask = false; fit($("box-text")); drawBox(); $("box-yes").hidden ? $("box-copy").querySelector("a")?.focus() : $("box-yes").focus(); })), qa1.turns.length && !qaShut() ? leadButton(t("Back to the last answer"), () => { closeBox(); qaShow(); }, "link") : "", leadButton(t("More questions"), () => { closeBox(); shareOpen(); }, "link")].filter(Boolean); }
+/* From the box: the words leave it only once they are on their way. */
+function qaBox(said) { const notes = qaPicked(said), text = qaText(said, notes); qaBegin(said, notes); return qaRun(text, { says: notes ? qaWith() : t("Without your notes") }); }
+
+/* ---- The talk ---- */
+/* A block of changes isn't for reading. Other blocks, such as a letter it wrote, are. */
+const qaPlain = (text) => sharePlain(LeadShare.names(leadState()).show(text.replace(/```(?:json)?\s*[[{]\s*["\u201c\u201d{]*(?:changes|task|new)[\s\S]*?(?:```|$)/gi, "").replace(/```(?:json)?\s*[[{]?\s*$/i, "").replace(/```\w*\n?/g, "")));
+function qaBegin(me, notes, back = null) { qaStop(); Object.assign(qa1, { turns: [], talk: [], rows: [], got: null, fault: null, notes: notes ? qaMark() : "", own: Boolean(notes) && shareSet().own && !privHidden(), words: me, back, out: "" }); }
+function qaStop() { qa1.stop?.abort(); qa1.stop = qa1.run = null; clearInterval(qa1.clock); }
+/* text: exactly what is sent. says: what it held, in words. */
+function qaRun(text, { says = "", me = qa1.words } = {}) {
+  qaStop(); const stop = (qa1.stop = new AbortController()), run = (qa1.run = {}), began = Date.now(), talk = [...qa1.talk, { role: "user", content: text }]; Object.assign(qa1, { state: "wait", fault: null, rows: [], got: null, out: "" }); qa1.turns.push({ me, sent: text, says, text: "" }); const turn = qa1.turns.at(-1); qaShow();
+  const note = (x) => { const n = $("dr-note"); if (n && qa1.run === run) n.textContent = x; }; note(t("{name} is reading your question", { name: qaName() })); qa1.clock = setInterval(() => note(t("{name} is answering, {n} seconds", { name: qaName(), n: Math.round((Date.now() - began) / 1000) })), 1000);
+  return sample(talk, { signal: stop.signal, onText: (x) => { const now = qa1.run === run && qaPlain(x.text || ""); if (now && $("dr-text")) { $("dr-text").hidden = false; $("dr-text").textContent = now; } } }).then((got) => { if (qa1.run !== run) return; clearInterval(qa1.clock); qa1.run = qa1.stop = null; qa1.talk = [...talk, { role: "assistant", content: got.text }]; qa1.asked = LeadShare.askedAt(text) || began; turn.short = Boolean(got.truncated); qaCome(got.text); }, (error) => { if (qa1.run !== run) return; clearInterval(qa1.clock); qa1.run = qa1.stop = null; if (error?.code === "cancelled") return qaHalt(); Object.assign(qa1, { state: "fault", fault: error }); qaDraw(); });
+}
+/* Stopped by hand: back to where the question was asked. */
+/* A question without an answer goes; the last answer stands there again. */
+function qaDrop() { if (!["wait", "fault", "out"].includes(qa1.state)) return; qaStop(); qa1.turns.pop(); qa1.state = ""; const last = qa1.talk.findLast((x) => x.role === "assistant"); if (last) { qaRead(last.content); qa1.state = "said"; } }
+function qaHalt() { qaDrop(); if (qa1.talk.length) return qaDraw(); const back = qa1.back, said = qa1.words; qaHideIt(); if (back) return back(); openBox(null); $("box-text").value = said; fit($("box-text")); drawBox(); }
+function qaRead(answer) { const got = qaGot(answer); qa1.got = got; qa1.rows = got ? got.rows : []; return got; }
+function qaCome(answer) { const turn = qa1.turns.at(-1); if (turn) turn.text = answer; qaRead(answer); qa1.state = "said"; qaShow(); return Boolean(qa1.got); }
+/* What an answer would change, without what is personal in the hours of work, and with each time checked against the day. */
+function qaGot(answer) {
+  const s = leadState(), got = LeadShare.read(answer, s, leadToday(), { asked: qa1.asked }); if (!got) return null; if (privHidden()) got.rows = got.rows.filter((r) => { const hide = r.id && lookOwn({ kind: "item", one: s.items[r.id] }); if (hide) got.lost++; return !hide; }); if (!got.rows.length && !got.lost) return { ...got, rows: [] };
+  for (const r of got.rows) if (["due", "drop", "give"].includes(r.kind)) r.on = false; /* somebody else, or a promise: only with a tick of its own */ qaFit(got.rows, true); return got;
+}
+function qaFit(rows, first = false) { const o = { space: qaSpace, own: (x) => Boolean(x) && lookOwn({ kind: "item", one: x }) }, s = leadState(); if (first) LeadShare.fit(rows, s, { ...o, first }); return LeadShare.fit(rows, s, o); }
+/* A day as it really is: what has a time there, habits too. What is private has no name in the hours of work. */
+function qaSpace(date) { const base = planBase(), one = dayHolds(date, base), times = date === base.today ? ryTimes(base) : pgTimes(base, one); return { off: Boolean(one.hours.off || one.hours.leave), from: one.hours.from, to: one.hours.to, up: times.up, bed: Math.min(1440, times.bed), now: date === base.today ? planClock() : 0, busy: mkDay(date).rows.filter((y) => !y.r.done).map((y) => ({ from: y.from, to: y.from + y.mins, title: y.r.x.priv || (privHidden() && lookOwn(y.r.x)) ? t("Something private") : y.r.x.title, id: y.r.x.kind === "item" ? y.r.x.id : "" })) }; }
+
+/* ---- Asking on ---- */
+/* The whole talk goes along, since nothing of it is kept over there. If the notes have changed meanwhile, the new ones go too. */
+function qaOn(said) {
+  const notes = qa1.notes || qaNotes(said), now = notes ? qaMark() : "", fresh = notes && now !== qa1.notes, more = !notes ? "" : !qa1.notes ? `\n\nFor this you need my notes. From now on these rules hold too:\n\n${LeadShare.question(shareStuff("own"), { now: qaNow() })}` : fresh ? `\n\nMy notes have changed. This is how they are now, ${qaNow()}:\n${shareStuff("own").text}` : "";
+  const text = `${qaHide()(said)}${more}${notes ? `\n\n(It is ${qaNow()}. If your suggestions change, give the whole block of changes again, in the same form.)` : ""}`; if (notes) { qa1.notes = now; qa1.own ||= shareSet().own && !privHidden(); } qa1.words = said; if (qaLive()) return qaRun(text, { says: fresh ? qaWith() : "", me: said }); return text;
+}
+/* By copying: the question is on its way, and the answer comes back by hand. */
+function qaOut(said, text, notes, on = false) { if (!on) qaBegin(said, notes); Object.assign(qa1, { state: "out", out: text, asked: LeadShare.askedAt(text) || Date.now(), rows: [], got: null, fault: null }); qa1.turns.push({ me: said, sent: text, says: on ? "" : notes ? qaWith() : t("Without your notes"), text: "" }); share1.answer = ""; if ($("add").open) { boxEmpty(); closeBox(); } qaShow(); }
+/* Where a browser refuses to copy, the text itself is laid open and marked. */
+function qaCopied(good) { if (qa1.bad === !good) return; qa1.bad = !good; if (qa1.state === "out") qaDraw(); }
+function qaPasted(answer) { qa1.talk.push({ role: "user", content: qa1.out }, { role: "assistant", content: answer }); qaCome(answer); }
+
+/* An answer to one of the ready questions that was pasted (assist.js). false: nothing in it can be read as a change. */
+function shareRows(answer) {
+  const was = qa1.asked; qa1.asked = share1.asked; const got = qaGot(answer); if (!got || (!got.rows.length && !got.lost)) { qa1.asked = was; return false; } const name = drTitle(), { ask, id, words: said } = share1;
+  qaBegin([name, said].filter(Boolean).join(": "), true, ask ? () => shareAsk(ask, id, said) : shareBack); Object.assign(qa1, { asked: share1.asked, state: "said", got, rows: got.rows, talk: [{ role: "user", content: name }, { role: "assistant", content: answer }], turns: [{ me: qa1.words, sent: "", says: "", text: answer }] }); qaShow(); return true;
+}
+
+/* ---- Where it stands ---- */
+/* Beside the calendar on a computer, otherwise on a sheet. */
+function qaShow() {
+  qa1.on = true; if (qaShut()) return toast(t("This talk holds something personal. It is there again after work.")); if (sideOn() && $("dc-side")) { if ($("lead-sheet").open) leadClose(true); qaPut(); qaDraw(); if (qa1.state === "said") { readyClear(); drawPlanDay(); } return; }
+  if ($("lead-sheet").open && $("lead-body").contains($("ask-box"))) return qaDraw(); leadOpen(t("Ask {name}", { name: qaName() }), (body) => { body.append(qaBoxOf()); qaDraw(); }, { again: () => qaShow() }); lead.sheet.end = () => { if (qa1.state === "wait") qaDrop(); qa1.on = false; };
+}
+const qaBoxOf = () => { let box = $("ask-box"); if (!box) { box = el("section"); box.id = "ask-box"; } return box; };
+/* Called whenever the day is drawn (day-cal.js): the column holds the talk instead of the list, or the list again. */
+function qaPut() {
+  const on = qaSideOn(), side = $("dc-side"), box = $("ask-box"); document.body.classList.toggle("is-asking", on); if (!on) { if (box && side?.contains(box)) box.remove(); return; } if (!box || box.parentNode !== side) { side.append(qaBoxOf()); qaDraw(); } qaTall();
+}
+function qaTall() { const box = $("ask-box"); if (!box || !qaSideOn()) return; const low = $("bar").getBoundingClientRect().bottom || innerHeight - 20; box.style.height = `${Math.max(320, Math.floor(low - box.getBoundingClientRect().top))}px`; }
+function qaHideIt() { qaStop(); qa1.on = false; const side = qaSideOn() || $("dc-side")?.contains($("ask-box")); if (!side && lead.sheet && $("lead-body").contains($("ask-box"))) leadClose(true); $("ask-box")?.remove(); document.body.classList.remove("is-asking"); if (loaded) drawPlanDay(); }
+function qaClose() { qaDrop(); qaHideIt(); $("nav-add").focus({ preventScroll: true }); }
+
+/* ---- Drawing ---- */
+function qaDraw() {
+  const box = $("ask-box"); if (!box) return; const side = qaSideOn(), kept = $("dr-words")?.value || "", out = [], last = qa1.turns.at(-1), list = el("div"); list.id = "ask-list"; box.classList.toggle("is-side", side); box.setAttribute("aria-label", t("Ask {name}", { name: qaName() }));
+  if (side) { const top = el("div"), x = leadButton("", qaClose, "round quiet"); top.id = "ask-top"; x.id = "qa-close"; x.setAttribute("aria-label", t("Close")); x.title = t("Close"); x.append(vIcon("M7 7l10 10M17 7L7 17")); top.append(el("h2", "", qaName()), leadButton(t("New question"), () => { qaHideIt(); openBox(null); }, "link"), x); out.push(top); }
+  for (const turn of qa1.turns) { if (turn.me) list.append(el("p", "ask-me", turn.me)); if (turn.says || turn.sent) { const more = el("details", "ask-sent"), sum = el("summary", "", turn.says ? `${turn.says}. ` : ""); sum.append(el("u", "", t("What was sent"))); more.append(sum, el("pre", "", turn.sent)); more.open = qa1.state === "out" && turn === last && qa1.bad; list.append(more); } if (turn !== last && turn.text) list.append(el("p", "ask-said", qaPlain(turn.text))); }
+  if (qa1.state === "wait") list.append(...qaWaits()); else if (qa1.state === "fault") list.append(...qaFaults()); else if (qa1.state === "out") list.append(el("p", "", qa1.bad ? t("Copy the marked text yourself and paste it into {name}. Then bring the whole answer back.", { name: qaName() }) : t("The question is copied. Paste it into {name}, then bring the whole answer back.", { name: qaName() })), ...shareAnswer(qaPasted)); else if (qa1.state === "said") list.append(...qaSays(last?.text || ""));
+  out.push(list); if (qa1.state === "said") { const low = el("div"), row = list.querySelector(".ask-do"); low.id = "ask-low"; if (row) low.append(row); low.append(qaFoot(kept)); out.push(low); } /* the yes never slides out of sight */ box.replaceChildren(...out); if (qa1.state === "out" && qa1.bad) { const pre = [...list.querySelectorAll("pre")].at(-1); if (pre) getSelection().selectAllChildren(pre); } const me = [...list.querySelectorAll(".ask-me")].at(-1); if (me && qa1.turns.length > 1) { const home = side ? list : $("lead-sheet"); home.scrollTop += me.getBoundingClientRect().top - home.getBoundingClientRect().top - (side ? 4 : 70); } if (side) qaTall();
+}
+function qaWaits() { const text = el("p", "ask-said"), note = el("p", "soft"), row = el("div", "row"); text.id = "dr-text"; text.hidden = true; note.id = "dr-note"; note.setAttribute("role", "status"); row.append(leadButton(t("Stop"), qaHalt)); return [text, note, row]; }
+function qaFaults() {
+  const note = el("p", "lead-wrong", why(qa1.fault)), row = el("div", "row"), turn = qa1.turns.at(-1), again = leadButton(t("Ask once more"), () => { qa1.turns.pop(); qaRun(turn.sent, { says: turn.says, me: turn.me }); }, "main"); note.id = "dr-note"; note.setAttribute("role", "alert"); row.append(again, leadButton(t("Back"), qaHalt, "link")); if (qa1.fault?.reason === "usage_limit" && drHere()) row.append(drUsage()); return [note, row];
+}
+/* The answer: what it says, then what would be done, each with a tick. */
+function qaSays(answer) {
+  const got = qa1.got, rows = qa1.rows, talk = qaPlain(answer), out = [], row = el("div", "row ask-do"), plan = rows.filter((r) => ["time", "day", "new"].includes(r.kind)), rest = SHARE_PARTS.filter(([kind]) => rows.some((r) => r.kind === kind) && !["time", "day", "new"].includes(kind)), turn = qa1.turns.at(-1);
+  if (talk) { const p = el("p", "ask-said", talk); p.id = "dr-said"; out.push(p); } if (turn?.short) out.push(el("p", "lead-wrong", t("The answer is cut off. Ask for the rest."))); if (got && !rows.length) out.push(el("p", "soft", turn?.done ? t("Its suggestions are in your plan.") : t("Nothing in it would change your list.")));
+  const save = leadButton("", qaSave, "main"), count = () => { const on = rows.filter((r) => r.on), n = on.length, day1 = on.every((r) => r.from !== null && r.from !== undefined && r.day === leadToday() && r.kind !== "length"); save.textContent = !n ? t("Nothing is ticked") : day1 ? (n === 1 ? t("Put it in my day") : t("Put these in my day")) : n === 1 ? t("Take over 1 change") : t("Take over {n} changes", { n }); save.disabled = !n; }, again = () => { qaFit(rows); const at = document.activeElement?.dataset?.row; qaDraw(); if (at) $("ask-box").querySelector(`[data-row="${at}"]`)?.focus({ preventScroll: true }); if (qaSideOn()) drawPlanDay(); }; save.id = "share-save";
+  const lines = (list) => { const ul = el("ul", "share-rows"); for (const r of list) ul.append(qaLine(r, rows.indexOf(r), again)); return ul; };
+  if (plan.length) out.push(lines(plan)); if (rest.length) { if (plan.length) out.push(el("h3", "", t("Also suggested")), lines(rest.flatMap(([kind]) => rows.filter((r) => r.kind === kind)))); else for (const [kind, name] of rest) out.push(el("p", "soft ask-kind", t(name)), lines(rows.filter((r) => r.kind === kind))); } if (rows.length && !got.asked && rows.some((r) => r.id)) out.push(el("p", "soft", t("This answer doesn't say when it was asked. Look whether you have changed something since."))); if (got?.lost) out.push(el("p", "soft", got.lost === 1 ? t("One line of it couldn't be read and is left out.") : t("{n} lines of it couldn't be read and are left out.", { n: got.lost }))); count();
+  if (rows.length) row.append(save); else if (talk) row.append(leadButton(t("Make tasks of it"), () => { const said = talk.slice(0, 8000); qaHideIt(); openDump(said, false); }), leadButton(t("Copy"), () => shareCopy(talk), "link")); if (qa1.back) row.append(leadButton(t("Back"), () => { const back = qa1.back; qaHideIt(); back(); }, "link")); out.push(row);
+  const chips = el("div", "ask-chips"); for (const x of plan.length ? [t("I only have 1 hour"), t("What can wait?"), t("Make it lighter")] : [t("Shorter"), t("Give me an example")]) chips.append(leadButton(x, () => { if (qaLive()) return qaOn(x); $("dr-words").value = x; $("dr-words").oninput(); $("dr-words").focus(); })); out.push(chips); return out;
+}
+const qaWhen = (r) => (r.day ? (r.day === leadToday() ? t("Today") : Lead.gap(leadToday(), r.day) < 7 && r.day > leadToday() ? nice(r.day, { weekday: "short" }) : nice(r.day, { day: "numeric", month: "short" })) : "");
+/* Why a line isn't as it was asked for, or what to look at. */
+function qaNote(r) {
+  if (r.past) return t("This day is over."); if (r.changed) return t("You changed this after you asked."); if (r.full) return r.from === null || r.from === undefined || r.kind === "day" ? t("That day has no room for it.") : t("No free time is left for it that day."); const out = []; if (r.shift) out.push(r.shift.title ? t("Moved from {time}: {title} is there.", { time: hourText(r.shift.from), title: planTitle(r.shift.title, 40) }) : t("Moved from {time}, which is over.", { time: hourText(r.shift.from) }));
+  if (r.late) out.push(t("That is after its due date.")); if (r.off) out.push(t("That is a day off.")); else if (r.out) out.push(t("That is outside your hours of work.")); return out.join(" ");
+}
+function qaLine(r, i, again) {
+  const li = el("li"), label = li.appendChild(el("label")), box = label.appendChild(el("input")), text = label.appendChild(el("span")), note = qaNote(r), plan = ["time", "day", "new"].includes(r.kind), long = r.mins || r.long; box.type = "checkbox"; box.checked = r.on; box.disabled = r.past || r.full; box.dataset.row = `t${i}`; box.onchange = (event) => { event.stopPropagation(); r.on = box.checked; again(); }; if (!r.on) li.classList.add("is-off");
+  text.append(el("b", "", r.title), el("span", "ask-what", planBig(plan ? [r.kind === "new" && (r.under ? t("New step") : t("New task")), (r.mins || r.from !== null) && long && leadLong(long), r.due && t("due {day}", { day: leadDay(r.due) })].filter(Boolean).join(", ") : shareLine(r)))); if (r.why) text.append(el("small", "", planBig(r.why))); if (note) text.append(el("small", "is-note", planBig(note)));
+  if (plan && r.day) { const at = li.appendChild(el("span", "ask-at")), day1 = qaWhen(r); if (r.day !== leadToday() || r.from === null || r.from === undefined) at.append(el("span", "", day1)); if (r.from !== null && r.from !== undefined && !r.past) { const time = at.appendChild(el("input")); time.type = "time"; time.step = 300; time.value = Lead.clockText(r.from); time.dataset.row = `a${i}`; time.setAttribute("aria-label", t("Time for {title}", { title: r.title })); time.oninput = (event) => event.stopPropagation(); time.onchange = (event) => { event.stopPropagation(); if (!time.value) return; r.want = planMinutes(time.value); qaFit([r]); if (!r.full) r.on = true; again(); }; } } return li;
+}
+/* The yes. Something that came in meanwhile is looked at again first. */
+async function qaSave(button) {
+  const rows = qa1.rows, answer = qa1.turns.at(-1)?.text || "", list = LeadShare.ops(rows, leadState(), { dayOps: (x, d) => whenOps(leadState(), x, d), why: HOUR_HAND }), n = rows.filter((r) => r.on).length; if (!list.length) return;
+  if (await leadTry(button, list, { expect: Object.fromEntries(rows.filter((r) => r.on && r.id).map((r) => [`items/${r.id}`, r.rev])), said: n === 1 ? t("1 change is in your plan") : t("{n} changes are in your plan", { n }) })) { share1.answer = ""; qa1.rows = rows.filter((r) => !r.on); if (qa1.turns.length) qa1.turns.at(-1).done = true; qaHideIt(); drawToday(); } else if (rows.some((r) => r.id && (leadState().items[r.id]?.rev || 0) !== r.rev)) { qaRead(answer); qaDraw(); }
+}
+/* The one line for asking on. */
+function qaFoot(kept) {
+  const form = el("form"), text = form.appendChild(el("textarea")); form.id = "ask-foot"; text.id = "dr-words"; text.rows = 1; text.maxLength = 2000; text.value = kept; text.placeholder = t("Ask on, or say what should change"); text.setAttribute("aria-label", text.placeholder); text.oninput = (event) => { event?.stopPropagation(); fit(text); };
+  const clean = () => text.value.trim(); text.onkeydown = (event) => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing && matchMedia("(pointer:fine)").matches) { event.preventDefault(); form.requestSubmit(); } };
+  if (qaLive()) { const go = form.appendChild(el("button", "round")); go.id = "dr-go"; go.type = "submit"; go.setAttribute("aria-label", t("Ask on")); go.title = t("Ask on"); go.append(vIcon("M12 19V5M6 11l6-6 6 6")); form.onsubmit = (event) => { event.preventDefault(); const said = clean(); if (!said) return text.focus(); text.value = ""; qaOn(said); }; return form; }
+  const a = shareGo(() => { const said = clean(); if (!said) return ""; const out = qaOn(said); setTimeout(() => qaOut(said, out, Boolean(qa1.notes), true), 0); return out; }, null, qaCopied); a.id = "dr-go"; a.textContent = t("Copy and ask on"); a.addEventListener("click", (event) => { if (!clean()) { event.preventDefault(); event.stopImmediatePropagation(); text.focus(); } }, true); form.classList.add("is-copy"); form.append(a); form.onsubmit = (event) => { event.preventDefault(); a.click(); }; return form;
+}
+
+/* ---- In the calendar ---- */
+/* The times that are ticked, as dashed blocks on the day that is shown. What stands there already of the same task isn't shown twice. */
+const qaShows = () => qaSideOn() && qa1.state === "said" && qa1.rows.some((r) => r.on);
+const qaBlocks = (date) => (!qaShows() ? [] : qa1.rows.filter((r) => r.on && r.day === date && ["time", "new"].includes(r.kind) && r.from !== null && r.from !== undefined && !(privHidden() && r.id && lookOwn({ kind: "item", one: leadState().items[r.id] }))).map((r) => ({ kind: "item", key: `ask:${qa1.rows.indexOf(r)}`, id: r.id || "", title: r.title, one: leadState().items[r.id] || { title: r.title, state: "backlog" }, from: r.from, mins: r.long || r.mins || 30, offer: true, ask: r })));
+function qaMoved(x) { return qaShows() && x.kind === "item" && !x.offer && qa1.rows.some((r) => r.on && r.id === x.id && r.kind === "time" && r.day); }
+function qaOut1(r) { r.on = false; qaFit(qa1.rows); qaDraw(); drawPlanDay(); }
+const qaLook = (r) => { const at = $("ask-box")?.querySelector(`[data-row="a${qa1.rows.indexOf(r)}"]`); at?.scrollIntoView({ block: "nearest" }); at?.focus(); };
+addEventListener("resize", () => { if (qa1.on) requestAnimationFrame(qaTall); });
 ;
 /* sync-core.js */
 "use strict";
@@ -22889,6 +23154,195 @@ function toldList() {
   if (open.length < lost.length) sec.append(el("p", "soft", t("{n} private ones are shown after work.", { n: lost.length - open.length }))); if (left) sec.append(el("p", "soft", t("{n} older ones are no longer kept.", { n: left }))); if (open.length === lost.length) row.append(leadButton(t("Clear this list"), async () => { await toldSeen({ lost: [], left: 0 }); syncSheet(); }, "link")); sec.append(row); return sec;
 }
 ;
+/* move-core.js */
+"use strict";
+/* A copy beside the notes that are here already, the part that decides: what is in the copy and not here, and both together. Nothing here draws or saves, so it runs the same in the page and in plain Node (tests/move.test.js).
+   Nothing that is here is ever replaced, except where the person ticks a line that says so. Two things are the same when they are one record, or when they have the same name in the same place. */
+const Move = (() => {
+  const { live, words, same, isOpen } = Lead, has = (o, k) => Object.prototype.hasOwnProperty.call(o || {}, k), isObject = (x) => Boolean(x) && typeof x === "object" && !Array.isArray(x), bareOf = (x) => words(x) || String(x ?? "").trim().toLowerCase(), titleOf = (x) => String(x?.title || x?.name || x?.what || x?.text || x?.role || "");
+  const ORDER = ["people", "goals", "projects", "series", "items", "meetings", "risks", "evidence", "templates", "briefs"], MOST = { habits: 40, focus: 3, looks: 8 }, blank = (x) => x === undefined || x === null || x === "" || (Array.isArray(x) && !x.length);
+  /* What may be filled in where it is empty here. */
+  const FILL = { items: ["due", "effort", "notes", "list", "project"], projects: ["outcome", "why", "start", "end", "expected", "who", "milestones"], people: ["role", "skills", "wants", "private"], goals: ["why", "measure", "base", "aim", "to"] }, HABIT = ["at", "mins", "small"];
+  const ABOUT = ["name", "now", "experience", "goal", "timeline", "location", "strengths", "grow", "matters", "notes", "scope", "proud", "feedback", "tried", "support", "hours", "limits", "route"];
+  const PLAIN = ["decks", "chats", "steps", "wins", "moments", "jobs", "sessions", "paths", "evidence", "milestones", "handovers", "advice", "days"];
+
+  /* ---- Side by side ---- */
+  /* name: what makes two records of a kind the same when they aren't one. null: nothing does. */
+  const KEYS = {
+    items: (x) => (x.series ? null : bareOf(x.title)), meetings: (x) => `${bareOf(x.title)}|${x.round ? `round ${x.from}` : x.date}`, risks: (x) => `${x.type || "risk"}|${bareOf(x.title)}`, evidence: (x) => `${x.date}|${bareOf(x.what)}`, briefs: (x) => `${bareOf(x.title)}|${x.at || ""}`,
+  };
+  const keyOf = (kind, x) => (KEYS[kind] ? KEYS[kind](x) : bareOf(titleOf(x)));
+  /* For each record of the copy the one here that is the same. A subtask counts only under the same task. */
+  function pairs(here, copy) {
+    const out = {}; for (const kind of ORDER) {
+      const mine = here.state[kind], map = (out[kind] = new Map()), byKey = new Map(), under = (x, top) => (kind === "items" ? `${top || ""}/` : "") + keyOf(kind, x); for (const x of Object.values(mine)) { const key = live(x) && keyOf(kind, x) !== null ? under(x, x.parent) : null, was = byKey.get(key); if (key !== null && (!was || (!isOpen(was) && isOpen(x)))) byKey.set(key, x); }
+      const all = Object.values(copy.state[kind]).filter(live).sort((a, b) => Number(Boolean(a.parent)) - Number(Boolean(b.parent))); for (const x of all) { if (has(mine, x.id) && live(mine[x.id])) { map.set(x.id, x.id); continue; } if (kind === "items" && x.parent && !map.has(x.parent)) continue; const key = keyOf(kind, x), got = key === null ? null : byKey.get(under(x, x.parent && map.get(x.parent))); if (got && (kind !== "items" || isOpen(got) || !isOpen(x))) map.set(x.id, got.id); }
+    } return out;
+  }
+  const habitsOf = (side) => side.rest["coach/pad"]?.habits || [], habitPair = (here, h) => habitsOf(here).find((x) => x.id === h.id) || habitsOf(here).find((x) => bareOf(x.name) === bareOf(h.name)) || null;
+  const steadyless = ({ at, updated, ...x }) => same(x);
+  /* Gone here on purpose: what a receipt says, and what is only marked as gone. */
+  function gone(here) { const ids = new Set(), names = new Set(), take = (kind, x) => { ids.add(`${kind}/${x.id}`); const name = bareOf(titleOf(x)); if (name) names.add(`${kind}/${name}`); }; for (const r of here.log || []) if (!r.undid) for (const c of r.changes || []) if (c.before && !c.after && ORDER.includes(c.kind) && !live(here.state[c.kind][c.id])) take(c.kind, c.before); for (const kind of ORDER) for (const x of Object.values(here.state[kind])) if (x.gone) take(kind, x); return (kind, x) => ids.has(`${kind}/${x.id}`) || names.has(`${kind}/${bareOf(titleOf(x))}`); }
+
+  /* ---- The list ---- */
+  /* One row for each thing a person would name. id: what is ticked. on: whether it is ticked at first. why: what speaks against it ("deleted", "done", "twice", or "also" with the kind that has this name here).
+     group: where it stands. one: the record; n and names: for a row that stands for several. */
+  function compare(here, copy, { today }) {
+    const rows = [], map = pairs(here, copy), wasHere = gone(here), s = copy.state, mine = here.state, named = new Map(), note = (kind, x) => { const key = bareOf(titleOf(x)); if (key && !named.has(key)) named.set(key, kind); };
+    habitsOf(here).forEach((x) => note("habit", x)); Object.values(mine.series).filter(live).forEach((x) => note("series", x)); Object.values(mine.meetings).filter((x) => live(x) && x.date >= today).forEach((x) => note("meeting", x)); Object.values(mine.items).filter((x) => live(x) && !x.parent && isOpen(x)).forEach((x) => note("task", x));
+    const finished = new Set(Object.values(mine.items).filter((x) => live(x) && x.state === "done").map((x) => bareOf(x.title))), seen = new Set(), push = (row) => { const key = `${row.group}/${bareOf(titleOf(row.one))}/${row.kind === "items" ? row.one.parent || "" : ""}`; if (!row.why && seen.has(key)) row.why = "twice"; seen.add(key); rows.push({ on: !row.why, ...row }); };
+    const other = (kind, x) => { const got = named.get(bareOf(titleOf(x))); return got && got !== kind ? got : ""; }, missing = (kind) => Object.values(s[kind]).filter((x) => live(x) && !map[kind].has(x.id)), against = (kind, x, as) => { const also = as && other(as, x); return wasHere(kind, x) ? { why: "deleted" } : also ? { why: "also", also } : {}; };
+
+    for (const h of habitsOf(copy)) { const now = habitPair(here, h); if (!now) { const also = other("habit", h); push({ id: `habit/${h.id}`, group: "habits", kind: "habit", one: h, ...(also && { why: "also", also }) }); continue; }
+      const add = HABIT.filter((k) => blank(now[k]) && !blank(h[k]) && !(k === "at" && now.after)), days = (x) => [...(x.days || [0, 1, 2, 3, 4, 5, 6])].sort().join(), differ = [...["at", "mins"].filter((k) => !blank(now[k]) && !blank(h[k]) && now[k] !== h[k]), ...(days(now) !== days(h) ? ["days"] : [])];
+      if (add.length) push({ id: `fill/habit/${h.id}`, group: "less", kind: "habit", one: h, now, fill: add }); if (differ.length) rows.push({ id: `swap/habit/${h.id}`, group: "differ", kind: "habit", one: h, now, fill: differ, on: false }); }
+    const coming = new Map(); for (const x of missing("meetings").sort((a, b) => a.date.localeCompare(b.date) || (a.from || 0) - (b.from || 0))) { if (x.date < today) continue; const key = x.round || x.id; if (coming.has(key)) coming.get(key).push(x); else coming.set(key, [x]); } for (const [key, list] of coming) push({ id: `meetings/${key}`, group: "meetings", kind: "meetings", one: list[0], n: list.length, ids: list.map((x) => x.id), ...against("meetings", list[0], "meeting") });
+    const kids = (id) => Object.values(s.items).filter((y) => y.parent === id && live(y) && y.state !== "cancelled"), tasks = missing("items").filter((x) => isOpen(x) && !x.series); for (const x of tasks.filter((y) => !y.parent).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999") || (a.at || 0) - (b.at || 0))) push({ id: `items/${x.id}`, group: "tasks", kind: "items", one: x, n: kids(x.id).filter((y) => !map.items.has(y.id)).length, ...(finished.has(bareOf(x.title)) && !wasHere("items", x) ? { why: "done" } : against("items", x, "task")) });
+    for (const x of tasks.filter((y) => y.parent && map.items.has(y.parent) && isOpen(mine.items[map.items.get(y.parent)]) && !mine.items[map.items.get(y.parent)].parent)) push({ id: `items/${x.id}`, group: "tasks", kind: "items", one: x, top: mine.items[map.items.get(x.parent)].title, ...against("items", x) });
+    for (const [kind, group, as] of [["series", "series", "series"], ["projects", "projects"], ["people", "people"], ["goals", "goals"], ["risks", "risks"]]) for (const x of missing(kind)) push({ id: `${kind}/${x.id}`, group, kind, one: x, ...against(kind, x, as) });
+    for (const [kind, fields] of Object.entries(FILL)) for (const [from, to] of map[kind]) { const a = mine[kind][to], b = s[kind][from], top = kind === "items" && (a.parent || Object.values(mine.items).some((y) => y.parent === a.id)); if (kind === "items" && (!isOpen(a) || !isOpen(b) || a.series)) continue; const add = fields.filter((k) => blank(a[k]) && !blank(b[k]) && !(k === "project" && (top || !live(s.projects[b.project])))); if (add.length) push({ id: `fill/${kind}/${from}`, group: "less", kind, one: b, now: a, fill: add }); }
+    const a = mine.settings, b = s.settings; if (["from", "to"].some((k) => a[k] !== b[k]) || same([...a.days].sort()) !== same([...b.days].sort())) rows.push({ id: "hours", group: "differ", kind: "hours", one: b, now: a, on: false });
+
+    /* What stands for several at once */
+    const many = (id, list, more = {}) => { if (list.length) rows.push({ id, group: "rest", kind: id, n: list.length, names: [...new Set(list.map(titleOf).filter(Boolean))], on: true, ...more }); };
+    for (const kind of PLAIN) many(kind, plainMissing(here, copy, kind)); many("done", missing("items").filter((x) => x.state === "done" && !x.parent && !x.series), { on: false }); many("past", missing("meetings").filter((x) => x.date < today && (x.notes || x.private)), { on: false });
+    for (const kind of ["evidence", "templates", "briefs"]) many(`w-${kind}`, missing(kind).filter((x) => !wasHere(kind, x))); many("away", awayMissing(here, copy, today)); many("skills", skillsMissing(here, copy).map(([, x]) => x));
+    const p = (side, doc, key) => side.rest[`coach/${doc}`]?.[key] || {}, dates = (doc, key) => Object.keys(p(copy, doc, key)).filter((k) => !blank(p(copy, doc, key)[k]) && blank(p(here, doc, key)[k])); many("lines", dates("pad", "notes")); many("ticks", ticksMissing(here, copy, () => true)); many("mood", dates("life", "mood")); many("weeks", dates("weeks", "w"));
+    many("about", aboutMissing(here, copy)); if (copy.rest["coach/resume"] && !here.rest["coach/resume"]) many("resume", [copy.rest["coach/resume"]]); many("looks", looksMissing(here, copy)); return rows;
+  }
+  const plainMissing = (here, copy, kind) => { const mine = Object.entries(here.rest).filter(([k]) => k.startsWith(`${kind}/`)).map(([, x]) => steadyless(x)), skills = { ...copy.rest["coach/skills"], ...here.rest["coach/skills"] }; return Object.entries(copy.rest).filter(([k, x]) => k.startsWith(`${kind}/`) && !has(here.rest, k) && !mine.includes(steadyless(x)) && (kind !== "paths" || has(skills, k.slice(6)))).map(([k, x]) => ({ ...(kind === "paths" ? { name: skills[k.slice(6)]?.name } : kind === "days" ? { name: "" } : x), path: k })); };
+  const skillsMissing = (here, copy) => { const mine = here.rest["coach/skills"] || {}, names = new Set(Object.values(mine).filter((x) => x?.name).map((x) => bareOf(x.name))); return Object.entries(copy.rest["coach/skills"] || {}).filter(([id, x]) => x?.name && !x.off && !has(mine, id) && !names.has(bareOf(x.name))); };
+  const aboutMissing = (here, copy) => ABOUT.filter((k) => !blank(copy.rest["coach/about"]?.[k]) && blank(here.rest["coach/about"]?.[k]));
+  const looksMissing = (here, copy) => { const mine = here.rest["coach/look"]?.themes || [], names = new Set(mine.map((x) => bareOf(x.name))); return (copy.rest["coach/look"]?.themes || []).filter((x) => !names.has(bareOf(x.name))).slice(0, MOST.looks - mine.length); };
+  const awayMissing = (here, copy, today) => Object.entries(copy.state.days).filter(([d, x]) => d >= today && isObject(x) && (x.leave || x.holiday || x.busy?.length || Number.isInteger(x.from)) && !has(here.state.days, d)).map(([d]) => d);
+  /* The days on which a habit was done there and not here. ok: whether the habit is here, or comes along. */
+  function ticksMissing(here, copy, ok) { const mine = here.rest["coach/pad"]?.ticks || {}, ids = new Map(habitsOf(copy).filter(ok).map((h) => [h.id, habitPair(here, h)?.id || h.id])); return Object.entries(copy.rest["coach/pad"]?.ticks || {}).filter(([d, list]) => (list || []).some((id) => ids.has(id) && !(mine[d] || []).includes(ids.get(id)))).map(([d]) => d); }
+
+  /* ---- Both together ---- */
+  /* Gives the notes as they would be, and what had to be left out. picked: the ids of the rows. What is here is never written to, only copies of it. */
+  function join(here, copy, picked, { today, now = Date.now() }) {
+    const map = pairs(here, copy), s = copy.state, state = { ...here.state }, rest = { ...here.rest }, left = { times: 0, links: 0, people: 0, habits: 0 }, on = (id) => picked.has(id), add = Object.fromEntries(ORDER.map((k) => [k, new Set()])), rows = compare(here, copy, { today }), want = (kind) => rows.filter((x) => x.kind === kind && !x.fill && on(x.id));
+    for (const kind of [...ORDER, "days", "snooze", "imports"]) state[kind] = { ...state[kind] }; const doc = (id, change) => { rest[`coach/${id}`] = { ...rest[`coach/${id}`], ...change }; };
+
+    /* Which records come. A task brings its subtasks, a repeating thing what is open of it, and everything the people it names. */
+    for (const kind of ["people", "goals", "projects", "series", "risks"]) want(kind).forEach((x) => add[kind].add(x.one.id)); want("meetings").forEach((x) => x.ids.forEach((id) => add.meetings.add(id))); want("items").forEach((x) => add.items.add(x.one.id)); const rows1 = (kind, f) => Object.values(s[kind]).filter((x) => live(x) && !map[kind].has(x.id) && f(x)).forEach((x) => add[kind].add(x.id));
+    if (on("done")) rows1("items", (x) => x.state === "done" && !x.parent && !x.series); if (on("past")) rows1("meetings", (x) => x.date < today && (x.notes || x.private)); for (const kind of ["evidence", "templates", "briefs"]) if (on(`w-${kind}`)) { const wasHere = gone(here); rows1(kind, (x) => !wasHere(kind, x)); } rows1("items", (x) => add.series.has(x.series) && !x.parent && isOpen(x)); rows1("items", (x) => x.parent && add.items.has(x.parent) && x.state !== "cancelled");
+    const ids = {}; for (const kind of ORDER) { ids[kind] = new Map(map[kind]); for (const id of add[kind]) { let fresh = id; while (has(here.state[kind], fresh) && !here.state[kind][fresh].gone) fresh += "c"; ids[kind].set(id, fresh); } }
+    const who = (id) => { if (!id || id === "me") return id || ""; if (!ids.people.has(id) && live(s.people[id])) { let fresh = id; while (has(here.state.people, fresh) && !here.state.people[fresh].gone) fresh += "c"; ids.people.set(id, fresh); add.people.add(id); left.people++; } return ids.people.get(id) || ""; }, link = (kind, id) => { if (!id) return ""; const got = ids[kind].get(id) || ""; if (!got && live(s[kind][id])) left.links++; return got; };
+    const stone = (x, project, there) => (x.milestone && project && ((add.projects.has(there) && s.projects[there]) || here.state.projects[project])?.milestones?.some((m) => m.id === x.milestone) ? x.milestone : "");
+    const busy = []; for (const x of Object.values(here.state.items)) if (isOpen(x)) for (const y of x.sessions || []) if (!y.done) busy.push([y.date, y.from, y.from + y.mins]); for (const x of Object.values(here.state.meetings)) if (live(x) && Number.isInteger(x.from)) busy.push([x.date, x.from, x.from + (x.mins || 30)]); for (const [d, x] of Object.entries(here.state.days)) for (const y of x?.busy || []) busy.push([d, y.from, y.to]);
+    const ahead = (x) => { const kept = (x.sessions || []).filter((y) => { if (y.done || y.date < today) return true; if (busy.some(([d, a, b]) => d === y.date && a < y.from + y.mins && b > y.from)) { left.times++; return false; } busy.push([y.date, y.from, y.from + y.mins]); return true; }); return { sessions: kept, state: x.state === "planned" && !kept.length ? "backlog" : x.state }; };
+    const FROM = { meeting: "meetings", value: "projects", template: "templates", check: "items" }, source = (x) => { const kind = FROM[x.from?.kind]; if (!kind) return {}; const id = ids[kind].get(x.from.id); return { from: id ? { ...x.from, id } : undefined }; };
+    const LINKS = {
+      people: () => ({}), templates: () => ({}), goals: (x) => ({ parent: link("goals", x.parent) }), projects: (x) => ({ goal: link("goals", x.goal), owner: who(x.owner) || "me" }), series: (x) => ({ project: link("projects", x.project), goal: link("goals", x.goal) }),
+      items: (x) => { const top = x.parent && ids.items.get(x.parent), mine = top && !add.items.has(x.parent) ? state.items[top] : null, there = x.parent ? s.items[x.parent]?.project : x.project, project = mine ? mine.project || "" : x.parent ? ids.projects.get(there) || "" : link("projects", there); return { parent: top || "", project, goal: link("goals", x.goal), milestone: stone(x, project, there), owner: who(x.owner) || "me", ...(x.to && { to: who(x.to) }), deps: (x.deps || []).map((id) => link("items", id)).filter(Boolean), series: x.series ? ids.series.get(x.series) : undefined, ...ahead(x), ...source(x) }; },
+      meetings: (x) => ({ project: link("projects", x.project), people: (x.people || []).map(who).filter(Boolean) }), risks: (x) => ({ project: link("projects", x.project), item: link("items", x.item), ...(x.owner && { owner: who(x.owner) || "me" }), ...(x.meeting && { meeting: link("meetings", x.meeting) }) }), evidence: (x) => ({ project: link("projects", x.project), goal: link("goals", x.goal), item: link("items", x.item), ...(x.person && { person: who(x.person) }) }), briefs: (x) => ({ ...(x.project && { project: link("projects", x.project) }), ...(x.meeting && { meeting: link("meetings", x.meeting) }) }),
+    };
+    const put = (kind, id) => { const x = s[kind][id], to = ids[kind].get(id), got = { ...x, ...LINKS[kind](x), id: to, rev: (here.state[kind][to]?.rev || 0) + 1 }; for (const k of Object.keys(got)) if (got[k] === undefined) delete got[k]; state[kind][to] = got; const print = s.imports[`${kind}/${id}`]; if (print && to === id) state.imports[`${kind}/${id}`] = print; if (kind === "items" && s.snooze[id] > today && !state.snooze[to]) state.snooze[to] = s.snooze[id]; };
+    /* What is filled in, first: a new subtask takes the project that its task has by then */
+    for (const x of rows.filter((y) => y.group === "less" && y.kind !== "habit" && on(y.id))) { const to = x.now.id, got = {}; for (const k of x.fill) { if (k === "project") { const p = link("projects", x.one.project); if (p) got.project = p; } else got[k] = x.one[k]; if (k === "due" && x.one.dueKind) got.dueKind = x.one.dueKind; } state[x.kind][to] = { ...state[x.kind][to], ...got, rev: (state[x.kind][to].rev || 0) + 1, upd: now }; }
+    for (const kind of ORDER.slice(1)) for (const id of add[kind]) put(kind, id); // people last, because any of these may bring one
+    /* Two things of one name became one here, and now something waits for itself: the waiting that does it is left out */
+    const circle = () => Lead.faults(state).some((x) => x.code === "circle"); if (circle()) { const waits = [...add.items].map((id) => ids.items.get(id)).filter((id) => state.items[id].deps?.length).map((id) => [id, state.items[id].deps]), set = (id, deps) => { state.items[id] = { ...state.items[id], deps }; }; for (const [id] of waits) set(id, []); for (const [id, deps] of waits) for (const one of deps) { const was = state.items[id].deps; set(id, [...was, one]); if (circle()) { set(id, was); left.links++; } } }
+    for (const id of add.people) put("people", id);
+    if (on("hours")) state.settings = { ...state.settings, from: s.settings.from, to: s.settings.to, days: [...s.settings.days] }; if (on("away")) for (const d of awayMissing(here, copy, today)) state.days[d] = s.days[d];
+
+    /* Habits, and what belongs to them */
+    const fills = new Map(rows.filter((x) => x.kind === "habit" && x.fill && on(x.id)).map((x) => [x.id, x])), news = want("habit"); let habits = habitsOf(here).map((h) => { let out = h; for (const x of fills.values()) if (x.now.id === h.id) { out = { ...out }; for (const k of x.fill) out[k] = k === "days" && !x.one.days ? [0, 1, 2, 3, 4, 5, 6] : x.one[k]; if (x.fill.includes("at") && x.one.part) out.part = x.one.part; } return out; }); const habitIds = new Map(habitsOf(copy).map((h) => [h.id, habitPair(here, h)?.id]).filter(([, id]) => id));
+    for (const { one } of news) { if (habits.length >= MOST.habits) { left.habits++; continue; } let id = one.id; while (habits.some((h) => h.id === id)) id += "c"; habitIds.set(one.id, id); habits = [...habits, { ...one, id }]; } if (news.length || fills.size) { doc("pad", { habits }); if (!rest["coach/pad"].frame) doc("pad", { frame: copy.rest["coach/pad"]?.frame || { up: "06:30", bed: "22:30" } }); }
+    const life = copy.rest["coach/life"]?.habit || {}, focus = () => Object.entries(rest["coach/life"]?.habit || {}).filter(([area, id]) => id && rest["coach/life"]?.on?.[area] !== false).length; for (const [area, id] of Object.entries(life)) if (news.some((x) => x.one.id === id) && habitIds.has(id) && !rest["coach/life"]?.habit?.[area] && rest["coach/life"]?.on?.[area] !== false && focus() < MOST.focus) doc("life", { habit: { ...rest["coach/life"]?.habit, [area]: habitIds.get(id) } });
+    if (on("ticks")) { const ticks = { ...rest["coach/pad"]?.ticks }; for (const d of ticksMissing(here, copy, (h) => habitIds.has(h.id))) ticks[d] = [...new Set([...(ticks[d] || []), ...copy.rest["coach/pad"].ticks[d].map((id) => habitIds.get(id)).filter(Boolean)])].slice(0, 40); doc("pad", { ticks }); }
+    const areas = copy.rest["coach/areas"]?.of || {}, of = {}; for (const id of add.items) if (areas[id]) of[ids.items.get(id)] = areas[id]; if (Object.keys(of).length) doc("areas", { of: { ...of, ...rest["coach/areas"]?.of } });
+
+    /* Everything else */
+    const over = (id, docName, key) => { if (!on(id)) return; const out = { ...rest[`coach/${docName}`]?.[key] }; for (const [k, x] of Object.entries(copy.rest[`coach/${docName}`]?.[key] || {})) if (!blank(x) && blank(out[k])) out[k] = x; doc(docName, { [key]: out }); }; over("lines", "pad", "notes"); over("mood", "life", "mood"); over("weeks", "weeks", "w");
+    if (on("skills")) doc("skills", Object.fromEntries(skillsMissing(here, copy))); if (on("about")) doc("about", Object.fromEntries(aboutMissing(here, copy).map((k) => [k, copy.rest["coach/about"][k]]))); if (on("resume") && copy.rest["coach/resume"]) rest["coach/resume"] = copy.rest["coach/resume"]; if (on("looks")) doc("look", { themes: [...(rest["coach/look"]?.themes || []), ...looksMissing(here, copy)] });
+    const skills = rest["coach/skills"] || {}; for (const kind of PLAIN) if (on(kind)) for (const { path } of plainMissing(here, copy, kind)) { const x = copy.rest[path]; if (kind === "paths" && !has(skills, path.slice(6))) { left.links++; continue; } rest[path] = kind === "evidence" ? { ...x, ...(x.skill && !has(skills, x.skill) && { skill: "" }), ...(x.event && !has(here.rest, `evidence/${x.event}`) && !has(copy.rest, `evidence/${x.event}`) && { event: "" }) } : x; const log = `logs/${path.slice(6)}`; if (kind === "decks" && copy.rest[log] && !has(rest, log)) rest[log] = copy.rest[log]; }
+    return { state, rest, left };
+  }
+  /* Taking it back, also after something else was changed: only what came in goes, and what somebody did since then stays. */
+  function back(before, after, now, { fits = () => true } = {}) {
+    const units = (x) => Object.fromEntries(Object.entries({ ...x.rest, ...Sync.unitsOf(x.state, x.log) }).map(([k, v]) => [k, [0, v]])), { units: out } = Sync.merge(units(after), units(now), units(before), { fits }), all = Object.entries(out).map(([k, [, v]]) => [k, v]), { state } = Sync.stateOf(Object.fromEntries(all.filter(([k]) => k.startsWith("w:"))), now.state, now.log); return { state, log: now.log, rest: Object.fromEntries(all.filter(([k]) => !k.startsWith("w:"))) };
+  }
+  return { compare, join, back };
+})();
+if (typeof module === "object") module.exports = Move;
+;
+/* move.js */
+"use strict";
+/* Bringing a copy in beside the notes that are here (move-core.js decides what is missing): one list to tick, and only what is ticked comes in. Replacing everything, which used to be the only way, stands below it.
+   The notes are read once more when the button is tapped, written all at once and read back (backup.js). One tap takes it back, also after something else was changed. */
+const MOVE_GROUPS = [["habits", w("Habits")], ["meetings", w("Meetings")], ["tasks", w("Tasks")], ["series", w("What repeats")], ["projects", w("Projects")], ["people", w("People")], ["goals", w("Goals")], ["risks", w("Decisions and risks")], ["less", w("Here already, but the copy has more")], ["rest", w("Everything else")], ["differ", w("Different in the copy. Tick to take it")]];
+const MOVE_MANY = { decks: w("Presentations"), chats: w("Chats"), steps: w("Steps"), wins: w("Wins"), moments: w("Big moments"), jobs: w("Jobs"), sessions: w("Training sessions"), paths: w("Learning paths"), evidence: w("Evidence of your skills"), milestones: w("Milestones"), handovers: w("Handovers"), advice: w("Advice"), days: w("Notes of single days"), done: w("Finished tasks"), past: w("Past meetings with notes"), "w-evidence": w("Results"), "w-templates": w("Templates"), "w-briefs": w("Briefs"), away: w("Days off and busy times"), skills: w("Skills"), lines: w("Lines written for a day"), ticks: w("Days on which habits were done"), mood: w("How your days were"), weeks: w("Weekly checks"), about: w("About you"), resume: w("Your resume"), looks: w("Looks for slides") };
+const MOVE_WORK = new Set(["decks", "done", "past", "w-evidence", "w-templates", "w-briefs", "away", "looks"]), MOVE_MORE = { ...TOLD_NAMES, at: w("Time"), list: w("Checklist"), effort: w("Length"), mins: w("Length"), small: w("On hard days") };
+const move1 = { found: null, copy: null, rows: [], off: new Set(), on: new Set() };
+
+/* Notes as the comparing part wants them: the workspace opened, the rest as it is. */
+function moveSplit(notes) { const head = notes["work/head"], own1 = head ? leadUnpack(head, Object.fromEntries(Object.entries(head.parts).map(([name, id]) => [name, notes[`workparts/${id}`].text]))) : { state: Lead.fresh(), log: [] }; return { ...own1, rest: Object.fromEntries(Object.entries(notes).filter(([path]) => !/^work(parts)?\//.test(path))) }; }
+/* And back. Parts that stay the same keep their names, and the state before stays as the one to fall back on. */
+function moveJoin({ state, log, rest }, old) {
+  const head = old["work/head"]; if (!head && !Lead.KINDS.some((k) => Object.keys(state[k]).length)) return rest; const next = { ...state, rev: (head?.rev || 0) + 1 }, parts = {}, out = { ...rest };
+  for (const id of Object.values(head?.parts || {})) out[`workparts/${id}`] = old[`workparts/${id}`]; for (const [name, text] of Object.entries(leadStore().pack(next, log))) { const was = head?.parts[name]; if (was && leadPartFits(name, was, text)) { parts[name] = was; continue; } const id = leadStore().nameOf(name, text); parts[name] = id; out[`workparts/${id}`] = { at: Date.now(), name, text }; }
+  out["work/head"] = { at: Date.now(), v: Lead.VERSION, rev: next.rev, key: `join:${Date.now()}:${next.rev}`, parts, ...(head && { prev: head.parts }) }; return out;
+}
+const moveTitle = (x) => x?.title || x?.name || x?.what || x?.text || "";
+/* Personal things don't show in the hours of work (private.js). */
+function moveOwn(x) { const { kind, one } = x, pick = kind === "items" && own(move1.copy.rest["coach/areas"]?.of || {}, one.id); return kind === "habit" ? !one.work : kind === "hours" || kind === "people" ? false : one ? Boolean(one.life) || (pick ? pick !== "none" : privSign(moveTitle(one))) : !MOVE_WORK.has(kind); }
+
+/* ---- The words of a row ---- */
+const moveDays = (days) => { const list = days?.length ? days : ocDays("day"); return list.length === 7 ? t("every day") : Lead.same([...list].sort()) === Lead.same([...ocWorkDays()].sort()) ? t("working days") : [1, 2, 3, 4, 5, 6, 0].filter((n) => list.includes(n)).map((n) => nice(Lead.plus("2026-02-01", n), { weekday: "short" })).join(", "); };
+const moveTime = (h) => (h.at ? hourSpan(Lead.clockMin(h.at), h.mins || 5) : h.mins ? leadLong(h.mins) : ""), moveHabit = (h) => [moveTime(h), moveDays(h.days), h.after && t("after {what}", { what: h.after })].filter(Boolean).join(", "), moveHours = (x) => `${hourText(x.from)}–${hourText(x.to)}, ${moveDays(x.days)}`;
+function moveWords(x) {
+  const s = move1.copy.state, { one } = x, project = one && s.projects[one.project], who = one?.owner && one.owner !== "me" && s.people[one.owner]; if (x.kind === "hours") return [t("Working hours"), t("Here {a}. In the copy {b}.", { a: moveHours(x.now), b: moveHours(one) })];
+  if (x.group === "differ") return [one.name, t("Here {a}. In the copy {b}.", { a: moveHabit(x.now), b: moveHabit(one) })]; if (x.group === "less") return [moveTitle(x.now), t("Adds: {list}", { list: x.kind === "habit" ? [x.fill.includes("at") ? moveTime(one) : x.fill.includes("mins") && leadLong(one.mins), x.fill.includes("small") && `${t("On hard days")}: ${one.small}`].filter(Boolean).join(", ") : [...new Set(x.fill.map((k) => (k === "due" ? t("due {day}", { day: leadDay(one.due) }) : k === "effort" ? leadLong(one.effort) : k === "project" ? moveTitle(project) : k === "milestones" ? t("Milestones") : k === "private" ? t("Notes") : t(MOVE_MORE[k] || "Notes"))))].join(", ") })];
+  if (x.group === "rest") { const names = x.kind === "about" ? [] : x.names.slice(0, 3).map((y) => planTitle(y, 40)); return [`${t(MOVE_MANY[x.kind])} (${x.n})`, names.length ? names.join(", ") + (x.n > names.length ? ` ${t("and {n} more", { n: x.n - names.length })}` : "") : ""]; }
+  const time = (y) => (Number.isInteger(y.from) ? hourSpan(y.from, y.mins || 30) : ""), next = (one.sessions || []).filter((y) => !y.done && y.date >= leadToday())[0]; return [moveTitle(one), ({
+    habit: () => [moveHabit(one)], meetings: () => [leadDay(one.date), time(one), x.n > 1 && t("repeats, {n} dates", { n: x.n })], items: () => [x.top && t("subtask of {title}", { title: planTitle(x.top, 40) }), project && project.name, who && who.name, next ? `${leadDay(next.date)} ${time(next)}` : "", one.due && t("due {day}", { day: leadDay(one.due) }), one.effort && leadLong(one.effort), x.n && (x.n === 1 ? t("with 1 subtask") : t("with {n} subtasks", { n: x.n }))],
+    series: () => [t(Lead.CADENCE[one.every] || one.every), time(one)], projects: () => [t(PROJECT_STATE[one.state] || PROJECT_STATE.active), one.end && t("due {day}", { day: leadDay(one.end) }), one.milestones?.length && `${t("Milestones")}: ${one.milestones.length}`], people: () => [one.role], goals: () => [one.to && t("due {day}", { day: leadDay(one.to) })], risks: () => [{ decision: t("Decision"), issue: t("Issue"), risk: t("Risk") }[one.type || "risk"], one.due && t("due {day}", { day: leadDay(one.due) })],
+  })[x.kind]().filter(Boolean).join(", ")];
+}
+const moveWhy = (x) => (!x.why ? "" : x.why === "deleted" ? t("You deleted it here.") : x.why === "done" ? t("One with this name is finished here.") : x.why === "twice" ? t("It is in the copy twice.") : { habit: t("A habit has this name here."), meeting: t("A meeting has this name here."), task: t("A task has this name here."), series: t("Something that repeats has this name here.") }[x.also]);
+
+/* ---- The sheet ---- */
+/* What is ticked is remembered by what differs from the first suggestion, so that it stays when the list is made again. */
+const moveOn = (x) => (x.on ? !move1.off.has(x.id) : move1.on.has(x.id)), moveSet = (x, yes) => { const list = x.on ? move1.off : move1.on; if (yes === x.on) list.delete(x.id); else list.add(x.id); };
+async function copyOpen(found) {
+  let here; try { const notes = await allNotes(); here = workWrong(notes) || !Object.keys(notes).some((k) => !/^coach\/(views|private)$/.test(k)) ? null : moveSplit(notes); } catch { return toast(t("Not all your notes could be read. Check your connection and try again.")); }
+  Object.assign(move1, { found, copy: moveSplit(found.notes), on: new Set(), off: new Set() }); if (!here || lead.demo) return copyOver(); move1.rows = Move.compare(here, move1.copy, { today: leadToday() }); moveSheet();
+}
+function moveSheet() {
+  const hidden = privHidden(), rows = move1.rows.filter((x) => !hidden || !moveOwn(x)), later = move1.rows.length - rows.length, { made } = move1.found; leadOpen(made ? t("Your copy of {day}", { day: nice(made) }) : t("Your copy"), (body) => {
+    const go = leadButton("", () => moveGo(go, rows), "main"), count = () => { const n = rows.filter(moveOn).length; go.textContent = n ? t("Add {n}", { n }) : t("Nothing is ticked"); go.disabled = !n; }, foot = el("div", "row lead-foot move-foot"), news = rows.filter((x) => x.group !== "differ"); go.id = "move-go"; count();
+    body.append(el("p", "", !rows.length ? t("Everything in this copy is here already.") : !news.length ? t("Nothing is missing here. Only this is different.") : t("This is in the copy and not here. Only what is ticked comes in, and nothing here is deleted."))); if (later) body.append(el("p", "soft", later === 1 ? t("One personal thing waits until {time}.", { time: privOver() }) : t("{n} personal things wait until {time}.", { n: later, time: privOver() })));
+    for (const [group, name] of MOVE_GROUPS) { const list = rows.filter((x) => x.group === group); if (!list.length) continue; const sec = body.appendChild(el("section", "move-part")), top = sec.appendChild(el("div", "move-top")), ul = el("ul", "share-rows"), boxes = [], all = leadButton("", () => { const yes = !list.every(moveOn); list.forEach((x, i) => { moveSet(x, yes); boxes[i].checked = yes; }); say(); count(); }, "link"), say = () => { all.textContent = list.every(moveOn) ? t("None") : t("All"); all.setAttribute("aria-label", `${all.textContent}: ${t(name)}`); }; sec.dataset.group = group; top.append(el("h3", "", t(name)), ...(list.length > 2 && group !== "differ" ? [all] : [])); say();
+      for (const x of list) { const li = ul.appendChild(el("li")), label = li.appendChild(el("label")), box = label.appendChild(el("input")), text = label.appendChild(el("span")), [title, line] = moveWords(x), why1 = moveWhy(x); box.type = "checkbox"; box.checked = moveOn(x); box.dataset.move = x.id; box.onchange = (event) => { event.stopPropagation(); moveSet(x, box.checked); say(); count(); }; boxes.push(box); text.append(el("b", "", title)); if (line) text.append(el("small", "", line)); if (why1) text.append(el("small", "is-late", why1)); } sec.append(ul); }
+    const wrong = el("p", "lead-wrong"); wrong.id = "move-wrong"; wrong.hidden = true; wrong.setAttribute("role", "alert"); foot.append(rows.length ? go : leadButton(t("Close"), () => leadClose(true), "main")); if (rows.length) body.append(el("p", "soft", [t("Your settings stay as they are here."), move1.found.photos && !shelf && t("Pictures on slides aren't in a copy."), syncLink() && t("Your other devices get the same.")].filter(Boolean).join(" "))); foot.prepend(wrong); body.append(leadButton(t("Replace everything here instead"), () => copyOver(moveSheet), "link move-all"), foot);
+  });
+}
+/* The old way: the copy in the place of everything that is here. */
+function copyOver(back = null) {
+  const { found } = move1; leadOpen(t("Replace my notes"), (body) => { const text = el("p", "", [t("This copy{made} has {what}. It replaces all the notes here now.", { made: found.made ? ` (${nice(found.made)})` : "", what: countNotes(found.notes) }), copyLeft(found), syncLink() && t("Your other devices get the same.")].filter(Boolean).join(" ")), row = el("div", "row lead-foot"), yes = leadButton(t("Replace my notes"), async () => { leadClose(true); $("restore-text").value = ""; await swap(found.notes, copyBack(found)); }, "main"), no = leadButton(back ? t("Back") : t("Cancel"), () => (back ? back() : leadClose(true)), "link"); text.id = "copy-text"; yes.id = "copy-yes"; row.append(yes, no); body.append(text, row); });
+}
+
+/* ---- Doing it ---- */
+/* make gets the newest notes and gives the next ones. Nothing is written unless they are sound, and if writing fails the notes before are put back. */
+async function moveWrite(make) {
+  await syncHold(true); try {
+    const before = await allNotes(), bad = workWrong(before); if (bad) return { state: bad }; const was = moveSplit(before), next = make(was); if (!next) return { state: "none" }; const faults = (s) => new Set(Lead.faults(s).map((x) => `${x.kind}/${x.id}/${x.code}`)), old = faults(was.state); if ([...faults(next.state)].some((x) => !old.has(x))) return { state: "wrong", why: [...faults(next.state)].find((x) => !old.has(x)) };
+    const notes = moveJoin({ state: next.state, log: was.log, rest: next.rest }, before), odd = Object.entries(notes).find(([path, body]) => steady(before[path]) !== steady(body) && !isNote(path, body)); if (odd || workWrong(notes)) return { state: "wrong", why: odd?.[0] || "work" };
+    const { state } = await replaceNotes(notes); return { state, before, was, after: { state: next.state, log: was.log, rest: next.rest }, left: next.left };
+  } catch (e) { if (!e?.code) console.error(e); return { state: e?.code === "full" ? "full" : "undone" }; } finally { await syncHold(false); }
+}
+async function moveGo(button, shown) {
+  if (button.disabled) return; button.disabled = true; const wrong = $("move-wrong"), ids = new Set(shown.filter(moveOn).map((x) => x.id)), today = leadToday(); wrong.hidden = true; let n = 0;
+  const got = await moveWrite((here) => { const rows = Move.compare(here, move1.copy, { today }), picked = new Set(rows.filter((x) => ids.has(x.id)).map((x) => x.id)); n = picked.size; if (!n) return null; const next = Move.join(here, move1.copy, picked, { today }); n -= next.left.habits; return next; });
+  if (got.state === "none") { leadClose(true); return toast(t("Everything in this copy is here already.")); } if (got.state !== "done") { button.disabled = false; if (got.why) console.error(got.why); if (got.state === "broken") return moveRescue(got.before); wrong.textContent = got.state === "newer" ? t("The notes here were saved by a newer version of the app. Open the newest version first. Nothing was changed.") : got.state === "full" ? t("There is no room for that much. Tick less. Nothing was changed.") : t("That didn't work, and nothing was changed. Try again, or tick less."); wrong.hidden = false; return; }
+  const { left } = got, said = [n === 1 ? t("1 added.") : t("{n} added.", { n }), left.times && (left.times === 1 ? t("One task came without its time, because something stands there.") : t("{n} tasks came without their time, because something stands there.", { n: left.times })), left.people && t("The people they name came along."), left.habits && t("{n} habits didn't fit.", { n: left.habits })].filter(Boolean).join(" ");
+  $("restore-text").value = ""; leadClose(true); toast(said, async () => { const back = await moveWrite((now) => ({ ...Move.back(got.was, got.after, now, { fits: (path, body) => path.startsWith("w:") || isNote(path, body) }), left: {} })); if (back.state === "broken") return moveRescue(back.before); toast(back.state === "done" ? t("Taken back.") : t("That didn't work, and nothing was changed.")); }, 20000);
+}
+/* Not even the old notes could be put back: they are handed over as text, as after bringing back a copy. */
+function moveRescue(before) { leadOpen(t("Your notes from before"), (body) => { const text = el("textarea"); text.rows = 8; text.readOnly = true; text.value = wrap(sound(before).notes); text.setAttribute("aria-label", t("Copy of your notes")); body.append(el("p", "lead-wrong", t("Something went wrong and not every note could be put back. All your notes from before are in the box below. Copy that text somewhere safe, reload the page, then bring it back.")), text); }); }
+;
 /* phone.js */
 "use strict";
 /* The app on its own web address, without Claude: put on the Home Screen of a phone it opens like any other app, also without a connection (tools/phone.js makes the files).
@@ -22991,7 +23445,7 @@ if (ALONE) { $("voice-link").hidden = true; $("voice-help").firstElementChild.te
 /* ChatGPT answering directly, without copying. It works only where My day runs on the person's own computer, opened by the small program connect/my-day.py: OpenAI lets a ChatGPT plan be used by apps that
    run locally, not by a page on the web. The program keeps the sign-in and talks to OpenAI; this page only gives it a question and gets words back, and never sees a key.
    Everywhere else, and when the program is closed, the way by copying stays (anyai.js, assist.js). Nothing that comes back changes a note before the person says yes. */
-const dr1 = { state: null, models: null, talk: [], back: false }, DR_USAGE = "https://chatgpt.com/settings/usage", DR_SEEN = "my-day:direct-seen", DR_MODEL = "my-day:direct-model", DR_PROGRAM = 2; /* the newest small program; the same number stands in connect/my-day.py */
+const dr1 = { state: null, models: null, back: false }, DR_USAGE = "https://chatgpt.com/settings/usage", DR_SEEN = "my-day:direct-seen", DR_MODEL = "my-day:direct-model", DR_PROGRAM = 2; /* the newest small program; the same number stands in connect/my-day.py */
 const drHere = () => OWN_APP && location.protocol === "http:" && location.hostname === "127.0.0.1", drOn = () => Boolean(dr1.state?.allowed) && aiPick() === "chatgpt", aiCopies = () => aiHand() && !drOn();
 const drKept = (key, value) => { try { if (value === undefined) return localStorage.getItem(key) || ""; value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch { /* then it is asked again */ } return ""; };
 
@@ -23048,19 +23502,8 @@ function drHow() {
 }
 
 /* ---- One of the ready questions ---- */
-const drPlain = (text) => sharePlain(LeadShare.names(leadState()).show(text.replace(/```[\s\S]*$/, "")));
-function drRun(title, talk) {
-  const stop = new AbortController(), began = Date.now(), text = el("p", "share-talk"), note = el("p", "soft"), row = el("div", "row"), again = leadButton(t("Ask once more"), () => drRun(title, talk), "main"), halt = leadButton(t("Stop"), () => { stop.abort(); drBackTo(); }), clock = setInterval(() => { note.textContent = t("{name} is answering, {n} seconds", { name: shareName(), n: Math.round((Date.now() - began) / 1000) }); }, 1000); text.id = "dr-text"; note.id = "dr-note"; note.setAttribute("role", "status"); text.hidden = true; again.hidden = true; note.textContent = t("{name} is reading your question", { name: shareName() }); row.append(again, halt); leadOpen(title, (body) => body.append(text, note, row)); const sheet = lead.sheet; sheet.end = () => { clearInterval(clock); stop.abort(); };
-  return drStream(talk, { signal: stop.signal, onText: (x) => { const now = drPlain(x.text); if (now) { text.hidden = false; text.textContent = now; } } }).then((got) => { if (lead.sheet !== sheet) return; clearInterval(clock); sheet.end = null; dr1.talk = [...talk, { role: "assistant", content: got.text }]; if (!shareRows(got.text)) drSaid(title, got.text); }, (error) => { clearInterval(clock); if (lead.sheet !== sheet || error?.code === "cancelled") return; sheet.end = null; note.className = "lead-wrong"; note.setAttribute("role", "alert"); note.textContent = why(error); again.hidden = false; halt.textContent = t("Back"); if (error?.reason === "usage_limit") row.append(drUsage()); });
-}
-const drBackTo = () => (share1.kept = true, share1.ask ? shareAsk(share1.ask, share1.id, share1.words) : shareOpen());
-/* An answer without a list of changes. */
-function drSaid(title, answer) { leadOpen(title, (body) => { const row = el("div", "row"); row.append(leadButton(t("Done"), () => leadClose(true), "main"), leadButton(t("Make tasks of it"), () => { leadClose(true); openDump(drPlain(answer).slice(0, 8000), false); }), leadButton(t("Back"), drBackTo, "link")); body.append(el("p", "share-talk", drPlain(answer)), drMore(title), row); }); }
-/* Asking on: the whole talk goes along, since nothing of it is kept over there. */
-function drMore(title) {
-  const box = el("div", "dr-more"), text = el("textarea"), go = leadButton(t("Ask on"), () => { const say = text.value.trim(); if (!say) return text.focus(); const hide = shareSet().names ? (x) => x : LeadShare.names(leadState()).hide; drRun(title, [...dr1.talk, { role: "user", content: `${hide(say)}\n\n(If your suggestions change, give the whole block of changes again, in the same form.)` }]); }); text.id = "dr-words"; text.rows = 2; text.maxLength = 2000; text.placeholder = t("Ask further, or say what should be different"); text.setAttribute("aria-label", text.placeholder); text.oninput = (event) => event.stopPropagation(); go.id = "dr-go"; box.append(text, go); return box;
-}
-const drTitle = () => (share1.ask ? t(LeadShare.ASKS.find((x) => x.id === share1.ask).name) : t("Ask {name}", { name: shareName() })), drTalks = (answer) => drOn() && dr1.talk.at(-1)?.content === answer;
+/* The answer itself stands in ask.js. */
+const drBackTo = () => (share1.kept = true, share1.ask ? shareAsk(share1.ask, share1.id, share1.words, share1.live) : shareOpen()), drTitle = () => (share1.ask ? t(LeadShare.ASKS.find((x) => x.id === share1.ask).name) : t("Ask {name}", { name: shareName() }));
 
 /* ---- When the app opens ---- */
 if (drHere()) {
@@ -23159,6 +23602,7 @@ function wishDeck(about) { if (maker.step !== "ask") { closeBox(); show("slides"
 /* ---- The card above the line ---- */
 /* What a place of box.js would do with the words, said the same way. */
 function wishPlace(to, text) {
+  if (to === "ask") return qaPlace(text);
   if (to === "task") {
     const lines = text.trim().split(/\n/).filter((x) => x.trim()).length; if (lines > 1) return { title: t("{n} lines", { n: lines }), detail: t("You see each line before it is saved."), yes: t("Look at the lines") }; if (text.length > 300) return { title: "", detail: t("This is long. Claude can turn it into tasks, and you approve them."), yes: t("Go on") };
     const q = quickNow(text), row = q?.kind === "task" || !q ? LeadText.one(q ? q.plain : boxTask(text), leadState(), leadCtx()) : null, ask = row?.asks[0]; if (!q) return { title: row.item.title, detail: ask ? t(ask.say, ask.fill || {}) : t("Without a day. It waits in the backlog."), yes: t("Look at it first") };
@@ -23170,10 +23614,11 @@ function wishPlace(to, text) {
 /* Three things somebody could write here. A tap puts the words into the line. */
 function wishHints() { const main = workReady() ? wishTasks().filter((x) => x.title.length < 40 && !BOX_DAY.test(x.title.toLowerCase())).sort((a, b) => (a.due || "9").localeCompare(b.due || "9"))[0] : null, day = nextWorkday(nextWorkday(leadToday())), name = nice(day, { weekday: "long" }); return (tab === "slides" ? [t("Slides about our new process"), t("Call the bank tomorrow")] : tab === "growth" ? [t("Practise a hard conversation"), t("Review my week")] : [t("Breakfast at 8 every day"), t("Call the bank tomorrow at 10"), main && t("{title} on {day} morning", { title: main.title, day: name })]).filter(Boolean); }
 function drawWish() {
-  const text = $("box-text").value, some = Boolean(text.trim()), wish = some && !box1.slot ? wishRead(text) : null, to = some && !wish ? boxTo(text) : "", card = wish || (to && loaded && workReady() ? wishPlace(to, text) : null); box1.wish = wish; $("box-card").hidden = !some || (!card && !box1.ask); $("box-card").classList.toggle("is-ask", some && !card); if (wish) $("box-goes").textContent = wish.label;
+  const text = $("box-text").value, some = Boolean(text.trim()), wish = some && !box1.slot && box1.picked.to !== "ask" ? wishRead(text) : null, to = some && !wish ? boxTo(text) : "", card = wish || (to && loaded && workReady() ? wishPlace(to, text) : null); box1.wish = wish; $("box-card").hidden = !some || (!card && !box1.ask); $("box-card").classList.toggle("is-ask", some && !card); if (wish) $("box-goes").textContent = wish.label;
   $("box-what").textContent = card?.title || ""; $("box-what").hidden = !card?.title; $("box-when").textContent = card?.detail || ""; $("box-when").hidden = !card?.detail; $("box-yes").hidden = !card?.yes; $("box-yes").textContent = card?.yes || ""; const q = card?.quick || null; drawQuick(q); if (q) { const goes = q.kind === "meet" ? (q.each ? t("A meeting that comes back") : t("A meeting")) : q.kind === "habit" ? t("A habit") : q.kind === "series" ? t("A task that comes back") : q.from !== undefined ? t("Goes into your day") : t(BOX_GOES.task); if ($("box-goes").textContent !== goes) $("box-goes").textContent = goes; } $("box-own").hidden = !(q ? ryFrame() || q.life || q.each : ryFrame() && box1.slot?.life && !some); $("box-life").checked = q ? q.life : box1.picked.life ?? Boolean(box1.slot?.life);
   $("box-picks").replaceChildren(...(wish?.picks || []).map(([title, run]) => leadButton(title, (b) => wishRun(run, b)))); $("box-alts").replaceChildren(...(wish?.alts || []).map(([title, run]) => leadButton(title, (b) => wishRun(run, b), "link")));
-  $("box-to").hidden = Boolean(wish); const words = text.trim().split(/\s+/).length, plain = q && (q.from !== undefined || q.each), ai = some && !wish && !plain && !boxRoute(text) && words > 5 && Boolean(sample); $("box-ai").hidden = !ai; if (plain) $("box-to").querySelector('[data-to="coach"]').hidden = true; $("box-hints").hidden = some || Boolean(box1.slot); if (!$("box-hints").hidden) leadKeep($("box-hints"), () => wishHints().map((x) => leadButton(x, () => { $("box-text").value = x; box1.ask = false; fit($("box-text")); drawBox(); $("box-text").focus(); }, "link")));
+  qaRow(card?.ask || "");
+  $("box-to").hidden = Boolean(wish); const words = text.trim().split(/\s+/).length, plain = q && (q.from !== undefined || q.each), ai = some && !wish && !plain && to !== "ask" && !boxRoute(text) && words > 5 && Boolean(sample); $("box-ai").hidden = !ai; if (plain) $("box-to").querySelector('[data-to="coach"]').hidden = true; $("box-hints").hidden = some || Boolean(box1.slot); $("box-asks").hidden = $("box-hints").hidden || !qaHere(); if (!$("box-asks").hidden) $("box-asks").replaceChildren(...qaHints()); if (!$("box-hints").hidden) leadKeep($("box-hints"), () => wishHints().map((x) => leadButton(x, () => { $("box-text").value = x; box1.ask = false; fit($("box-text")); drawBox(); $("box-text").focus(); }, "link")));
 }
 /* After a yes. The words leave the line only when something has taken them. */
 async function wishRun(run, node) { if (!run || box1.wait) return; const said = $("box-text").value, got = await run(node); if (got === null || got === undefined || got === false) return; if ($("box-text").value === said) boxEmpty(); closeBox(); }

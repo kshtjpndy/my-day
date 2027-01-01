@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My day">
 <meta name="theme-color" content="#f7f9fa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e151b" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="all.css?v=c327f11278ce">
+<link rel="stylesheet" href="all.css?v=aca7d382a54e">
 </head>
 <body class="is-early">
 <svg hidden aria-hidden="true"><defs>
@@ -77,7 +77,7 @@
     </form>
     <div id="first-read" class="sky" hidden><div class="sun"></div><div class="ask-box"><h1>What I see</h1><p>This is my first view, from what you told me. Correct me any time.</p><div id="read-body" class="card"></div>
       <div class="row"><button id="read-done" class="main">Show me my day</button><button id="read-aloud">Read it to me</button></div></div></div>
-    <section id="parts" aria-labelledby="pt-day" hidden><div id="pt-top"><h1 id="pt-day"></h1><span id="pg-turn" hidden></span><button type="button" id="pt-all" class="link">Show all</button><button type="button" id="pt-now" class="link" hidden>Today</button><button type="button" id="pt-week" class="link" hidden>Week</button><details id="pt-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="pt-ask" hidden></button><button type="button" id="pt-open" hidden>Show all</button><button type="button" id="pt-plan" hidden>Plan my week</button><button type="button" id="pt-look" hidden>Look at my week</button><button type="button" id="pt-habits" hidden>My habits this week</button><button type="button" id="pt-hours">See the hours</button><button type="button" id="pt-pick">Add from backlog</button><button type="button" id="pt-list" hidden>Backlog</button><button type="button" id="pt-meet">Add meetings</button><button type="button" id="pt-go" hidden></button><button type="button" id="pt-share">Ask ChatGPT</button><button type="button" id="pt-close" hidden>Close the day</button><button type="button" id="pt-whole">Habits and times of my day</button><button type="button" id="pt-times">Other hours today</button><button type="button" id="pt-ways">What this page shows</button><button type="button" id="pt-set" hidden>Settings</button></div></details></div><div id="pg-strip" role="group" aria-label="Choose a day" hidden></div><div id="dc-bar" hidden></div><div id="pt-parts"></div></section>
+    <section id="parts" aria-labelledby="pt-day" hidden><div id="pt-top"><h1 id="pt-day"></h1><span id="pg-turn" hidden></span><button type="button" id="pt-all" class="link">Show all</button><button type="button" id="pt-now" class="link" hidden>Today</button><button type="button" id="pt-week" class="link" hidden>Week</button><details id="pt-more" class="pop"><summary>More</summary><div class="pop-list"><button type="button" id="pt-ask" hidden></button><button type="button" id="pt-open" hidden>Show all</button><button type="button" id="pt-plan" hidden>Plan my week</button><button type="button" id="pt-look" hidden>Look at my week</button><button type="button" id="pt-habits" hidden>My habits this week</button><button type="button" id="pt-hours">See the hours</button><button type="button" id="pt-pick">Add from backlog</button><button type="button" id="pt-list" hidden>Backlog</button><button type="button" id="pt-meet">Add meetings</button><button type="button" id="pt-go" hidden></button><button type="button" id="pt-close" hidden>Close the day</button><button type="button" id="pt-whole">Habits and times of my day</button><button type="button" id="pt-times">Other hours today</button><button type="button" id="pt-ways">What this page shows</button><button type="button" id="pt-set" hidden>Settings</button></div></details></div><div id="pg-strip" role="group" aria-label="Choose a day" hidden></div><div id="dc-bar" hidden></div><div id="pt-parts"></div></section>
     <section id="desk-day" aria-labelledby="desk-date" hidden><div id="desk-head"><h2 id="desk-date"></h2><span id="desk-turn"></span><span id="desk-sum"></span></div></section>
     <header id="hero" hidden>
       <div id="date-row"><p id="date"></p><span id="date-sum"></span><button type="button" id="day-back" class="link" hidden>Back to today</button></div>
@@ -262,7 +262,7 @@
         <details><summary>What works here</summary><ul id="health"></ul><p class="soft">Version <span id="build"></span></p></details></details>
     </div></div>
   </div></div>
-  <div id="bar"><button type="button" id="nav-add" aria-haspopup="dialog">Add a task or book a time</button><button type="button" id="bar-mic" class="round quiet" aria-label="Say it" title="Say it"><svg><use href="#i-mic"/></svg></button></div>
+  <div id="bar"><button type="button" id="nav-add" aria-haspopup="dialog">Add something, or ask anything</button><button type="button" id="bar-mic" class="round quiet" aria-label="Say it" title="Say it"><svg><use href="#i-mic"/></svg></button></div>
 </main>
 <nav aria-label="Pages"><button id="nav-today">Plan</button><button id="nav-slides">Slides</button><button id="nav-growth">Growth</button></nav>
 <div id="maker" role="dialog" aria-modal="true" aria-labelledby="maker-title" hidden>
@@ -277,15 +277,16 @@
 </div>
 <dialog id="add" aria-labelledby="box-ask"><div id="box"><form id="box-form"><div class="head"><h2><label id="box-ask" for="box-text">What's on your mind?</label></h2><button type="button" id="add-close" class="round quiet" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
           <div id="box-card" hidden><p id="box-goes" role="status"></p><h3 id="box-what" hidden></h3><p id="box-when" hidden></p><div id="box-picks"></div><div id="quick" hidden></div>
+            <div id="box-ask-row" hidden></div><div id="box-copy" hidden></div>
             <div class="row"><button type="button" id="box-yes" class="main" hidden></button><span id="box-alts"></span><label class="check" id="box-own" hidden><input type="checkbox" id="box-life">Personal</label></div></div>
-          <div class="row"><div id="box-to" class="picks" role="group" aria-label="Where it goes"><button type="button" data-to="task">Task</button><button type="button" data-to="coach">Coach</button><button type="button" data-to="meeting">Meeting</button></div><button type="button" id="box-ai" class="link" hidden>Let Claude work it out</button></div>
+          <div class="row"><div id="box-to" class="picks" role="group" aria-label="Where it goes"><button type="button" data-to="task">Task</button><button type="button" data-to="ask" hidden>Ask ChatGPT</button><button type="button" data-to="coach">Coach</button><button type="button" data-to="meeting">Meeting</button></div><button type="button" id="box-ai" class="link" hidden>Let Claude work it out</button></div>
           <div id="box-line"><textarea id="box-text" rows="1" maxlength="8000" aria-describedby="box-goes" placeholder="For example: Breakfast at 8"></textarea><span id="box-mic"></span><button id="box-go" class="round quiet" aria-label="Go" title="Go"><svg><use href="#i-send"/></svg></button></div>
-          <div id="box-hints" role="group" aria-label="Examples"></div></form></div></dialog>
+          <div id="box-asks" role="group" aria-label="Questions you can ask" hidden></div><div id="box-hints" role="group" aria-label="Examples"></div></form></div></dialog>
 <dialog id="phone-file" aria-labelledby="phone-file-title"><h2 id="phone-file-title">Your file is ready</h2><p id="phone-file-name" class="soft"></p><div class="row"><button type="button" id="phone-file-go" class="main">Save or share it</button><button type="button" id="phone-file-no" class="link">Not now</button></div></dialog>
 <dialog id="hand" aria-labelledby="hand-title"><div id="hand-top"><h2 id="hand-title" tabindex="-1"></h2><button type="button" id="hand-close">Close</button></div><div id="hand-body"></div></dialog>
 <dialog id="lead-sheet" aria-labelledby="lead-title"><div id="lead-top"><button id="lead-back" hidden>Back</button><h2 id="lead-title" tabindex="-1"></h2><button id="lead-close">Close</button></div>
   <div id="lead-leave" role="alert" hidden><p>What you typed isn't saved yet.</p><div class="row"><button id="lead-stay" class="main">Keep writing</button><button id="lead-go">Close without saving</button></div></div><div id="lead-body"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-<script src="all.js?v=90b5e0d26e00"></script>
+<script src="all.js?v=6383d66c82b8"></script>
 </body>
 </html>
