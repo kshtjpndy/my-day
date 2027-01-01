@@ -744,6 +744,8 @@ body.new nav{display:none}
 .is-asking #dc-side>:not(#ask-box){display:none!important}.is-asking #bar{visibility:hidden}
 #lead-body #ask-low{background:var(--sheet);position:sticky;bottom:0;padding:calc(8px*var(--pad)) 1px 8px}
 @media(pointer:coarse){#ask-top .round,#ask-foot .round{min-width:44px;min-height:44px}.ask-sent summary,.ask-at,.ask-at input,.ask-chips button,#box-asks button,#box-ask-row .check{min-height:44px}}@media(max-width:700px){#ask-foot textarea,.ask-at input{font-size:16px}}
+.ask-blind{margin:0 0 calc(10px*var(--pad));line-height:1.45}#box-ask-row .ask-blind{flex-basis:100%;margin:calc(2px*var(--pad)) 0 0}.ask-blind .link{display:inline;margin:0;padding:calc(6px*var(--pad)) 0;min-height:0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
+@media(pointer:coarse){.ask-blind .link{display:flex;align-items:center;min-height:44px;padding:0}}
 /* Several at once, and what to show (shelf.js). */
 .shelf-picks{gap:calc(6px*var(--pad))}.shelf-more{gap:calc(18px*var(--pad))}
 .shelf-pick{white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--soft);font-weight:450}.shelf-pick select{min-height:calc(44px - var(--less));font-weight:500;color:var(--ink)}
