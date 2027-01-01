@@ -5566,7 +5566,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "c398fdfbae";
+const BUILD = "75a3a7ef39";
 ;
 /* schema.js */
 "use strict";
@@ -22961,7 +22961,7 @@ if (ALONE) { $("voice-link").hidden = true; $("voice-help").firstElementChild.te
 /* ChatGPT answering directly, without copying. It works only where My day runs on the person's own computer, opened by the small program connect/my-day.py: OpenAI lets a ChatGPT plan be used by apps that
    run locally, not by a page on the web. The program keeps the sign-in and talks to OpenAI; this page only gives it a question and gets words back, and never sees a key.
    Everywhere else, and when the program is closed, the way by copying stays (anyai.js, assist.js). Nothing that comes back changes a note before the person says yes. */
-const dr1 = { state: null, models: null, talk: [], back: false }, DR_USAGE = "https://chatgpt.com/settings/usage", DR_SEEN = "my-day:direct-seen", DR_MODEL = "my-day:direct-model", DR_PROGRAM = 1; /* the newest small program; the same number stands in connect/my-day.py */
+const dr1 = { state: null, models: null, talk: [], back: false }, DR_USAGE = "https://chatgpt.com/settings/usage", DR_SEEN = "my-day:direct-seen", DR_MODEL = "my-day:direct-model", DR_PROGRAM = 2; /* the newest small program; the same number stands in connect/my-day.py */
 const drHere = () => OWN_APP && location.protocol === "http:" && location.hostname === "127.0.0.1", drOn = () => Boolean(dr1.state?.allowed) && aiPick() === "chatgpt", aiCopies = () => aiHand() && !drOn();
 const drKept = (key, value) => { try { if (value === undefined) return localStorage.getItem(key) || ""; value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch { /* then it is asked again */ } return ""; };
 

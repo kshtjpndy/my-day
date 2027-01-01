@@ -30,7 +30,7 @@ SCOPES = "openid profile email offline_access resource.invoke " + NEEDED
 APP = "My day"
 PORT = 18455  # always the same: the browser keeps the notes under this address
 FOLDER = Path.home() / ".config" / "my-day-chatgpt"
-PROGRAM = 1
+PROGRAM = 2
 KINDS = {"html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8", "png": "image/png", "webmanifest": "application/manifest+json", "txt": "text/plain; charset=utf-8"}
 
 
@@ -181,36 +181,78 @@ def host_id():
 
 # ---- The app's files ----
 class App:
-    """The two newest whole versions of the app. A version counts only when every file is there and has the right fingerprint."""
+    """The two newest whole versions of the app. Every file is compared with its fingerprint each time it is handed out; a damaged one is mended first."""
 
     def __init__(self):
         self.place, self.versions, self.lock, self.looked = FOLDER / "app", [], threading.Lock(), 0
+        for folder in sorted(self.folders(), key=lambda x: x.stat().st_mtime, reverse=True):
+            got = self.read(folder)
+            if got:
+                self.versions.append(got)
+
+    def folders(self, name=r"[0-9a-f]{12}"):
         try:
-            for folder in sorted((x for x in self.place.iterdir() if re.fullmatch(r"[0-9a-f]{12}", x.name)), key=lambda x: x.stat().st_mtime, reverse=True):
-                got = self.read(folder)
-                if got:
-                    self.versions.append(got)
+            return [x for x in self.place.iterdir() if re.fullmatch(name, x.name) and x.is_dir()]
         except OSError:
-            pass
+            return []
 
     @staticmethod
     def list_of(text):
-        """What sw.js says: the version, and the fingerprint of each file."""
+        """What sw.js says: the version, and the fingerprint of each file. The version is the fingerprint of that list, so a damaged list shows."""
         got = re.search(r'VERSION = "([0-9a-f]{12})", FILES = (\{[^{}]*\})', text)
-        files = json.loads(got.group(2)) if got else {}
-        if not files.get("index.html") or not all(re.fullmatch(r"(?:vendor/)?[\w][\w.-]*", name) and re.fullmatch(r"[0-9a-f]{64}", str(value)) for name, value in files.items()):
+        try:
+            files = json.loads(got.group(2)) if got else {}
+        except ValueError:
+            files = {}
+        if not files.get("index.html") or not all(re.fullmatch(r"(?:vendor/)?[\w][\w.-]*", name) and re.fullmatch(r"[0-9a-f]{64}", str(value)) for name, value in files.items()) or hashlib.sha256(json.dumps(files, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()[:12] != got.group(1):
             raise Trouble("app_list", "The app's list of files couldn't be read.")
         return got.group(1), files
 
     def read(self, folder):
+        """A version that lies here already. What the page can't start without must be right; the large extra files are looked at when they are asked for."""
         try:
-            version, files = self.list_of((folder / "sw.js").read_text("utf-8"))
-            return (version, files, folder) if version == folder.name and all((folder / name).is_file() for name in files) else None
+            raw = (folder / "sw.js").read_bytes()
+            version, files = self.list_of(raw.decode("utf-8", "replace"))
+            files["sw.js"] = (folder / "sw.print").read_text("ascii").strip() if (folder / "sw.print").is_file() else hashlib.sha256(raw).hexdigest()
+            return (version, files, folder) if version == folder.name and all(name.startswith("vendor/") or self.right(folder / name, want) for name, want in files.items()) else None
         except (OSError, ValueError, Trouble):
             return None
 
+    @staticmethod
+    def right(file, want):
+        """The file's content, or nothing when it is gone or damaged."""
+        try:
+            body = file.read_bytes()
+        except OSError:
+            return None
+        return body if hashlib.sha256(body).hexdigest() == want else None
+
+    def get(self, name, want, version, timeout=120):
+        """One file with the right fingerprint: from any version on this computer, else from the web address."""
+        for folder in self.folders():
+            body = self.right(folder / name, want)
+            if body is not None:
+                return body
+        with send(WEB + urllib.parse.quote(name) + "?v=" + version, timeout=timeout) as answer:
+            body = answer.read(60000000)
+        if hashlib.sha256(body).hexdigest() != want:
+            raise Trouble("app_file", "A file of the app didn't arrive whole. Try again in a few minutes.")
+        return body
+
+    @staticmethod
+    def put(file, body):
+        """Whole or not at all, also when the computer is switched off in the middle."""
+        file.parent.mkdir(parents=True, exist_ok=True)
+        part = file.with_name(file.name + "." + secrets.token_hex(4))
+        try:
+            part.write_bytes(body)
+            os.replace(part, file)
+        finally:
+            if part.exists():
+                part.unlink()
+
     def fetch(self, say=lambda n, of: None):
-        """Take the newest version from the web address. Until all of it is here and right, nothing changes."""
+        """Take the version that the web address has now, also when it went back to an earlier one. Until all of it is here and right, nothing changes."""
         with self.lock:
             with send(WEB + "sw.js?at=%d" % time.time(), timeout=20) as answer:
                 raw = answer.read(1000000)
@@ -218,33 +260,36 @@ class App:
             if self.versions and self.versions[0][0] == version:
                 return False
             own_folder()
-            part = self.place / ("part-" + secrets.token_hex(4))
-            try:
-                for n, (name, want) in enumerate(files.items()):
-                    say(n, len(files))
-                    to = part / name
-                    to.parent.mkdir(parents=True, exist_ok=True)
-                    had = next((old / name for _, others, old in self.versions if others.get(name) == want), None)
-                    body = had.read_bytes() if had else b""
-                    if hashlib.sha256(body).hexdigest() != want:
-                        with send(WEB + urllib.parse.quote(name) + "?v=" + version, timeout=120) as answer:
-                            body = answer.read(60000000)
-                    if hashlib.sha256(body).hexdigest() != want:
-                        raise Trouble("app_file", "A file of the app didn't arrive whole. Try again in a few minutes.")
-                    to.write_bytes(body)
-                (part / "sw.js").write_bytes(raw)
-                final = self.place / version
-                shutil.rmtree(final, ignore_errors=True)
-                os.replace(part, final)
-            finally:
-                shutil.rmtree(part, ignore_errors=True)
-            old, self.versions = self.versions[1:], [(version, files, final)] + self.versions[:1]
-            for _, _, folder in old:
-                shutil.rmtree(folder, ignore_errors=True)
+            final = self.place / version
+            if any(version == one for one, _, _ in self.versions):  # it is here already: only what is damaged is fetched, and open pages keep their files
+                for name, want in files.items():
+                    if self.right(final / name, want) is None:
+                        self.put(final / name, self.get(name, want, version))
+                self.seal(final, raw)
+                os.utime(final)  # the newest of the folders is the one to start with next time
+            else:
+                part = self.place / ("part-" + secrets.token_hex(4))
+                try:
+                    for n, (name, want) in enumerate(files.items()):
+                        say(n, len(files))
+                        self.put(part / name, self.get(name, want, version))
+                    self.seal(part, raw)
+                    shutil.rmtree(final, ignore_errors=True)
+                    os.replace(part, final)
+                finally:
+                    shutil.rmtree(part, ignore_errors=True)
+            self.versions = [(version, dict(files, **{"sw.js": hashlib.sha256(raw).hexdigest()}), final)] + [x for x in self.versions if x[0] != version][:1]
+            for folder in self.folders(r"[0-9a-f]{12}|part-[0-9a-f]{8}"):
+                if folder not in [x[2] for x in self.versions]:
+                    shutil.rmtree(folder, ignore_errors=True)
             return True
 
+    def seal(self, folder, raw):
+        self.put(folder / "sw.js", raw)
+        self.put(folder / "sw.print", hashlib.sha256(raw).hexdigest().encode())
+
     def look(self):
-        """Is there a newer version? Every ten minutes at most, in the background."""
+        """Is there another version? Every ten minutes at most, in the background."""
         if time.time() - self.looked < 540:
             return None
         self.looked = time.time()
@@ -259,15 +304,28 @@ class App:
         return looking
 
     def file(self, name, mark):
-        """One file. A page of the version before still gets its own files."""
+        """One file, always with the right fingerprint. A page of the version before still gets its own files."""
         name = name or "index.html"
-        for version, files, folder in self.versions:
-            if name == "sw.js" or (name in files and (not mark or mark == version or files[name].startswith(mark))):
-                try:
-                    return (folder / name).read_bytes()
-                except OSError:
-                    return None
+        for version, files, folder in list(self.versions):
+            if name in files and (not mark or mark == version or files[name].startswith(mark)):
+                body = self.right(folder / name, files[name])
+                if body is None:
+                    body = self.mend(version, files, folder, name)
+                if body is not None:
+                    return body
+                if not name.startswith("vendor/"):  # without this file the version can't run: the one before takes over
+                    self.versions = [x for x in self.versions if x[0] != version]
         return None
+
+    def mend(self, version, files, folder, name):
+        """A damaged file is fetched again. If the web address has another version by now, that one is taken soon."""
+        try:
+            body = self.get(name, files[name], version, 20)
+            self.put(folder / name, body)
+            return body
+        except (Trouble, OSError, ValueError):
+            self.looked = 0
+            return None
 
 
 # ---- Signing in and asking ----
@@ -488,6 +546,8 @@ def handler(chat, app):
                     if looking:  # then the page hears of a new version at once
                         looking.join(8)
                 body = app.file(name, asked.get("v"))
+                if body is None and name in ("", "index.html"):
+                    return self.out(503, b"The app's files on this computer are damaged, and its web address can't be reached just now. Connect to the internet and open this page again.\nYour notes are not in these files. They stay in your browser.")
                 return self.out(404) if body is None else self.out(200, body, KINDS.get((name or "index.html").rsplit(".", 1)[-1], "application/octet-stream"))
             if at.path == "/auth/callback":
                 chat.come_back(asked)
