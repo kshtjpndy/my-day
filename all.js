@@ -5566,7 +5566,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "7342e8cc3a";
+const BUILD = "c398fdfbae";
 ;
 /* schema.js */
 "use strict";
@@ -16096,7 +16096,7 @@ const Lead = (() => {
   /* Which day of the month a round means. Each copy has the day it was made for in its name, also if it was moved since. The first one has none, so it counts where the others stand at the end of a shorter month. */
   function roundNth(round, all) { const made = all.map((x) => (x.id.startsWith(`${round}-`) ? x.id.slice(round.length + 1) : "")).filter(isDay), top = made.sort((a, b) => a.slice(8).localeCompare(b.slice(8))).at(-1), own = Number(all[0].date.slice(8)); return !top ? own : plus(top, 1).slice(8) === "01" ? Math.max(own, Number(top.slice(8))) : Number(top.slice(8)); }
   function roundOn(d, round, like = null, nth = 0) {
-    roundOld(d, round); const all = roundOf(d.state, round), last = all.at(-1); if (!last?.each) return 0; const { each } = last, form = like || roundForm(all), until = all.map((x) => x.until || x.date).sort().at(-1); if (until >= plus(d.today, ROUND.soon)) return 0; const end = plus(until > d.today ? until : d.today, ROUND.ahead), room = Math.min(ROUND.most, MOST.meetings - 20 - Object.keys(d.state.meetings).length); let n = 0, done = until;
+    roundOld(d, round); const all = roundOf(d.state, round), last = all.at(-1); if (!last?.each) return 0; const { each } = last, form = like || roundForm(all), until = all.map((x) => x.until || x.date).sort().at(-1); if (!nth && until >= plus(d.today, ROUND.soon)) return 0; /* nth: the first copies are written at once, also far ahead, because they keep the day that was said */ const end = plus(until > d.today ? until : d.today, ROUND.ahead), room = Math.min(ROUND.most, MOST.meetings - 20 - Object.keys(d.state.meetings).length); let n = 0, done = until;
     const first = all[0].date, on = nth || (each === "month" ? roundNth(round, all) : 0), days = each === "month" ? Array.from({ length: 400 }, (_, i) => monthOn(first, i + 1, on)).filter((x) => x > until && x <= end) : Array.from({ length: gap(until, end) }, (_, i) => plus(until, i + 1)).filter((x) => onRound(d.state, each, x));
     for (const date of days) { if (n >= room) break; const id = `${round}-${date}`; done = date; if (date < d.today || has(d.state.meetings, id)) continue; d.put("meetings", id, { title: form.title, date, from: form.from ?? null, mins: form.mins ?? null, purpose: form.purpose || "", people: form.people || [], project: form.project || "", notes: "", private: "", ...(form.life && { life: true }), round, each, at: d.ctx.now }); n++; }
     d.edit("meetings", last.id, { until: done === until ? end : done }); return n;
