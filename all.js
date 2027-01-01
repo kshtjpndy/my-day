@@ -1844,6 +1844,7 @@ const WORDS = [
  "Left open {when}",
  "Left out today. Spare days are part of it.",
  "Left out, because I could not confirm the page",
+ "Left out, because this version can't read them: {n} notes.",
  "Left out. The next one is in your list.",
  "Left side",
  "Length",
@@ -2290,6 +2291,7 @@ const WORDS = [
  "Not better than last time.",
  "Not done yet",
  "Not done yet: {title}",
+ "Not in it: {list}.",
  "Not in this copy of the app. Open the page in Claude for that.",
  "Not known",
  "Not linked to one of these",
@@ -2704,6 +2706,7 @@ const WORDS = [
  "Picture with the one thing",
  "Picture {n} of your calendar",
  "Pictures couldn't be sent, so the reader got only the words on the slides, not how they look. It was Claude and not a person.",
+ "Pictures on slides aren't in a copy: {n}. Keep those files yourself.",
  "Pilot begins",
  "Place {n} of {m}",
  "Places for the day",
@@ -3598,6 +3601,7 @@ const WORDS = [
  "The next part",
  "The next role",
  "The next thing you can do yourself.",
+ "The notes here were saved by a newer version of the app. Open the newest version first, then bring the copy back. Nothing was changed.",
  "The number",
  "The number of slides fits the time.",
  "The number, in {unit}",
@@ -3818,6 +3822,7 @@ const WORDS = [
  "This chat was deleted, so nothing more of it is saved. You can go on, or start a new chat.",
  "This choice doesn't exist.",
  "This choice is for this {device}. In the hours of work what is private stays hidden with each of them, until you show it.",
+ "This copy comes from a newer version of the app. Open the newest version here first, then bring it back. Nothing was changed.",
  "This copy{made} has {what}. It replaces all the notes here now.",
  "This could come next",
  "This day can be read in more than one way: {name}",
@@ -4767,6 +4772,7 @@ const WORDS = [
  "Your organisations",
  "Your other device has a newer version of the app. Look for a new version here, then it goes on.",
  "Your other device opens them with the same password.",
+ "Your other devices get the same.",
  "Your own copy of the app",
  "Your own leader",
  "Your own look",
@@ -4940,6 +4946,7 @@ const WORDS = [
  "late",
  "late since {day}",
  "latest advice",
+ "learning paths without their skill ({n})",
  "leave",
  "left over from {day}",
  "let go {when}",
@@ -5031,6 +5038,7 @@ const WORDS = [
  "people",
  "personal",
  "phone",
+ "pictures on slides ({n})",
  "planned",
  "please check",
  "points",
@@ -5066,6 +5074,8 @@ const WORDS = [
  "subtask of {title}",
  "suggested",
  "suggested by Claude",
+ "suggested versions of slides ({n})",
+ "suggestions you never agreed to ({n})",
  "taken back",
  "target for {day}",
  "target {n}",
@@ -5519,7 +5529,7 @@ Reply with only JSON: {"code":"the language's BCP 47 code, such as pt-BR","dir":
 ;
 /* build.js */
 /* Made by tools/build.js. Do not edit. */
-const BUILD = "ebfc47a932";
+const BUILD = "38ec24a92a";
 ;
 /* schema.js */
 "use strict";
@@ -5730,6 +5740,8 @@ const laidOver = (note, change) => { const out = { ...note }; for (const key of 
 function guarded(store) {
   const check = (path, body, partial) => { if (!isNote(path, safe(body), partial)) throw { code: "invalid_note" }; };
   return {
+    // Bringing back a copy (backup.js). It was checked note by note when it was read; what stood here before goes back as it was.
+    ...(store.all && { all: (notes) => store.all(notes) }),
     collection: (name) => store.collection(name),
     doc: (path) => ({
       async set(body) { check(path, body, false); await store.doc(path).set(body); },
@@ -5773,12 +5785,11 @@ function browserStore(person, own1 = null) { // own1: a bigger store of the app 
   const paths = () => (own1 ? own1.keys() : Object.keys(person ? localStorage : kept)).filter((key) => key.startsWith(ROOT)).map((key) => key.slice(ROOT.length));
   const read = (path) => { try { return safe(JSON.parse(box.getItem(ROOT + path))); } catch { return null; } };
   const put = (path, value) => {
-    try { box.setItem(ROOT + path, JSON.stringify(value)); } catch { throw { code: "quota_exceeded" }; }
-    if (path.startsWith("chats/")) tidy();
+    for (;;) try { box.setItem(ROOT + path, JSON.stringify(value)); break; } catch { if (!roomier(path)) throw { code: "quota_exceeded" }; }
     tell();
   };
-  const tidy = () => paths().filter((path) => path.startsWith("chats/")).map((path) => [path, read(path)?.updated || 0])
-    .sort((a, b) => b[1] - a[1]).slice(15).forEach(([path]) => box.removeItem(ROOT + path));
+  /* Nothing is thrown away while there is room. Only if the small store of a browser is full, the oldest chats go, one by one, and the newest 15 never. */
+  const roomier = (but) => { const old = paths().filter((path) => path.startsWith("chats/")).map((path) => [path, read(path)?.updated || 0]).sort((a, b) => b[1] - a[1]).slice(15).filter(([path]) => path !== but).at(-1); if (old) box.removeItem(ROOT + old[0]); return Boolean(old); };
   const sure = async () => { if (own1) try { await own1.saved(); } catch { tell(); throw { code: "quota_exceeded" }; } }; own1?.onchange(tell);
   if (person && !own1) addEventListener("storage", (event) => { if (!event.key || event.key.startsWith(ROOT)) tell(); });
 
@@ -5806,7 +5817,14 @@ function browserStore(person, own1 = null) { // own1: a bigger store of the app 
   return {
     /* Every note at one moment, and many changes at one moment (sync.js). change gets each note as it stands now and says what it should be; undefined takes it away. */
     peek: () => Object.fromEntries(paths().map((path) => [path, read(path)]).filter(([, body]) => body)),
-    lay: async (list, change) => { let n = 0; for (const path of list) { const now = read(path) || undefined, next = change(path, now); if (next === undefined ? now === undefined : JSON.stringify(next) === JSON.stringify(now)) continue; n++; if (next === undefined) box.removeItem(ROOT + path); else box.setItem(ROOT + path, JSON.stringify(safe(next))); } if (n) { tidy(); tell(); await sure(); } return n; },
+    lay: async (list, change) => { let n = 0; for (const path of list) { const now = read(path) || undefined, next = change(path, now); if (next === undefined ? now === undefined : JSON.stringify(next) === JSON.stringify(now)) continue; n++; if (next === undefined) box.removeItem(ROOT + path); else box.setItem(ROOT + path, JSON.stringify(safe(next))); } if (n) { tell(); await sure(); } return n; },
+    /* All notes become exactly these, or nothing changes: the big store writes them in one piece, also if the app is closed in the middle. The small one can't be interrupted, and if it is full everything is put back. */
+    async all(notes) {
+      const gone = paths().filter((path) => !Object.hasOwn(notes, path)).map((path) => [ROOT + path, undefined]), list = [...gone, ...Object.entries(notes).map(([path, body]) => [ROOT + path, JSON.stringify(safe(body))]).filter(([key, text]) => box.getItem(key) !== text)]; if (!list.length) return;
+      if (own1) own1.many(list);
+      else { const was = list.map(([key]) => [key, box.getItem(key)]), lay = (all) => { for (const [key] of all) box.removeItem(key); for (const [key, text] of all) if (text !== undefined && text !== null) box.setItem(key, text); }; try { lay(list); } catch { lay(was); throw { code: "quota_exceeded" }; } }
+      tell(); await sure();
+    },
     collection: (name) => query(name),
     doc: (path) => ({
       async get() { const now = read(path); return { exists: Boolean(now), data: () => now || undefined }; },
@@ -6658,18 +6676,30 @@ async function allNotes() {
 }
 /* Whether every part of the workspace is there and is what it says. */
 const wholeWork = (notes) => { const head = notes["work/head"]; return !head || Object.entries(head.parts).every(([name, id]) => { const part = own(notes, `workparts/${id}`); return part?.name === name && leadPartFits(name, id, part.text); }); };
-/* A copy that can be brought back, also when the newest state of the workspace is damaged: then with the state before it, or without the workspace. */
-function sound(notes) {
-  if (wholeWork(notes)) return { notes, short: "" }; const { "work/head": head, ...rest } = notes, older = head.prev && { ...head, parts: head.prev }; if (older) delete older.prev; try { if (older && wholeWork({ ...rest, "work/head": older })) return { notes: { ...rest, "work/head": { ...older, rev: JSON.parse(rest[`workparts/${older.parts.base}`].text).rev } }, short: t("The newest state of your workspace is damaged, so the copy has the state before it.") }; } catch { /* that one neither */ }
+/* Whether the workspace in these notes can really be opened by this version: "", "newer" or "wrong". Its parts being there isn't enough. */
+function workWrong(notes) {
+  const head = notes["work/head"]; if (!head) return ""; if (head.v > Lead.VERSION) return "newer"; if (!wholeWork(notes)) return "wrong";
+  try { return leadUnpack(head, Object.fromEntries(Object.entries(head.parts).map(([name, id]) => [name, notes[`workparts/${id}`].text]))).state.rev === head.rev ? "" : "wrong"; } catch (e) { return e?.code === "newer" ? "newer" : "wrong"; }
+}
+/* A copy that can be brought back, also when the newest state of the workspace is damaged: then with the state before it, or without the workspace. A note this version can't read would spoil the whole copy, so it is left out, and that is said. */
+function sound(all) {
+  const notes = Object.fromEntries(Object.entries(all).filter(([path, body]) => isNote(path, body))), odd = Object.keys(all).length - Object.keys(notes).length, got = soundWork(notes);
+  return { ...got, short: [got.short, odd && t("Left out, because this version can't read them: {n} notes.", { n: odd })].filter(Boolean).join(" ") };
+}
+function soundWork(notes) {
+  if (workWrong(notes) !== "wrong") return { notes, short: "" }; const { "work/head": head, ...rest } = notes, older = head.prev && { ...head, parts: head.prev }; if (older) delete older.prev; try { const back = older && { ...rest, "work/head": { ...older, rev: JSON.parse(rest[`workparts/${older.parts.base}`].text).rev } }; if (back && !workWrong(back)) return { notes: back, short: t("The newest state of your workspace is damaged, so the copy has the state before it.") }; } catch { /* that one neither */ }
   return { notes: Object.fromEntries(Object.entries(rest).filter(([path]) => !path.startsWith("workparts/"))), short: t("Your workspace is damaged, so the copy has everything but the workspace.") };
 }
 /* The same text for the same notes, whatever order their fields are in. */
 const steady = (value) => Array.isArray(value) ? `[${value.map(steady).join()}]` : plain(value) ? `{${Object.keys(value).sort().filter((key) => value[key] !== undefined).map((key) => `${JSON.stringify(key)}:${steady(value[key])}`).join()}}` : JSON.stringify(value ?? null);
 
-/* Suggestions that were never approved don't come back from a copy, and links to skills that aren't in it are dropped. */
-function settle(notes) {
+/* Suggestions that were never approved don't come back from a copy, and links to skills that aren't in it are dropped. left counts what the person may miss. */
+function settle(notes, left = {}) {
+  const miss = (name) => { left[name] = (left[name] || 0) + 1; };
   const skills = notes["coach/skills"] || {}, out = {}, head = notes["work/head"], parts = new Set(Object.values(head?.parts || {}));
   for (const [path, body] of Object.entries(notes)) {
+    if (path.startsWith("chats/")) body.turns.forEach((turn) => { if (turn.items?.length && !turn.kept && !turn.saved) miss("asks"); });
+    if (path.startsWith("reviews/")) miss("reviews"); else if (path.startsWith("paths/") && !own(skills, path.slice(6))) miss("paths");
     if (path.startsWith("chats/")) out[path] = { ...body, turns: body.turns.map(({ items, kept, saved, ...turn }) => ({ ...turn, ...((kept || saved) && { saved: kept || saved }) })) };
     else if (path.startsWith("reviews/")) continue;
     else if (path === "work/head" || (path.startsWith("workparts/") && !parts.has(path.slice(10)))) continue;
@@ -6680,25 +6710,36 @@ function settle(notes) {
   if (head) { const { prev: _, ...now } = head; out["work/head"] = now; } // last, so that its parts are there before it
   return out;
 }
-/* Returns the notes in a backup, or null when anything in it is wrong. */
+/* Pictures on slides and logos are kept apart from the notes, so a copy has only their names. */
+const photosIn = (notes) => { const found = new Set(), look = (x) => { if (Array.isArray(x)) x.forEach(look); else if (plain(x)) for (const [key, y] of Object.entries(x)) { if (["photo", "logo"].includes(key) && typeof y === "string") found.add(y); else look(y); } }; for (const [path, body] of Object.entries(notes)) if (path.startsWith("decks/") || path === "coach/look") look(body); return found.size; };
+const copyPhotos = (n) => (n ? t("Pictures on slides aren't in a copy: {n}. Keep those files yourself.", { n }) : "");
+/* What doesn't come back with a copy, in words. */
+const copyLeft = ({ left, photos }) => { const list = [left.asks && t("suggestions you never agreed to ({n})", { n: left.asks }), left.reviews && t("suggested versions of slides ({n})", { n: left.reviews }), left.paths && t("learning paths without their skill ({n})", { n: left.paths }), photos && !shelf && t("pictures on slides ({n})", { n: photos })].filter(Boolean); return list.length ? t("Not in it: {list}.", { list: list.join(", ") }) : ""; };
+const copyBack = (found) => [t("Your notes are back."), copyLeft(found)].filter(Boolean).join(" ");
+/* Why a text can't be used as a copy. A copy from a newer version is fine, only not for this one. */
+const copyIsNewer = (raw) => { try { const x = JSON.parse(raw), notes = x?.app === "career-coach" ? x.notes : x; return (x?.app === "career-coach" && x.version > 1) || workWrong(notes) === "newer"; } catch { return false; } };
+const copyWrong = (raw) => (copyIsNewer(raw) ? t("This copy comes from a newer version of the app. Open the newest version here first, then bring it back. Nothing was changed.") : t("That isn't a complete copy of your notes. Nothing was changed."));
+/* Returns the notes in a backup, or null when anything in it is wrong, also if this version couldn't open its workspace. */
 function readBackup(raw) {
   try {
-    const value = safe(JSON.parse(raw));
+    const value = safe(JSON.parse(raw)), left = {};
     const wrapped = value?.app === "career-coach";
     if (wrapped && value.version !== 1) return null;
     const notes = wrapped ? value.notes : value; // copies made before versions were plain notes
-    if (!plain(notes) || (!wrapped && !Object.keys(notes).length) || !Object.entries(notes).every(([path, body]) => isNote(path, body)) || !wholeWork(notes)) return null;
-    return { made: isDay(value.made) ? value.made : "", notes: settle(notes) };
+    if (!plain(notes) || (!wrapped && !Object.keys(notes).length) || !Object.entries(notes).every(([path, body]) => isNote(path, body)) || workWrong(notes)) return null;
+    return { made: isDay(value.made) ? value.made : "", photos: photosIn(notes), notes: settle(notes, left), left };
   } catch { return null; }
 }
-/* Makes the notes exactly these, then reads them back to be sure. There are no all-or-nothing writes here, so if
-   a part fails the old notes are put back and checked too. Answers "done", "undone" or "broken", with the old notes. */
-async function replaceNotes(notes) { await syncHold(true); try { return await replaceAll(notes); } finally { syncHold(false); } }
+/* Makes the notes exactly these, then reads them back to be sure. The app on its own address does that in one piece (store.js), so closing it in the middle leaves the old notes or the new ones.
+   The store of Claude has no all-or-nothing: there the browser asks before the page is closed, and if a part fails the old notes are put back and checked too. Answers "done", "undone" or "broken", with the old notes. */
+const stayHere = (event) => { event.preventDefault(); event.returnValue = ""; };
+async function replaceNotes(notes) { await syncHold(true); if (!db.all) addEventListener("beforeunload", stayHere); try { return await replaceAll(notes); } finally { removeEventListener("beforeunload", stayHere); syncHold(false); } }
 async function replaceAll(notes) {
   let before;
   try { before = await allNotes(); } catch { return { state: "undone" }; }
   const change = async (to) => {
     try {
+      if (db.all) return (await write(() => db.all(to))) && steady(await allNotes()) === steady(to);
       const from = await allNotes();
       for (const [path, body] of Object.entries(to)) if (steady(from[path]) !== steady(body) && !(await write(() => db.doc(path).set(body)))) return false;
       for (const path of Object.keys(from)) if (!Object.hasOwn(to, path) && !(await write(() => db.doc(path).delete()))) return false;
@@ -6733,6 +6774,8 @@ $("sure-yes").onclick = async () => {
   await run?.();
 };
 async function swap(notes, done) {
+  // An older copy is never put over what a newer version of the app saved here.
+  if (Object.keys(notes).length && workWrong(await allNotes().catch(() => ({}))) === "newer") return toast(t("The notes here were saved by a newer version of the app. Open the newest version first, then bring the copy back. Nothing was changed."));
   $("data-state").textContent = t("Working. Keep this page open.");
   const { state, before } = await replaceNotes(notes);
   $("data-state").textContent = "";
@@ -6749,16 +6792,16 @@ async function swap(notes, done) {
 $("backup").onclick = async () => {
   if (!db || !loaded) return toast(t("Your notes haven't loaded yet. Try again in a moment."));
   let copy, short;
-  try { const got = sound(await allNotes()); copy = wrap(got.notes); short = got.short; }
+  try { const got = sound(await allNotes()); copy = wrap(got.notes); const check = readBackup(copy); if (!check) return toast(copyIsNewer(copy) ? copyWrong(copy) : t("The copy didn't pass its check, so it wasn't saved. Try again.")); short = [got.short, copyPhotos(check.photos)].filter(Boolean).join(" "); }
   catch { return toast(t("Not all your notes could be read, so no copy was made. Check your connection and try again.")); }
   try { await navigator.clipboard.writeText(copy); toast([t("Copied. Paste it somewhere safe and private."), short].filter(Boolean).join(" ")); }
   catch { $("restore-text").value = copy; $("restore-text").closest("details").open = true; $("restore-text").select(); toast([t("Copy the text in the box."), short].filter(Boolean).join(" ")); }
 };
 $("restore").onclick = () => {
   const found = readBackup($("restore-text").value);
-  if (!found) return toast(t("That isn't a complete copy of your notes. Nothing was changed."));
-  ask(t("This copy{made} has {what}. It replaces all the notes here now.", { made: found.made ? ` (${nice(found.made)})` : "", what: countNotes(found.notes) }), t("Replace my notes"),
-    async () => { $("restore-text").value = ""; await swap(found.notes, t("Your notes are back.")); });
+  if (!found) return toast(copyWrong($("restore-text").value));
+  ask([t("This copy{made} has {what}. It replaces all the notes here now.", { made: found.made ? ` (${nice(found.made)})` : "", what: countNotes(found.notes) }), copyLeft(found), syncLink() && t("Your other devices get the same.")].filter(Boolean).join(" "), t("Replace my notes"),
+    async () => { $("restore-text").value = ""; await swap(found.notes, copyBack(found)); });
 };
 $("wipe").onclick = () => ask(t("This deletes your profile, skills, resume, chats, steps, wins, evidence and jobs from this app. Make a copy first if you may want them again. Photos on your slides are deleted for good."), t("Delete everything"), async () => {
   await swap({}, t("Everything was deleted."));
@@ -16688,20 +16731,28 @@ if (typeof module === "object") module.exports = LeadMeet;
    ever reads a half. Two open pages keep apart with a right the store lends for a few seconds; it isn't a lock against other programs. */
 /* A part is called after its content and a mark of its own. The first shows damage; the second makes sure that cleaning up never meets a part in use. */
 const leadPartFits = (name, id, text) => id === `${name}-${Lead.hash(text)}` || String(id).startsWith(`${name}-${Lead.hash(text)}-`);
+const LEAD_SPREAD = [...Lead.KINDS, "imports"], leadFail = (code, say) => ({ code, say }), leadNewer = () => leadFail("newer", w("This workspace was saved by a newer version of the app. Reload the page."));
+const leadClean = (x, depth = 0) => { if (depth > 14) throw 0; if (Array.isArray(x)) x.forEach((y) => leadClean(y, depth + 1)); else if (x && typeof x === "object") for (const k of Object.keys(x)) { if (["__proto__", "constructor", "prototype"].includes(k)) throw 0; leadClean(x[k], depth + 1); } return x; };
+/* Texts back to a state, or an error: a part that is missing or damaged is never taken for an empty one. The number of the version is looked at first, in the head and in the state, because a newer app may have parts this one doesn't know; they aren't damage.
+   What an earlier version saved gets today's number here. This is the place where a later version turns old records into new ones. */
+function leadUnpack(head, texts2) {
+  const a = (x) => Boolean(x) && typeof x === "object" && !Array.isArray(x), base = leadClean(JSON.parse(texts2.base)); if (!a(base)) throw 0; if (Math.max(head?.v || 0, Number(base.v) || 0) > Lead.VERSION) throw leadNewer(); const state = Lead.fresh(base);
+  for (const [name, text] of Object.entries(texts2)) { if (name === "base" || name === "log") continue; const kind = name.split("-")[0], all = LEAD_SPREAD.includes(kind) && leadClean(JSON.parse(text)); if (!a(all) || !Object.values(all).every((x) => kind === "imports" || a(x))) throw 0; Object.assign(state[kind], all); }
+  const log = leadClean(JSON.parse(texts2.log || "[]")); if (!Array.isArray(log)) throw 0; return { state: { ...state, v: Lead.VERSION }, log };
+}
 function makeLeadStore({ db, holder, now = () => Date.now(), outer = () => null, changed = () => {}, pause = (ms) => new Promise((done) => setTimeout(done, ms)) }) {
-  const HEAD = "work/head", RIGHT = 20000, MOST = 150000, KEEP = 20, bytes = (text) => new TextEncoder().encode(text).length, parts = new Map(), texts = new WeakMap(), SPREAD = [...Lead.KINDS, "imports"], LOST = ["missing", "damaged"];
+  const HEAD = "work/head", RIGHT = 20000, MOST = 150000, KEEP = 20, bytes = (text) => new TextEncoder().encode(text).length, parts = new Map(), texts = new WeakMap(), SPREAD = LEAD_SPREAD, LOST = ["missing", "damaged"];
   const s = { state: Lead.fresh(), log: [], head: null, ready: false, broken: "", away: false, older: false, busy: false }; let line = Promise.resolve(), swept = false, ending = null;
-  const failed = (code, say) => ({ code, say }), clean = (x, depth = 0) => { if (depth > 14) throw 0; if (Array.isArray(x)) x.forEach((y) => clean(y, depth + 1)); else if (x && typeof x === "object") for (const k of Object.keys(x)) { if (["__proto__", "constructor", "prototype"].includes(k)) throw 0; clean(x[k], depth + 1); } return x; };
+  const failed = leadFail;
   /* A state as texts. A kind with many records is spread by the name of the record, so that one change writes one small part. */
   function pack(state, log) {
     const out = { base: JSON.stringify(Object.fromEntries(Object.entries(state).filter(([k]) => !SPREAD.includes(k)))), log: JSON.stringify(log) }; for (const kind of SPREAD) { if (texts.has(state[kind])) { Object.assign(out, texts.get(state[kind])); continue; } const all = Object.entries(state[kind]), mine = {}; if (all.length) for (let n = 1; ; n *= 2) { const boxes = Array.from({ length: n }, () => ({})); all.forEach(([id, x]) => { boxes[parseInt(Lead.hash(id).slice(0, 6), 36) % n][id] = x; }); const list = boxes.map((x) => JSON.stringify(x)); if (n >= 256 || list.every((x) => bytes(x) <= MOST)) { list.forEach((x, i) => { if (x !== "{}") mine[`${kind}-${n}-${i}`] = x; }); break; } } texts.set(state[kind], mine); Object.assign(out, mine); }
     for (const x of Object.values(out)) if (bytes(x) > 200000) throw failed("full", w("This is too much for one note, so nothing was saved. Shorten the longest text.")); return out;
   }
-  /* Texts back to a state, or an error: a part that is missing or damaged is never taken for an empty one. */
-  function unpack(texts2) { const state = Lead.fresh(clean(JSON.parse(texts2.base))); for (const [name, text] of Object.entries(texts2)) { if (name === "base" || name === "log") continue; const kind = name.split("-")[0]; if (!SPREAD.includes(kind)) throw 0; Object.assign(state[kind], clean(JSON.parse(text))); } if (state.v > Lead.VERSION) throw failed("newer", w("This workspace was saved by a newer version of the app. Reload the page.")); return { state, log: clean(JSON.parse(texts2.log || "[]")) }; }
+  const unpack = (texts2) => leadUnpack(null, texts2);
   let made = 0; const mark = Math.random().toString(36).slice(2, 8), nameOf = (name, text) => `${name}-${Lead.hash(text)}-${mark}${(++made).toString(36)}`;
   async function fetchParts(head) { const out = {}; await Promise.all(Object.entries(head.parts).map(async ([name, id]) => { if (!parts.has(id)) { const doc = await db.doc(`workparts/${id}`).get(); if (!doc.exists) throw failed("missing", w("A part of your workspace can't be found.")); const { text } = doc.data(); if (!leadPartFits(name, id, text)) throw failed("damaged", w("A part of your workspace is damaged.")); parts.set(id, text); } out[name] = parts.get(id); })); return out; }
-  async function open(head) { if (!head) return { state: Lead.fresh(), log: [] }; try { const got = unpack(await fetchParts(head)); if (got.state.rev !== head.rev) throw 0; return got; } catch (e) { throw e?.code ? e : failed("damaged", w("A part of your workspace is damaged.")); } }
+  async function open(head) { if (!head) return { state: Lead.fresh(), log: [] }; if (head.v > Lead.VERSION) throw leadNewer(); try { const got = leadUnpack(head, await fetchParts(head)); if (got.state.rev !== head.rev) throw 0; return got; } catch (e) { throw e?.code ? e : failed("damaged", w("A part of your workspace is damaged.")); } }
   const show = (head, got) => { s.head = head; s.state = got.state; s.log = got.log; s.ready = true; s.broken = ""; s.away = s.older = false; const used = new Set([...Object.values(head?.parts || {}), ...Object.values(head?.prev || {})]); for (const id of parts.keys()) if (!used.has(id)) parts.delete(id); changed(s); };
   /* What the store tells us, also about changes in another window. */
   let wanted = null; async function take(head, tries = 0) { wanted = head; if (s.ready && head && s.head && head.key === s.head.key && head.rev === s.head.rev && !s.broken) return; if (s.ready && !head && !s.head) return; try { const got = await open(head); if (wanted === head && !s.busy) show(head, got); } catch (e) { if (wanted !== head) return; const away = !e.code || !["missing", "damaged", "newer"].includes(e.code), again = away || (e.code === "missing" && tries < 4); if (!again || tries === 4) { s.broken = away ? w("Your workspace can't be reached just now.") : e.say; s.away = away; s.older = LOST.includes(e.code) && Boolean(head?.prev); s.ready = true; changed(s); } if (again) { await pause(Math.min(300 * 2 ** tries, 15000)); if (wanted === head) return take(head, tries + 1); } } }
@@ -16744,7 +16795,7 @@ function makeLeadStore({ db, holder, now = () => Date.now(), outer = () => null,
     }),
     pack, unpack, nameOf };
 }
-if (typeof module === "object") { module.exports = makeLeadStore; globalThis.leadPartFits = leadPartFits; }
+if (typeof module === "object") { module.exports = makeLeadStore; Object.assign(globalThis, { leadPartFits, leadUnpack }); }
 ;
 /* lead-agent.js */
 "use strict";
@@ -22288,10 +22339,10 @@ const aiOffer = () => { const row = el("div", "row"); row.append(leadButton(t("U
 /* ---- A copy as a file ---- */
 async function copyFile() {
   if (!db || !loaded) return toast(t("Your notes haven't loaded yet. Try again in a moment.")); let got; try { got = sound(await allNotes()); } catch { return toast(t("Not all your notes could be read, so no copy was made. Check your connection and try again.")); }
-  const text = wrap(got.notes); if (!readBackup(text)) return toast(t("The copy didn't pass its check, so it wasn't saved. Try again.")); if (await saveFile(`my-notes-${leadToday()}.json`, text)) { await vKeep({ copied: leadToday(), later: null }, "life"); drawLife(); if (got.short) toast(got.short); }
+  const text = wrap(got.notes); const check = readBackup(text); if (!check) return toast(copyIsNewer(text) ? copyWrong(text) : t("The copy didn't pass its check, so it wasn't saved. Try again.")); if (await saveFile(`my-notes-${leadToday()}.json`, text)) { await vKeep({ copied: leadToday(), later: null }, "life"); drawLife(); const more = [got.short, copyPhotos(check.photos)].filter(Boolean).join(" "); if (more) toast(more); }
 }
 $("copy-file").onclick = () => copyFile(); $("copy-bring").onclick = () => $("copy-pick").click();
-$("copy-pick").onchange = async () => { const file = $("copy-pick").files[0]; $("copy-pick").value = ""; if (!file) return; const text = file.size > 60e6 ? "" : await file.text(); if (!lead.sheet?.first) { $("restore-text").value = text; return $("restore").click(); } const found = readBackup(text); if (!found) return toast(t("That isn't a complete copy of your notes. Nothing was changed.")); leadClose(true); await swap(found.notes, t("Your notes are back.")); };
+$("copy-pick").onchange = async () => { const file = $("copy-pick").files[0]; $("copy-pick").value = ""; if (!file) return; const text = file.size > 60e6 ? "" : await file.text(); if (!lead.sheet?.first) { $("restore-text").value = text; return $("restore").click(); } const found = readBackup(text); if (!found) return toast(copyWrong(text)); leadClose(true); await swap(found.notes, copyBack(found)); };
 /* The first time in this browser there is nothing yet, so the copy is asked for before anything else. */
 async function aiFirst(anyway = false) { for (let n = 0; !loaded && n < 100; n++) await new Promise((go) => setTimeout(go, 50)); if (!loaded || (!anyway && $("lead-sheet").open)) return; try { if (Object.keys(await allNotes()).length) return; } catch { return; } if (OWN_APP && !IN_APP && !anyway && phoneKind()) return phoneInstall(true); leadOpen(OWN_APP ? t("Welcome to your own app") : t("Your own copy of the app"), (body) => { const row = el("div", "row"); row.append(leadButton(t("Choose my saved copy"), () => $("copy-pick").click(), "main"), leadButton(t("Start empty"), () => leadClose(true), "link")); body.append(el("p", "", OWN_APP ? t("It works without Claude and without a connection. Your notes stay on this device. Do you have a file with your notes?") : t("It works without Claude. Your notes are kept in this browser, on this device. Do you have a file with your notes?")), row); if (OWN_APP) phoneFirst(body); }); lead.sheet.first = true; }
 /* A copy that runs without Claude keeps its notes in this browser. The same is offered when the page's own storage can't be reached. */
@@ -22670,12 +22721,14 @@ const OWN_APP = ALONE && location.protocol !== "file:", IN_APP = matchMedia("(di
    A phone may close the big store while the app is in the background, so a failed write opens it again and tries once more. A change that can't be written is taken back and reported. */
 async function bigBox(name = "my-day") {
   const open = () => new Promise((done, fail) => { const ask = indexedDB.open(name, 1); ask.onupgradeneeded = () => ask.result.createObjectStore("notes"); ask.onsuccess = () => done(ask.result); ask.onerror = ask.onblocked = () => fail(ask.error || new Error("no store")); });
-  const run = (mode, work) => new Promise((done, fail) => { const go = store.transaction("notes", mode), ask = work(go.objectStore("notes")); go.oncomplete = () => done(ask.result); go.onerror = go.onabort = () => fail(go.error || new Error("not written")); });
+  const run = (mode, work) => new Promise((done, fail) => { const go = store.transaction("notes", mode); let ask; try { ask = work(go.objectStore("notes")); } catch (error) { try { go.abort(); } catch { /* over already */ } return fail(error); } /* what was written before the error would stay otherwise */ go.oncomplete = () => done(ask.result); go.onerror = go.onabort = () => fail(go.error || new Error("not written")); });
   let store = await open(), waiting = [], told = () => {}; const again = async (mode, work) => { try { return await run(mode, work); } catch { try { store.close(); } catch { /* closed already */ } store = await open(); return run(mode, work); } };
   const keys = await again("readonly", (x) => x.getAllKeys()), values = await again("readonly", (x) => x.getAll()), all = new Map(keys.map((key, i) => [key, values[i]])), air = "BroadcastChannel" in window ? new BroadcastChannel(name) : null;
   if (air) air.onmessage = async ({ data: key }) => { const value = await again("readonly", (x) => x.get(key)).catch(() => undefined); if (value === undefined) all.delete(key); else all.set(key, value); told(); };
   const keep = (key, value) => { out.wrote?.(key); const old = all.get(key); if (value === undefined) all.delete(key); else all.set(key, value); waiting.push(again("readwrite", (x) => (value === undefined ? x.delete(key) : x.put(value, key))).then(() => air?.postMessage(key), (error) => { if (all.get(key) === value) { if (old === undefined) all.delete(key); else all.set(key, old); } throw error; })); };
-  const out = { getItem: (key) => all.get(key) ?? null, setItem: (key, value) => keep(key, value), removeItem: (key) => { if (all.has(key)) keep(key); }, keys: () => [...all.keys()], saved: () => { const now = waiting; waiting = []; return Promise.all(now); }, onchange: (run2) => { told = run2; } }; return out;
+  /* Many changes as one: the store takes all of them or none. */
+  const many = (list) => { if (!list.length) return; out.wrote?.(list[0][0]); const set = (key, value) => { if (value === undefined) all.delete(key); else all.set(key, value); }, old = list.map(([key]) => [key, all.get(key)]); list.forEach(([key, value]) => set(key, value)); waiting.push(again("readwrite", (x) => { let last; for (const [key, value] of list) last = value === undefined ? x.delete(key) : x.put(value, key); return last; }).then(() => list.forEach(([key]) => air?.postMessage(key)), (error) => { old.forEach(([key, value], i) => { if (all.get(key) === list[i][1]) set(key, value); }); throw error; })); };
+  const out = { many, getItem: (key) => all.get(key) ?? null, setItem: (key, value) => keep(key, value), removeItem: (key) => { if (all.has(key)) keep(key); }, keys: () => [...all.keys()], saved: () => { const now = waiting; waiting = []; return Promise.all(now); }, onchange: (run2) => { told = run2; } }; return out;
 }
 const ownStore = async () => { if (!OWN_APP) return browserStore(OWN_PLACE, null); const box = await bigBox(), store = browserStore(OWN_PLACE, box); syncStart(box, store); return store; };
 
@@ -22701,7 +22754,7 @@ function phoneFirst(body) {
   const how = el("details"), list = el("ol", "where-steps"), paste = el("details"), text = el("textarea"), wrong = el("p", "lead-wrong"); wrong.hidden = true; wrong.setAttribute("role", "alert"); text.rows = 4; text.id = "phone-paste"; text.placeholder = t("Paste the whole copy here"); text.setAttribute("aria-label", text.placeholder);
   const other = el("div", "row"); other.append(leadButton(t("I have a set-up code"), () => syncJoin(), "link")); body.append(el("p", "soft", t("Do you use this app on another device? Then connect the two.")), other);
   [t("Open your page in Claude and tap More, Settings, Save a copy of my notes."), t("Choose Save to Files."), t("Come back here and choose that file.")].forEach((x) => list.append(el("li", "", x))); how.append(el("summary", "", t("Where do I get the file?")), list);
-  paste.append(el("summary", "", t("Paste it instead")), el("p", "soft", t("In Claude, search All tools for Copy my notes. That copies everything as text.")), text, wrong, leadButton(t("Bring these notes in"), async () => { const found = readBackup(text.value.trim()); wrong.textContent = t("That isn't a complete copy of your notes. Nothing was changed."); wrong.hidden = Boolean(found); if (!found) return; leadClose(true); await swap(found.notes, t("Your notes are back.")); })); body.append(how, paste);
+  paste.append(el("summary", "", t("Paste it instead")), el("p", "soft", t("In Claude, search All tools for Copy my notes. That copies everything as text.")), text, wrong, leadButton(t("Bring these notes in"), async () => { const found = readBackup(text.value.trim()); wrong.textContent = found ? "" : copyWrong(text.value.trim()); wrong.hidden = Boolean(found); if (!found) return; leadClose(true); await swap(found.notes, copyBack(found)); })); body.append(how, paste);
 }
 
 /* ---- The copy once a week ---- */
